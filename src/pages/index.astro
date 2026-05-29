@@ -17,13 +17,14 @@ const chips = [
   description="Digitalización, automatización e IA aplicada. Del negocio a la tecnología. De la tecnología al resultado.">
 
   <!-- Hero -->
-  <section style="
-    min-height: calc(100vh - 3.5rem);
-    background: #1C1F26;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    padding: 3rem;
-  ">
+  <section class="hero-section">
+    <!-- Blobs animados de fondo -->
+    <div class="hero-bg" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
     <!-- Top: chips superiores + badge ubicación -->
     <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:2.5rem;">
       <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
@@ -133,3 +134,83 @@ const chips = [
   </section>
 
 </BaseLayout>
+
+<style>
+  .hero-section {
+    min-height: calc(100vh - 3.5rem);
+    background: #1C1F26;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Todos los hijos directos del hero por encima de los blobs */
+  .hero-section > *:not(.hero-bg) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+  }
+
+  .blob-1 {
+    width: 500px;
+    height: 500px;
+    background: #E63030;
+    top: -100px;
+    right: 10%;
+    animation: blob-drift-1 18s ease-in-out infinite;
+  }
+
+  .blob-2 {
+    width: 400px;
+    height: 400px;
+    background: #2563EB;
+    bottom: 0;
+    right: 30%;
+    animation: blob-drift-2 22s ease-in-out infinite;
+  }
+
+  .blob-3 {
+    width: 350px;
+    height: 350px;
+    background: #7C3AED;
+    top: 30%;
+    right: 5%;
+    animation: blob-drift-3 16s ease-in-out infinite;
+  }
+
+  @keyframes blob-drift-1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%       { transform: translate(-60px, 40px) scale(1.1); }
+    66%       { transform: translate(40px, -30px) scale(0.95); }
+  }
+
+  @keyframes blob-drift-2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    40%       { transform: translate(50px, -60px) scale(1.05); }
+    70%       { transform: translate(-40px, 30px) scale(0.9); }
+  }
+
+  @keyframes blob-drift-3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50%       { transform: translate(-30px, 50px) scale(1.15); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob { animation: none; }
+  }
+</style>
