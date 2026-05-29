@@ -21,7 +21,7 @@ const current = Astro.url.pathname;
              letter-spacing: 0.08em;
              text-transform: uppercase;
              text-decoration: none;
-             color: ${current === href ? 'var(--color-accent)' : 'var(--color-muted)'};
+             color: ${current === href ? '#fff' : 'rgba(255,255,255,0.45)'};
              transition: color 150ms;
            `}
            class="nav-label">
