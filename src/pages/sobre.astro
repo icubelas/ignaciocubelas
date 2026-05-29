@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const profileSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Ignacio Cubelas",
+    "description": "Trabajo en la intersección entre tecnología, contenido y automatización.",
+    "url": "https://ignaciocubelas.com/sobre"
+  }
+};
+---
+<BaseLayout
+  title="Sobre mí"
+  description="Trabajo en la intersección entre tecnología, contenido y automatización. Experto en IA, automatización y desarrollo.">
+
+  <script type="application/ld+json" set:html={JSON.stringify(profileSchema)} />
+
+  <article style="max-width: 1200px; margin: 0 auto; padding: 8rem 4rem;">
+    <div style="display: grid; grid-template-columns: 2fr 8fr; gap: 4rem; align-items: start;">
+      <aside style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-muted); padding-top: 0.5rem;">
+        <span>Sobre mí</span>
+      </aside>
+      <div>
+        <h1 class="reveal" style="font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin: 0 0 3rem; line-height: 1.1;">
+          Trabajo en la intersección entre tecnología, contenido y automatización.
+        </h1>
+        <div class="reveal" style="color: var(--color-muted); line-height: 1.8; font-size: 1.125rem; max-width: 55ch;">
+          <p>He construido pipelines de datos, motores de categorización, sistemas editoriales con IA y herramientas financieras. Me interesa que las máquinas hagan el trabajo tedioso para que las personas puedan hacer el trabajo que importa.</p>
+          <p style="margin-top: 1.5rem;">Disponible para proyectos de consultoría y posiciones senior en equipos tech.</p>
+        </div>
+        <div class="reveal" style="margin-top: 3rem; display: flex; gap: 2rem; font-family: var(--font-mono); font-size: 0.875rem;">
+          <a href="https://linkedin.com/in/icubelas" target="_blank" rel="noopener"
+             style="color: var(--color-text); text-decoration: none; border-bottom: 1px solid var(--color-accent);">LinkedIn</a>
+          <a href="https://github.com/iCBCreate" target="_blank" rel="noopener"
+             style="color: var(--color-text); text-decoration: none; border-bottom: 1px solid var(--color-accent);">GitHub</a>
+          <a href="/contacto"
+             style="color: var(--color-text); text-decoration: none; border-bottom: 1px solid var(--color-accent);">Contactar</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
