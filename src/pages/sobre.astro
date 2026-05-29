@@ -16,6 +16,7 @@ const profileSchema = {
   title="Sobre mí"
   description="Trabajo en la intersección entre tecnología, contenido y automatización. Experto en IA, automatización y desarrollo.">
 
+  {/* SECURITY: schema data is static/hardcoded — no user input reaches JSON.stringify */}
   <script type="application/ld+json" set:html={JSON.stringify(profileSchema)} />
 
   <article style="max-width: 1200px; margin: 0 auto; padding: 8rem 4rem;">
@@ -32,9 +33,9 @@ const profileSchema = {
           <p style="margin-top: 1.5rem;">Disponible para proyectos de consultoría y posiciones senior en equipos tech.</p>
         </div>
         <div class="reveal" style="margin-top: 3rem; display: flex; gap: 2rem; font-family: var(--font-mono); font-size: 0.875rem;">
-          <a href="https://linkedin.com/in/icubelas" target="_blank" rel="noopener"
+          <a href="https://linkedin.com/in/icubelas" target="_blank" rel="noopener noreferrer"
              style="color: var(--color-text); text-decoration: none; border-bottom: 1px solid var(--color-accent);">LinkedIn</a>
-          <a href="https://github.com/iCBCreate" target="_blank" rel="noopener"
+          <a href="https://github.com/iCBCreate" target="_blank" rel="noopener noreferrer"
              style="color: var(--color-text); text-decoration: none; border-bottom: 1px solid var(--color-accent);">GitHub</a>
           <a href="/contacto"
              style="color: var(--color-text); text-decoration: none; border-bottom: 1px solid var(--color-accent);">Contactar</a>

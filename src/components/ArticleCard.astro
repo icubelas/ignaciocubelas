@@ -5,7 +5,7 @@ const { article } = Astro.props;
 ---
 <article style="border-top: 1px solid var(--color-accent); padding: 2rem 0; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start;">
   <div>
-    <a href={article.url} target="_blank" rel="noopener"
+    <a href={article.url} target="_blank" rel="noopener noreferrer"
        class="link-hover"
        style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--color-text);">
       {article.title} ↗

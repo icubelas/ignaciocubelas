@@ -16,6 +16,7 @@ const itemListSchema = {
 };
 ---
 <BaseLayout title="Proyectos" description="Proyectos de IA, automatización y desarrollo web de Ignacio Cubelas.">
+  {/* SECURITY: schema data is static/hardcoded — no user input reaches JSON.stringify */}
   <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
   <section style="max-width: 1200px; margin: 0 auto; padding: 8rem 4rem;">
     <div style="display: grid; grid-template-columns: 2fr 8fr; gap: 4rem;">

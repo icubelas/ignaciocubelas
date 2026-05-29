@@ -34,6 +34,7 @@ const personSchema = {
     <link rel="preload" as="style"
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900&family=DM+Sans:wght@400;500&display=swap" />
     <SeoHead {title} {description} {canonical} />
+    {/* SECURITY: schema data is static/hardcoded — no user input reaches JSON.stringify */}
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
     <!-- Fallback reveal para Firefox (sin scroll-driven animations) -->
     <script>
