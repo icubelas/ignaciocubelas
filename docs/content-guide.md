@@ -1,0 +1,57 @@
+# Guía de contenido
+
+## Tono
+
+- Directo, sin florituras
+- Primera persona
+- Técnico pero legible para no-técnicos
+- Sin jerga de marketing
+
+## Secciones
+
+### Hero (`/`)
+Título: nombre completo en display grande.
+Subtítulo: 1–2 líneas que definen el ámbito de trabajo.
+Tagline secundario: disponibilidad para empleo/consultoría.
+CTA: Contactar · Ver proyectos.
+
+### Sobre mí (`/sobre`)
+- Párrafo de quién eres (3–5 líneas)
+- Qué construyes y por qué
+- Cómo trabajas
+- Foto opcional (si se añade: blanco y negro, formato cuadrado)
+
+### Proyectos (`/proyectos`)
+Por cada proyecto:
+- Nombre
+- Descripción 1 párrafo
+- Stack (lista compacta)
+- Link a repo o demo (si existe)
+- Período
+
+### Experiencia (`/experiencia`)
+Formato CV invertido (más reciente primero):
+- Empresa / rol
+- Período
+- 2–4 bullets de logros concretos (no responsabilidades)
+
+### Artículos (`/articulos`)
+Lista de 5–10 artículos destacados de IdentidadArtificial.
+Cada entrada: título + descripción 1 línea + link externo.
+
+### Contacto (`/contacto`)
+- Email (formulario o mailto)
+- LinkedIn: linkedin.com/in/icubelas
+- GitHub: github.com/iCBCreate
+- Mensaje corto: qué tipo de conversaciones acepta
+
+## SEO por página
+
+| Página | Title tag | Meta description |
+|--------|-----------|-----------------|
+| `/` | Ignacio Cubelas | Tecnología, automatización e IA. Consultor y desarrollador senior. |
+| `/sobre` | Sobre mí — Ignacio Cubelas | ... |
+| `/proyectos` | Proyectos — Ignacio Cubelas | ... |
+| `/experiencia` | Experiencia — Ignacio Cubelas | ... |
+| `/articulos` | Artículos — Ignacio Cubelas | ... |
+| `/contacto` | Contacto — Ignacio Cubelas | ... |
