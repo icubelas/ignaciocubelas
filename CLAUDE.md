@@ -50,7 +50,7 @@ docs/
 
 - Lighthouse ≥ 95 en todas las categorías.
 - CWV: LCP < 2.5s, INP < 200ms, CLS < 0.1.
-- Schema.org `Person` + `ProfilePage` + `ItemList` + `BreadcrumbList`.
+- Schema.org `Person` (BaseLayout, todas las páginas) + `ProfilePage` (/sobre) + `ItemList` (/proyectos).
 - Usar skill `modern-web-guidance` antes de implementar cualquier patrón frontend.
 - Usar skill `seo-google` para validar una vez live.
 
