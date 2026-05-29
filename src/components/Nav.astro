@@ -1,11 +1,5 @@
 ---
-const links = [
-  { href: '/sobre',       label: 'Sobre' },
-  { href: '/proyectos',   label: 'Proyectos' },
-  { href: '/experiencia', label: 'Experiencia' },
-  { href: '/articulos',   label: 'Artículos' },
-  { href: '/contacto',    label: 'Contacto' },
-];
+const links: { href: string; label: string }[] = [];
 const current = Astro.url.pathname;
 ---
 <nav aria-label="Navegación principal">
