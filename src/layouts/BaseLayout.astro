@@ -10,30 +10,16 @@ interface Props {
   canonical?: string;
 }
 const { title, description, canonical } = Astro.props;
-
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Ignacio Cubelas",
-  "url": "https://ignaciocubelas.com",
-  "sameAs": [
-    "https://linkedin.com/in/icubelas",
-    "https://github.com/iCBCreate"
-  ],
-  "jobTitle": "Consultor en tecnología, automatización e IA",
-  "knowsAbout": ["Inteligencia Artificial", "Automatización", "Python", "Astro", "LLMs"]
-};
 ---
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preload" as="style"
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <SeoHead {title} {description} {canonical} />
-    {/* SECURITY: schema data is static/hardcoded — no user input reaches JSON.stringify */}
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <slot name="head" />
   </head>
   <body>
     <header class="site-header">

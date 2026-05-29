@@ -18,10 +18,28 @@ const chips = [
   { label: 'Sistemas',       bg: '#D97706', rot: '-1.5deg'},
   { label: 'Cloudflare',     bg: '#0891B2', rot: '1deg'   },
 ];
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ignacio Cubelas",
+  "url": "https://ignaciocubelas.com",
+  "image": "https://ignaciocubelas.com/og-default.png",
+  "description": "Consultor en automatización, IA aplicada y digitalización de PYMEs",
+  "sameAs": [
+    "https://linkedin.com/in/icubelas",
+    "https://github.com/iCBCreate"
+  ],
+  "jobTitle": "Consultor en tecnología, automatización e IA",
+  "knowsAbout": ["Inteligencia Artificial", "Automatización", "Python", "Astro", "LLMs", "n8n", "Cloudflare"]
+};
 ---
 <BaseLayout
-  title="Ignacio Cubelas"
-  description="Digitalización, automatización e IA aplicada. Del negocio a la tecnología. De la tecnología al resultado.">
+  title="Consultor en Automatización e IA"
+  description="Ignacio Cubelas — consultor especializado en automatización de procesos, IA aplicada y digitalización de PYMEs. Proyectos reales, resultados medibles.">
+<Fragment slot="head">
+  <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+</Fragment>
 
   <!-- Hero -->
   <section class="hero-section">
