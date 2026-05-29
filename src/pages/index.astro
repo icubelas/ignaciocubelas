@@ -96,32 +96,8 @@ const chips = [
     <!-- Bottom: CTAs + 2 chips extras -->
     <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; padding-top:2.5rem;">
       <div style="display:flex; gap:1.5rem; align-items:center; flex-wrap:wrap;">
-        <a href="/contacto" style="
-          display: inline-block;
-          font-family: var(--font-mono);
-          font-size: 0.8125rem;
-          font-weight: 500;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          background: #E63030;
-          color: #fff;
-          padding: 0.75rem 2rem;
-          text-decoration: none;
-          border-radius: 4px;
-          transition: background 150ms;
-        ">Contactar →</a>
-        <a href="/proyectos" style="
-          font-family: var(--font-mono);
-          font-size: 0.8125rem;
-          font-weight: 500;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          color: rgba(255,255,255,0.45);
-          text-decoration: none;
-          border-bottom: 1px solid rgba(255,255,255,0.2);
-          padding-bottom: 0.1em;
-          transition: color 150ms;
-        ">Ver proyectos</a>
+        <a href="/contacto" class="btn-hero">Contactar →</a>
+        <a href="/proyectos" class="link-ghost">Ver proyectos</a>
       </div>
       <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
         {chips.slice(4).map(c => (

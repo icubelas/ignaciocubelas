@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 :root {
   --color-bg:     #FAFAFA;
@@ -9,7 +9,7 @@
   --color-muted:  #6B6B6B;
   --color-border: #DCDCDC;
 
-  --font-display: 'Nunito', 'Arial Rounded MT Bold', sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
   --font-body:    'IBM Plex Sans', system-ui, sans-serif;
   --font-mono:    'IBM Plex Mono', monospace;
 }
@@ -85,6 +85,40 @@ body { font-size-adjust: from-font; margin: 0; }
   transition: color 150ms, border-color 150ms;
 }
 .link-hover:hover { color: var(--color-text); border-color: var(--color-text); }
+
+/* ── Nav hover ── */
+.nav-link:hover { color: #fff !important; }
+
+/* ── Hero buttons (dark bg context) ── */
+.btn-hero {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #E63030;
+  color: #fff;
+  padding: 0.75rem 2rem;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background 150ms, transform 150ms;
+}
+.btn-hero:hover { background: #bf2020; transform: translateY(-1px); }
+
+.link-ghost {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding-bottom: 0.1em;
+  transition: color 150ms, border-color 150ms;
+}
+.link-ghost:hover { color: #fff; border-color: rgba(255,255,255,0.6); }
 
 /* ── Reveal (solo elementos below-fold) ── */
 @media (prefers-reduced-motion: no-preference) {
