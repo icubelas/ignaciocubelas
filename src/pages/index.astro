@@ -1,6 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { articles } from '../content/articles';
+import { getCollection } from 'astro:content';
+
+const allPosts = (await getCollection('articulos', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const recentPosts = allPosts.slice(0, 3);
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('es-ES', { year: 'numeric', month: 'short' });
+}
 
 const chips = [
   { label: 'IA Aplicada',    bg: '#E63030', rot: '-2deg'  },
@@ -131,11 +139,11 @@ const chips = [
       <a href="/articulos" class="link-hover">Ver todos →</a>
     </div>
     <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:1.5rem;">
-      {articles.slice(0, 3).map((article, i) => (
-        <a href={article.url} target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:flex; flex-direction:column; background:var(--color-bg); border:1px solid var(--color-border); padding:1.75rem; transition:border-color 200ms, transform 200ms; color:inherit;" class="article-card">
-          <span style="font-family:var(--font-mono); font-size:0.7rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--color-muted); margin-bottom:1rem;">{article.date}</span>
-          <h3 style="font-family:var(--font-display); font-size:1.4rem; font-weight:800; line-height:1.2; margin:0 0 0.75rem; color:var(--color-text); text-wrap:balance;">{article.title}</h3>
-          <p style="font-family:var(--font-body); font-size:0.875rem; color:var(--color-muted); line-height:1.6; margin:0; flex:1; text-wrap:pretty;">{article.description}</p>
+      {recentPosts.map(post => (
+        <a href={`/articulos/${post.id}`} style="text-decoration:none; display:flex; flex-direction:column; background:var(--color-bg); border:1px solid var(--color-border); padding:1.75rem; transition:border-color 200ms, transform 200ms; color:inherit;" class="article-card">
+          <span style="font-family:var(--font-mono); font-size:0.7rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--color-muted); margin-bottom:1rem;">{formatDate(post.data.pubDate)}</span>
+          <h3 style="font-family:var(--font-display); font-size:1.4rem; font-weight:800; line-height:1.2; margin:0 0 0.75rem; color:var(--color-text); text-wrap:balance;">{post.data.title}</h3>
+          <p style="font-family:var(--font-body); font-size:0.875rem; color:var(--color-muted); line-height:1.6; margin:0; flex:1; text-wrap:pretty;">{post.data.description}</p>
           <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-accent); margin-top:1.5rem;">Leer →</span>
         </a>
       ))}

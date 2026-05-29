@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('articulos', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long' });
+}
+---
+<BaseLayout title="Artículos" description="Artículos de Ignacio Cubelas sobre automatización, IA aplicada, sistemas y tecnología.">
+  <section style="max-width: 1400px; margin: 0 auto; padding: 4rem 3rem 5rem;">
+    <div style="display:flex; align-items:baseline; gap:2rem; margin-bottom:4rem; border-top:1px solid var(--color-border); padding-top:3rem;">
+      <div>
+        <h1 style="font-family:var(--font-display); font-size:clamp(2rem,5vw,3.5rem); font-weight:900; margin:0; line-height:1; text-wrap:balance;">Artículos</h1>
+        <p style="font-family:var(--font-mono); font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--color-muted); margin:0.5rem 0 0;">{posts.length} publicaciones</p>
+      </div>
+    </div>
+
+    {posts.length === 0 ? (
+      <p style="color:var(--color-muted); font-size:1rem;">Próximamente.</p>
+    ) : (
+      <div style="display:flex; flex-direction:column;">
+        {posts.map(post => (
+          <a href={`/articulos/${post.id}`} style="display:grid; grid-template-columns:1fr auto; gap:2rem; align-items:start; padding:2rem 0; border-top:1px solid var(--color-border); text-decoration:none; color:inherit;" class="article-row">
+            <div>
+              <h2 style="font-family:var(--font-display); font-size:1.5rem; font-weight:800; margin:0 0 0.5rem; color:var(--color-text); text-wrap:balance;">{post.data.title}</h2>
+              <p style="font-family:var(--font-body); font-size:0.9375rem; color:var(--color-muted); margin:0; line-height:1.6;">{post.data.description}</p>
+              {post.data.tags && (
+                <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.75rem;">
+                  {post.data.tags.map(tag => (
+                    <span style="font-family:var(--font-mono); font-size:0.6875rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--color-muted); border:1px solid var(--color-border); padding:0.2rem 0.5rem;">{tag}</span>
+                  ))}
+                </div>
+              )}
+            </div>
+            <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:500; color:var(--color-muted); white-space:nowrap; letter-spacing:0.06em; padding-top:0.25rem;">{formatDate(post.data.pubDate)}</span>
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .article-row:hover h2 { color: var(--color-accent); }
+  .article-row { border-bottom: none; transition: padding-left 150ms; }
+  .article-row:hover { padding-left: 0.5rem; }
+  .article-row:last-child { border-bottom: 1px solid var(--color-border); }
+</style>
