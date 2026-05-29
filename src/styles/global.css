@@ -1,1 +1,79 @@
 @import "tailwindcss";
+
+/* ── Fuentes ── */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap');
+
+/* ── Tokens ── */
+:root {
+  --color-bg:     #F5F0E8;
+  --color-text:   #1A1714;
+  --color-accent: #C8B89A;
+  --color-muted:  #6B6560;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* ── Base ── */
+html { background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); }
+
+/* font-size-adjust for stable CLS during font-swap */
+body { font-size-adjust: from-font; }
+
+/* ── View Transitions — cross-document ── */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: 300ms var(--ease-out-expo) both fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: 300ms var(--ease-out-expo) both fade-in;
+  }
+}
+
+@keyframes fade-out { to   { opacity: 0; } }
+@keyframes fade-in  { from { opacity: 0; } }
+
+/* ── Scroll-entry reveal ── */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-up {
+      from { opacity: 0; transform: translateY(2rem); }
+    }
+    .reveal {
+      animation: reveal-up 600ms var(--ease-out-expo) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    .reveal-list > * {
+      animation: reveal-up 600ms var(--ease-out-expo) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    .reveal-list > *:nth-child(2) { animation-delay: 80ms; }
+    .reveal-list > *:nth-child(3) { animation-delay: 160ms; }
+    .reveal-list > *:nth-child(4) { animation-delay: 240ms; }
+  }
+}
+
+/* Fallback for Firefox (no scroll-driven animations) */
+.reveal.is-visible,
+.reveal-list > *.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity 600ms var(--ease-out-expo), transform 600ms var(--ease-out-expo);
+}
+.reveal:not(.is-visible),
+.reveal-list > *:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(2rem);
+}
+/* Hide fallback styles if scroll-driven is supported */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .reveal, .reveal-list > * { opacity: revert; transform: revert; transition: none; }
+}
