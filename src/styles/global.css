@@ -77,3 +77,28 @@ body { font-size-adjust: from-font; }
 @supports ((animation-timeline: view()) and (animation-range: entry)) {
   .reveal, .reveal-list > * { opacity: revert; transform: revert; transition: none; }
 }
+
+/* ── Hover utilities ── */
+.btn-primary {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  border: 1px solid var(--color-text);
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: background 200ms, color 200ms;
+}
+.btn-primary:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.link-hover {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms;
+}
+.link-hover:hover {
+  border-color: var(--color-accent);
+}
