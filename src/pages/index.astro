@@ -1,17 +1,65 @@
 ---
-
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../content/projects';
 ---
+<BaseLayout
+  title="Ignacio Cubelas"
+  description="Tecnología, automatización e inteligencia artificial. Consultor y desarrollador senior disponible para proyectos y posiciones tech.">
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+  <!-- Hero -->
+  <section style="
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: 2fr 10fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 6rem 4rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  ">
+    <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-muted); writing-mode: vertical-rl; transform: rotate(180deg);">
+      ignaciocubelas.com
+    </div>
+    <div>
+      <h1 style="font-family: var(--font-display); font-size: clamp(3rem, 8vw, 6rem); font-weight: 900; line-height: 0.95; margin: 0 0 2rem; letter-spacing: -0.02em;">
+        Ignacio<br />Cubelas
+      </h1>
+      <p style="font-size: clamp(1rem, 2vw, 1.25rem); color: var(--color-muted); max-width: 40ch; line-height: 1.5; margin: 0 0 1rem;">
+        Tecnología, automatización e inteligencia artificial.
+      </p>
+      <p style="font-size: clamp(1rem, 2vw, 1.25rem); color: var(--color-text); max-width: 40ch; line-height: 1.5; margin: 0 0 3rem;">
+        Construyo sistemas que piensan, herramientas que funcionan.
+      </p>
+      <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+        <a href="/contacto" style="
+          font-family: var(--font-mono); font-size: 0.875rem;
+          border: 1px solid var(--color-text); padding: 0.75rem 1.5rem;
+          text-decoration: none; color: var(--color-text);
+          transition: background 200ms, color 200ms;
+        " onmouseover="this.style.background='var(--color-text)';this.style.color='var(--color-bg)'"
+           onmouseout="this.style.background='transparent';this.style.color='var(--color-text)'">
+          Contactar
+        </a>
+        <a href="/proyectos" style="
+          font-family: var(--font-mono); font-size: 0.875rem;
+          padding: 0.75rem 0; text-decoration: none;
+          color: var(--color-muted); border-bottom: 1px solid var(--color-accent);
+        ">
+          Ver proyectos →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos destacados -->
+  <section style="max-width: 1200px; margin: 0 auto; padding: 4rem;">
+    <h2 class="reveal" style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-muted); margin: 0 0 3rem;">
+      Proyectos seleccionados
+    </h2>
+    <div class="reveal-list">
+      {projects.map(project => <ProjectCard {project} />)}
+    </div>
+  </section>
+
+</BaseLayout>
