@@ -7,14 +7,14 @@ const profileSchema = {
   "mainEntity": {
     "@type": "Person",
     "name": "Ignacio Cubelas",
-    "description": "Me dedico a resolver problemas donde la tecnología y el negocio se tocan.",
+    "description": "Llevo años en la intersección entre negocio y tecnología — primero desde la comunicación y la gestión, ahora desde la automatización y la IA aplicada.",
     "url": "https://ignaciocubelas.com/sobre"
   }
 };
 ---
 <BaseLayout
   title="Sobre mí"
-  description="Trabajo con automatización, IA aplicada y sistemas digitales. Puente entre tecnología, negocio y usuarios.">
+  description="Del negocio a la tecnología. Digitalización, automatización e IA aplicada para resolver problemas reales.">
 
   {/* SECURITY: schema data is static/hardcoded — no user input reaches JSON.stringify */}
   <script type="application/ld+json" set:html={JSON.stringify(profileSchema)} />
@@ -26,11 +26,12 @@ const profileSchema = {
       </aside>
       <div>
         <h1 class="reveal" style="font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin: 0 0 3rem; line-height: 1.1; text-wrap: balance; text-box: trim-both cap alphabetic;">
-          Me dedico a resolver problemas donde la tecnología y el negocio se tocan.
+          Llevo años en la intersección entre negocio y tecnología.
         </h1>
         <div class="reveal" style="color: var(--color-muted); line-height: 1.8; font-size: 1.125rem; max-width: 55ch;">
-          <p style="text-wrap: pretty;">Trabajo con automatización, IA aplicada y sistemas digitales — no como especialista de una sola capa, sino como alguien que entiende el conjunto: el proceso, la herramienta, el usuario y el coste real.</p>
-          <p style="margin-top: 1.5rem; text-wrap: pretty;">Sé evaluar un LLM, conectar una API, diseñar un flujo en n8n, desplegar en Cloudflare y explicarle el resultado a alguien que no sabe programar. No hago todas las cosas igual de bien, pero sé cuándo cada una importa.</p>
+          <p style="text-wrap: pretty;">Primero desde la comunicación y la gestión — equipos, marcas, estrategia. Ahora desde la automatización y la IA aplicada: pipelines de datos, herramientas que conectan sistemas, soluciones que eliminan trabajo manual.</p>
+          <p style="margin-top: 1.5rem; text-wrap: pretty;">He gestionado equipos, impulsado la digitalización de PYMEs y construido proyectos propios desde cero. No soy especialista de una sola capa: entiendo el proceso, la herramienta, el usuario y el coste real.</p>
+          <p style="margin-top: 1.5rem; text-wrap: pretty;">Sé evaluar un LLM, conectar una API, diseñar un flujo en n8n, desplegar en Cloudflare y explicarle el resultado a quien no sabe programar.</p>
           <p style="margin-top: 1.5rem; color: var(--color-text); text-wrap: pretty;">Creo que la tecnología tiene valor cuando elimina fricción real. Eso guía cómo construyo y cómo pienso.</p>
           <p style="margin-top: 1.5rem; text-wrap: pretty;">Disponible para consultoría técnica y posiciones senior en equipos que construyen cosas que importan.</p>
         </div>
