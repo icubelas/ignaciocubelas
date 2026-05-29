@@ -1,3 +1,33 @@
 ---
+// src/components/Nav.astro
+const links = [
+  { href: '/',            label: 'Inicio' },
+  { href: '/sobre',       label: 'Sobre mí' },
+  { href: '/proyectos',   label: 'Proyectos' },
+  { href: '/experiencia', label: 'Experiencia' },
+  { href: '/articulos',   label: 'Artículos' },
+  { href: '/contacto',    label: 'Contacto' },
+];
+const current = Astro.url.pathname;
 ---
-<nav></nav>
+<nav aria-label="Navegación principal"
+     style="font-family: var(--font-body); color: var(--color-muted);">
+  <ul class="nav-list">
+    {links.map(({ href, label }) => (
+      <li>
+        <a href={href}
+           aria-current={current === href ? 'page' : undefined}
+           style={`
+             color: ${current === href ? 'var(--color-text)' : 'var(--color-muted)'};
+             text-decoration: none;
+             font-size: 0.875rem;
+             letter-spacing: 0.05em;
+             text-transform: uppercase;
+             transition: color 200ms;
+           `}>
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

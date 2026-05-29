@@ -1,3 +1,15 @@
 ---
+// src/components/Footer.astro
+const year = new Date().getFullYear();
 ---
-<footer></footer>
+<footer style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-muted); padding: 3rem 0 2rem; border-top: 1px solid var(--color-accent);">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+    <span>© {year} Ignacio Cubelas</span>
+    <ul style="list-style:none; padding:0; margin:0; display:flex; gap:1.5rem;">
+      <li><a href="https://linkedin.com/in/icubelas" target="_blank" rel="noopener"
+             style="color:var(--color-muted); text-decoration:none;">LinkedIn</a></li>
+      <li><a href="https://github.com/iCBCreate" target="_blank" rel="noopener"
+             style="color:var(--color-muted); text-decoration:none;">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
