@@ -19,30 +19,28 @@ const profileSchema = {
   {/* SECURITY: schema data is static/hardcoded — no user input reaches JSON.stringify */}
   <script type="application/ld+json" set:html={JSON.stringify(profileSchema)} />
 
-  <article style="max-width: 1200px; margin: 0 auto; padding: 8rem 4rem;">
-    <div style="display: grid; grid-template-columns: 2fr 8fr; gap: 4rem; align-items: start;">
-      <aside style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-muted); padding-top: 0.5rem;">
-        <span>Sobre mí</span>
-      </aside>
+  <article style="max-width: 1400px; margin: 0 auto; padding: 4rem 3rem 5rem;">
+    <div style="display: flex; align-items: baseline; gap: 2rem; margin-bottom: 3rem; border-top: 1px solid var(--color-border); padding-top: 3rem;">
+      <span style="font-family: var(--font-display); font-size: 4rem; color: var(--color-accent); line-height: 1;">02</span>
+      <span style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted);">Sobre mí</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;">
       <div>
-        <h1 style="font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin: 0 0 3rem; line-height: 1.1; text-wrap: balance; text-box: trim-both cap alphabetic;">
-          Llevo años en la intersección entre negocio y tecnología.
+        <h1 style="font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5rem); margin: 0 0 2rem; line-height: 0.95; letter-spacing: 0.01em; text-wrap: balance;">
+          LLEVO AÑOS EN LA INTERSECCIÓN ENTRE NEGOCIO Y TECNOLOGÍA.
         </h1>
-        <div style="color: var(--color-muted); line-height: 1.8; font-size: 1.125rem; max-width: 55ch;">
-          <p style="text-wrap: pretty;">Primero desde la comunicación y la gestión — equipos, marcas, estrategia. Ahora desde la automatización y la IA aplicada: pipelines de datos, herramientas que conectan sistemas, soluciones que eliminan trabajo manual.</p>
-          <p style="margin-top: 1.5rem; text-wrap: pretty;">He gestionado equipos, impulsado la digitalización de PYMEs y construido proyectos propios desde cero. No soy especialista de una sola capa: entiendo el proceso, la herramienta, el usuario y el coste real.</p>
-          <p style="margin-top: 1.5rem; text-wrap: pretty;">Sé evaluar un LLM, conectar una API, diseñar un flujo en n8n, desplegar en Cloudflare y explicarle el resultado a quien no sabe programar.</p>
-          <p style="margin-top: 1.5rem; color: var(--color-text); text-wrap: pretty;">Creo que la tecnología tiene valor cuando elimina fricción real. Eso guía cómo construyo y cómo pienso.</p>
-          <p style="margin-top: 1.5rem; text-wrap: pretty;">Disponible para consultoría técnica y posiciones senior en equipos que construyen cosas que importan.</p>
+        <div style="display: flex; gap: 1.5rem; font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;">
+          <a href="https://linkedin.com/in/icubelas" target="_blank" rel="noopener noreferrer" class="link-hover">LinkedIn</a>
+          <a href="https://github.com/iCBCreate" target="_blank" rel="noopener noreferrer" class="link-hover">GitHub</a>
+          <a href="/contacto" class="link-hover">Contactar</a>
         </div>
-        <div class="reveal" style="margin-top: 3rem; display: flex; gap: 2rem; font-family: var(--font-mono); font-size: 0.875rem;">
-          <a href="https://linkedin.com/in/icubelas" target="_blank" rel="noopener noreferrer"
-             style="color: var(--color-text); text-decoration: none; border-bottom: 1px solid var(--color-accent);">LinkedIn</a>
-          <a href="https://github.com/iCBCreate" target="_blank" rel="noopener noreferrer"
-             style="color: var(--color-text); text-decoration: none; border-bottom: 1px solid var(--color-accent);">GitHub</a>
-          <a href="/contacto"
-             style="color: var(--color-text); text-decoration: none; border-bottom: 1px solid var(--color-accent);">Contactar</a>
-        </div>
+      </div>
+      <div style="color: var(--color-muted); line-height: 1.8; font-size: 1rem; max-width: 55ch;">
+        <p style="text-wrap: pretty;">Primero desde la comunicación y la gestión — equipos, marcas, estrategia. Ahora desde la automatización y la IA aplicada: pipelines de datos, herramientas que conectan sistemas, soluciones que eliminan trabajo manual.</p>
+        <p style="margin-top: 1.5rem; text-wrap: pretty;">He gestionado equipos, impulsado la digitalización de PYMEs y construido proyectos propios desde cero. No soy especialista de una sola capa: entiendo el proceso, la herramienta, el usuario y el coste real.</p>
+        <p style="margin-top: 1.5rem; text-wrap: pretty;">Sé evaluar un LLM, conectar una API, diseñar un flujo en n8n, desplegar en Cloudflare y explicarle el resultado a quien no sabe programar.</p>
+        <p style="margin-top: 1.5rem; color: var(--color-text); font-weight: 500; text-wrap: pretty;">Creo que la tecnología tiene valor cuando elimina fricción real. Eso guía cómo construyo y cómo pienso.</p>
+        <p style="margin-top: 1.5rem; text-wrap: pretty;">Disponible para consultoría técnica y posiciones senior en equipos que construyen cosas que importan.</p>
       </div>
     </div>
   </article>

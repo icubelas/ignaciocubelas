@@ -1,146 +1,109 @@
 @import "tailwindcss";
 
-/* ── Fuentes ── */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
-/* ── Tokens ── */
 :root {
-  --color-bg:     #F5F0E8;
-  --color-text:   #1A1714;
-  --color-accent: #C8B89A;
-  --color-muted:  #6B6560;
+  --color-bg:     #FAFAFA;
+  --color-text:   #0A0A0A;
+  --color-accent: #E63030;
+  --color-muted:  #6B6B6B;
+  --color-border: #DCDCDC;
 
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body:    'DM Sans', system-ui, sans-serif;
-  --font-mono:    'JetBrains Mono', monospace;
-
-  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --font-body:    'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', monospace;
 }
 
-/* ── Base ── */
 html { background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); }
+body { font-size-adjust: from-font; margin: 0; }
 
-/* font-size-adjust for stable CLS during font-swap */
-body { font-size-adjust: from-font; }
-
-/* ── View Transitions — cross-document ── */
+/* ── View Transitions ── */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-  ::view-transition-old(root) {
-    animation: 300ms var(--ease-out-expo) both fade-out;
-  }
-  ::view-transition-new(root) {
-    animation: 300ms var(--ease-out-expo) both fade-in;
-  }
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 200ms ease both fade-out; }
+  ::view-transition-new(root) { animation: 200ms ease both fade-in; }
 }
-
 @keyframes fade-out { to   { opacity: 0; } }
 @keyframes fade-in  { from { opacity: 0; } }
 
-/* ── Scroll-entry reveal ── */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes reveal-up {
-      from { opacity: 0; transform: translateY(2rem); }
-    }
-    .reveal {
-      animation: reveal-up 600ms var(--ease-out-expo) backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
-    .reveal-list > * {
-      animation: reveal-up 600ms var(--ease-out-expo) backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
-    .reveal-list > *:nth-child(2) { animation-delay: 80ms; }
-    .reveal-list > *:nth-child(3) { animation-delay: 160ms; }
-    .reveal-list > *:nth-child(4) { animation-delay: 240ms; }
-  }
-}
-
-/* Fallback for Firefox (no scroll-driven animations) */
-.reveal.is-visible,
-.reveal-list > *.is-visible {
-  opacity: 1;
-  transform: none;
-  transition: opacity 600ms var(--ease-out-expo), transform 600ms var(--ease-out-expo);
-}
-.reveal:not(.is-visible),
-.reveal-list > *:not(.is-visible) {
-  opacity: 0;
-  transform: translateY(2rem);
-}
-/* Hide fallback styles if scroll-driven is supported */
-@supports ((animation-timeline: view()) and (animation-range: entry)) {
-  .reveal, .reveal-list > * { opacity: revert; transform: revert; transition: none; }
-}
-
-/* ── Hover utilities ── */
-.btn-primary {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  border: 1px solid var(--color-text);
-  padding: 0.75rem 1.5rem;
-  text-decoration: none;
-  color: var(--color-text);
-  transition: background 200ms, color 200ms;
-}
-.btn-primary:hover {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
-
-.link-hover {
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color 200ms;
-}
-.link-hover:hover {
-  border-color: var(--color-accent);
-}
-
-/* ── Responsive layout ── */
-.site-grid {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  min-height: 100vh;
-}
-.site-sidebar {
+/* ── Header ── */
+.site-header {
   position: sticky;
   top: 0;
-  height: 100vh;
-  padding: 3rem 2rem;
-  border-right: 1px solid var(--color-accent);
+  z-index: 100;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 3rem;
+  height: 3.5rem;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
 }
 @media (max-width: 768px) {
-  .site-grid { grid-template-columns: 1fr; }
-  .site-sidebar {
-    position: static;
-    height: auto;
-    border-right: none;
-    border-bottom: 1px solid var(--color-accent);
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.5rem 2rem;
-  }
+  .site-header { padding: 0 1.5rem; }
 }
 
-/* ── Nav list ── */
+/* ── Nav ── */
 .nav-list {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  gap: 2rem;
 }
 @media (max-width: 768px) {
-  .nav-list { flex-direction: row; gap: 1.5rem; }
+  .nav-list { gap: 1rem; }
+  .nav-list .nav-label { display: none; }
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--color-text);
+  color: var(--color-bg);
+  padding: 0.75rem 2rem;
+  text-decoration: none;
+  transition: background 150ms;
+}
+.btn-primary:hover { background: var(--color-accent); }
+
+.link-hover {
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.1em;
+  transition: color 150ms, border-color 150ms;
+}
+.link-hover:hover { color: var(--color-text); border-color: var(--color-text); }
+
+/* ── Reveal (solo elementos below-fold) ── */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-up {
+      from { opacity: 0; transform: translateY(1.5rem); }
+    }
+    .reveal {
+      animation: reveal-up 500ms ease backwards;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+    .reveal-list > * {
+      animation: reveal-up 500ms ease backwards;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+    .reveal-list > *:nth-child(2) { animation-delay: 60ms; }
+    .reveal-list > *:nth-child(3) { animation-delay: 120ms; }
+    .reveal-list > *:nth-child(4) { animation-delay: 180ms; }
+  }
 }

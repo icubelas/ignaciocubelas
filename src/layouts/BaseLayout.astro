@@ -1,5 +1,4 @@
 ---
-// src/layouts/BaseLayout.astro
 import '../styles/global.css';
 import SeoHead from '../components/SeoHead.astro';
 import Nav from '../components/Nav.astro';
@@ -30,37 +29,21 @@ const personSchema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Preload fuentes críticas para LCP -->
     <link rel="preload" as="style"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900&family=DM+Sans:wght@400;500&display=swap" />
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
     <SeoHead {title} {description} {canonical} />
     {/* SECURITY: schema data is static/hardcoded — no user input reaches JSON.stringify */}
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-    <!-- Fallback reveal para Firefox (sin scroll-driven animations) -->
-    <script>
-      if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)')) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) {
-              if (e.isIntersecting) { e.target.classList.add('is-visible'); observer.unobserve(e.target); }
-            }
-          },
-          { threshold: 0.1 }
-        );
-        document.querySelectorAll('.reveal, .reveal-list > *').forEach(el => observer.observe(el));
-      }
-    </script>
   </head>
   <body>
-    <div class="site-grid">
-      <aside class="site-sidebar">
-        <a href="/" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-muted); text-decoration: none; margin-bottom: 3rem; display: block;">IC</a>
-        <Nav />
-      </aside>
-      <div>
-        <main><slot /></main>
-        <Footer />
-      </div>
-    </div>
+    <header class="site-header">
+      <a href="/"
+         style="font-family: var(--font-mono); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.1em; color: var(--color-text); text-decoration: none;">
+        IC
+      </a>
+      <Nav />
+    </header>
+    <main><slot /></main>
+    <Footer />
   </body>
 </html>
