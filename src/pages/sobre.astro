@@ -7,14 +7,14 @@ const profileSchema = {
   "mainEntity": {
     "@type": "Person",
     "name": "Ignacio Cubelas",
-    "description": "Trabajo en la intersección entre tecnología, contenido y automatización.",
+    "description": "Me dedico a resolver problemas donde la tecnología y el negocio se tocan.",
     "url": "https://ignaciocubelas.com/sobre"
   }
 };
 ---
 <BaseLayout
   title="Sobre mí"
-  description="Trabajo en la intersección entre tecnología, contenido y automatización. Experto en IA, automatización y desarrollo.">
+  description="Trabajo con automatización, IA aplicada y sistemas digitales. Puente entre tecnología, negocio y usuarios.">
 
   {/* SECURITY: schema data is static/hardcoded — no user input reaches JSON.stringify */}
   <script type="application/ld+json" set:html={JSON.stringify(profileSchema)} />
@@ -25,12 +25,14 @@ const profileSchema = {
         <span>Sobre mí</span>
       </aside>
       <div>
-        <h1 class="reveal" style="font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin: 0 0 3rem; line-height: 1.1;">
-          Trabajo en la intersección entre tecnología, contenido y automatización.
+        <h1 class="reveal" style="font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin: 0 0 3rem; line-height: 1.1; text-wrap: balance; text-box: trim-both cap alphabetic;">
+          Me dedico a resolver problemas donde la tecnología y el negocio se tocan.
         </h1>
         <div class="reveal" style="color: var(--color-muted); line-height: 1.8; font-size: 1.125rem; max-width: 55ch;">
-          <p>He construido pipelines de datos, motores de categorización, sistemas editoriales con IA y herramientas financieras. Me interesa que las máquinas hagan el trabajo tedioso para que las personas puedan hacer el trabajo que importa.</p>
-          <p style="margin-top: 1.5rem;">Disponible para proyectos de consultoría y posiciones senior en equipos tech.</p>
+          <p style="text-wrap: pretty;">Trabajo con automatización, IA aplicada y sistemas digitales — no como especialista de una sola capa, sino como alguien que entiende el conjunto: el proceso, la herramienta, el usuario y el coste real.</p>
+          <p style="margin-top: 1.5rem; text-wrap: pretty;">Sé evaluar un LLM, conectar una API, diseñar un flujo en n8n, desplegar en Cloudflare y explicarle el resultado a alguien que no sabe programar. No hago todas las cosas igual de bien, pero sé cuándo cada una importa.</p>
+          <p style="margin-top: 1.5rem; color: var(--color-text); text-wrap: pretty;">Creo que la tecnología tiene valor cuando elimina fricción real. Eso guía cómo construyo y cómo pienso.</p>
+          <p style="margin-top: 1.5rem; text-wrap: pretty;">Disponible para consultoría técnica y posiciones senior en equipos que construyen cosas que importan.</p>
         </div>
         <div class="reveal" style="margin-top: 3rem; display: flex; gap: 2rem; font-family: var(--font-mono); font-size: 0.875rem;">
           <a href="https://linkedin.com/in/icubelas" target="_blank" rel="noopener noreferrer"
