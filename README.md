@@ -9,6 +9,15 @@ bun install
 bun dev
 ```
 
+## Comandos
+
+| Comando | Acción |
+|---------|--------|
+| `bun dev` | Servidor de desarrollo → localhost:4321 |
+| `bun run build` | Build de producción → `dist/` |
+| `bun run preview` | Preview del build |
+| `bun astro add <integration>` | Añadir integración |
+
 ## Stack
 
 - [Astro 6](https://astro.build)
@@ -19,4 +28,7 @@ bun dev
 ## Documentación
 
 - [Design Spec](docs/superpowers/specs/2026-05-29-ignaciocubelas-web-design.md)
+- [Design System](docs/design-system.md)
+- [SEO Strategy](docs/seo-strategy.md)
+- [Deployment](docs/deployment.md)
 - [Decisiones de arquitectura](docs/decisions/)
