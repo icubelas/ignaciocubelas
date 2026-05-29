@@ -22,10 +22,10 @@ const itemListSchema = {
     <div style="display: grid; grid-template-columns: 2fr 8fr; gap: 4rem;">
       <aside style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-muted);">Proyectos</aside>
       <div>
-        <h1 class="reveal" style="font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin: 0 0 4rem; line-height: 1.1;">
+        <h1 style="font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin: 0 0 4rem; line-height: 1.1;">
           Lo que he construido.
         </h1>
-        <div class="reveal-list">
+        <div>
           {projects.map(project => <ProjectCard {project} />)}
         </div>
       </div>

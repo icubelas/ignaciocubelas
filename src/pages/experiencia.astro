@@ -7,10 +7,10 @@ import { experience } from '../content/experience';
     <div style="display: grid; grid-template-columns: 2fr 8fr; gap: 4rem;">
       <aside style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-muted);">Experiencia</aside>
       <div>
-        <h1 class="reveal" style="font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin: 0 0 4rem; line-height: 1.1;">
+        <h1 style="font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin: 0 0 4rem; line-height: 1.1;">
           Trayectoria.
         </h1>
-        <div class="reveal-list">
+        <div>
           {experience.map(e => (
             <article style="border-top: 1px solid var(--color-accent); padding: 2rem 0;">
               <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
