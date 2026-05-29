@@ -51,10 +51,15 @@ const personSchema = {
     </script>
   </head>
   <body>
-    <Nav />
-    <main>
-      <slot />
-    </main>
-    <Footer />
+    <div class="site-grid">
+      <aside class="site-sidebar">
+        <a href="/" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-muted); text-decoration: none; margin-bottom: 3rem; display: block;">IC</a>
+        <Nav />
+      </aside>
+      <div>
+        <main><slot /></main>
+        <Footer />
+      </div>
+    </div>
   </body>
 </html>
