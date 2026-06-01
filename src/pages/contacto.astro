@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Contacto — Ignacio Cubelas",
+  "url": "https://ignaciocubelas.com/contacto",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Ignacio Cubelas",
+    "email": "icubelas@gmail.com",
+    "sameAs": [
+      "https://linkedin.com/in/icubelas",
+      "https://github.com/iCBCreate"
+    ]
+  }
+};
+---
+<BaseLayout
+  title="Contacto"
+  description="Contacta con Ignacio Cubelas — disponible para proyectos de consultoría en IA y automatización, y para posiciones senior en equipos tech. Vigo, Galicia.">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(contactSchema)} />
+  </Fragment>
+
+  <section class="contacto-page">
+
+    <header class="section-header reveal">
+      <div class="section-number-row">
+        <span class="section-number">05</span>
+        <h1 class="section-label">Contacto</h1>
+      </div>
+    </header>
+
+    <div class="contacto-body reveal">
+      <p class="contacto-intro">
+        Disponible para proyectos de consultoría en IA y automatización,
+        y para posiciones senior en equipos que construyan tecnología real.
+      </p>
+
+      <ul class="contact-list">
+        <li class="contact-item">
+          <span class="contact-type">Email</span>
+          <a href="mailto:icubelas@gmail.com" class="contact-link">
+            icubelas@gmail.com →
+          </a>
+        </li>
+        <li class="contact-item">
+          <span class="contact-type">LinkedIn</span>
+          <a href="https://linkedin.com/in/icubelas" target="_blank" rel="noopener noreferrer" class="contact-link">
+            linkedin.com/in/icubelas →
+          </a>
+        </li>
+        <li class="contact-item">
+          <span class="contact-type">GitHub</span>
+          <a href="https://github.com/iCBCreate" target="_blank" rel="noopener noreferrer" class="contact-link">
+            github.com/iCBCreate →
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </section>
+</BaseLayout>
+
+<style>
+  .contacto-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem 6rem;
+  }
+
+  .section-header {
+    border-top: 1px solid var(--color-border);
+    padding-top: 3rem;
+    margin-bottom: 3rem;
+  }
+  .section-number-row {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+  }
+  .section-number {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--color-accent);
+    line-height: 1;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin: 0;
+  }
+
+  .contacto-body {
+    max-width: 560px;
+  }
+  .contacto-intro {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--color-text);
+    margin: 0 0 3rem;
+  }
+
+  .contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .contact-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    align-items: baseline;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .contact-item:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .contact-type {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .contact-link {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color 150ms;
+  }
+  .contact-link:hover { color: var(--color-accent); }
+
+  @media (max-width: 768px) {
+    .contacto-page { padding: 0 1.5rem 4rem; }
+    .section-header { padding-top: 2rem; margin-bottom: 2rem; }
+    .contact-item { grid-template-columns: 80px 1fr; gap: 1rem; }
+  }
+</style>

@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { experience } from '../content/experience';
+---
+<BaseLayout
+  title="Experiencia"
+  description="Trayectoria profesional de Ignacio Cubelas: gestión empresarial, comunicación corporativa y tecnología. Consultor IA en Galicia Business School.">
+
+  <section class="experiencia-page">
+
+    <header class="section-header reveal">
+      <div class="section-number-row">
+        <span class="section-number">04</span>
+        <h1 class="section-label">Experiencia</h1>
+      </div>
+    </header>
+
+    <div class="experience-list reveal-list">
+      {experience.map(exp => (
+        <article class="experience-item">
+          <div class="exp-meta">
+            <span class="exp-period">{exp.period}</span>
+          </div>
+          <div class="exp-content">
+            <h2 class="exp-role">{exp.role}</h2>
+            <span class="exp-company">{exp.company}</span>
+            <ul class="exp-bullets">
+              {exp.bullets.map(bullet => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </section>
+</BaseLayout>
+
+<style>
+  .experiencia-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem 6rem;
+  }
+
+  .section-header {
+    border-top: 1px solid var(--color-border);
+    padding-top: 3rem;
+    margin-bottom: 1rem;
+  }
+  .section-number-row {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+  }
+  .section-number {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--color-accent);
+    line-height: 1;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin: 0;
+  }
+
+  .experience-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--color-border);
+    align-items: start;
+  }
+
+  .exp-meta {
+    padding-top: 0.2rem;
+  }
+  .exp-period {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+
+  .exp-role {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 0.25rem;
+    letter-spacing: -0.01em;
+  }
+  .exp-company {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .exp-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .exp-bullets li {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-muted);
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--color-border);
+  }
+
+  @media (max-width: 768px) {
+    .experiencia-page { padding: 0 1.5rem 4rem; }
+    .section-header { padding-top: 2rem; }
+    .experience-item { grid-template-columns: 1fr; gap: 0.75rem; }
+    .exp-meta { padding-top: 0; }
+  }
+</style>
