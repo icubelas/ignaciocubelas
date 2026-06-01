@@ -8,7 +8,7 @@ const links: { href: string; label: string }[] = [
 ];
 const current = Astro.url.pathname;
 const isActive = (href: string) =>
-  href === '/' ? current === '/' : current.startsWith(href);
+  current === href || current.startsWith(href + '/');
 ---
 <nav aria-label="Navegación principal">
   <ul class="nav-list">
@@ -16,16 +16,7 @@ const isActive = (href: string) =>
       <li>
         <a href={href}
            aria-current={isActive(href) ? 'page' : undefined}
-           style={`
-             font-family: var(--font-mono);
-             font-size: 0.75rem;
-             font-weight: 500;
-             letter-spacing: 0.08em;
-             text-transform: uppercase;
-             text-decoration: none;
-             color: ${isActive(href) ? '#fff' : 'rgba(255,255,255,0.45)'};
-             transition: color 150ms;
-           `}
+           style={`color: ${isActive(href) ? '#fff' : 'rgba(255,255,255,0.45)'};`}
            class="nav-label nav-link">
           {label}
         </a>
