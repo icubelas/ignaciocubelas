@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const profileSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Ignacio Cubelas",
+    "url": "https://ignaciocubelas.com",
+    "description": "Consultor en IA generativa, automatización de procesos y digitalización de PYMEs. Background en gestión empresarial y comunicación corporativa.",
+    "jobTitle": "Consultor en IA y automatización",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Vigo",
+      "addressRegion": "Galicia",
+      "addressCountry": "ES"
+    },
+    "sameAs": [
+      "https://linkedin.com/in/icubelas",
+      "https://github.com/iCBCreate"
+    ],
+    "knowsAbout": [
+      "Inteligencia Artificial Generativa", "Automatización de procesos",
+      "Python", "Claude", "Codex", "LLMs", "n8n", "Cloudflare",
+      "Astro", "Digitalización de PYMEs", "Gestión empresarial"
+    ]
+  }
+};
+---
+<BaseLayout
+  title="Sobre mí"
+  description="Ignacio Cubelas — background en gestión empresarial y comunicación. Hoy construyo sistemas de IA y automatización para PYMEs. Vigo, Galicia.">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(profileSchema)} />
+  </Fragment>
+
+  <article class="sobre-page">
+
+    <header class="section-header reveal">
+      <div class="section-number-row">
+        <span class="section-number">00</span>
+        <h1 class="section-label">Sobre mí</h1>
+      </div>
+    </header>
+
+    <div class="sobre-body reveal">
+      <div class="bio-text">
+        <p>
+          Vengo del negocio antes que de la tecnología. Ocho años gestionando una empresa propia
+          y siete liderando comunicación corporativa me enseñaron lo que ningún bootcamp enseña:
+          cómo funciona una organización cuando los recursos son limitados y las decisiones tienen consecuencias reales.
+        </p>
+        <p>
+          Hoy trabajo en la intersección entre IA generativa y automatización operativa.
+          Elijo la herramienta según el problema —Claude, Codex, n8n, Python, o lo que haga
+          falta— y acompaño a PYMEs en procesos de digitalización con retorno real.
+          En Galicia Business School trabajo directamente con empresas: detecto qué tecnología
+          tiene sentido para cada negocio y acompaño la implantación.
+        </p>
+        <p>
+          He construido pipelines de análisis financiero en Python, motores de categorización
+          de transacciones, sistemas editoriales con búsqueda semántica y herramientas de
+          automatización que conectan plataformas sin intervención manual. Todo código propio,
+          sin depender de SaaS de terceros cuando no tiene sentido.
+        </p>
+        <p class="philosophy">
+          Lo que me interesa no es la tecnología en sí, sino el momento en que un proceso que
+          consumía horas de trabajo manual ocurre solo, en segundo plano, sin errores.
+          Que la IA deje de ser una promesa y se convierta en una herramienta con un caso de uso concreto.
+        </p>
+      </div>
+
+      <aside class="bio-meta">
+        <div class="meta-block">
+          <span class="meta-label">Ubicación</span>
+          <span class="meta-value">Vigo, Galicia</span>
+        </div>
+        <div class="meta-block">
+          <span class="meta-label">Disponibilidad</span>
+          <span class="meta-value available">Disponible</span>
+        </div>
+        <div class="meta-block">
+          <span class="meta-label">Enfoque</span>
+          <span class="meta-value">Empleo senior · Consultoría</span>
+        </div>
+        <div class="meta-links">
+          <a href="https://linkedin.com/in/icubelas" target="_blank" rel="noopener noreferrer" class="meta-link">
+            LinkedIn →
+          </a>
+          <a href="https://github.com/iCBCreate" target="_blank" rel="noopener noreferrer" class="meta-link">
+            GitHub →
+          </a>
+          <a href="/contacto" class="meta-link">
+            Contactar →
+          </a>
+        </div>
+      </aside>
+    </div>
+
+  </article>
+</BaseLayout>
+
+<style>
+  .sobre-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem 6rem;
+  }
+
+  .section-header {
+    border-top: 1px solid var(--color-border);
+    padding-top: 3rem;
+    margin-top: 0;
+    margin-bottom: 3rem;
+  }
+  .section-number-row {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+  }
+  .section-number {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--color-accent);
+    line-height: 1;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin: 0;
+  }
+
+  .sobre-body {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .bio-text p {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: var(--color-text);
+    margin: 0 0 1.5rem;
+  }
+  .bio-text p.philosophy {
+    color: var(--color-muted);
+    font-style: italic;
+    margin-bottom: 0;
+  }
+
+  .bio-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    border-left: 1px solid var(--color-border);
+    padding-left: 2rem;
+  }
+  .meta-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .meta-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .meta-value {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    color: var(--color-text);
+  }
+  .meta-value.available::before {
+    content: '● ';
+    color: var(--color-accent);
+  }
+  .meta-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .meta-link {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color 150ms;
+  }
+  .meta-link:hover { color: var(--color-accent); }
+
+  @media (max-width: 900px) {
+    .sobre-body { grid-template-columns: 1fr; gap: 2.5rem; }
+    .bio-meta { border-left: none; border-top: 1px solid var(--color-border); padding-left: 0; padding-top: 1.5rem; }
+  }
+  @media (max-width: 768px) {
+    .sobre-page { padding: 0 1.5rem 4rem; }
+    .section-header { padding-top: 2rem; margin-bottom: 2rem; }
+  }
+</style>

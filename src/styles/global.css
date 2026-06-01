@@ -1,6 +1,6 @@
-@import "tailwindcss";
-
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@import "tailwindcss";
 
 :root {
   --color-bg:     #FAFAFA;
@@ -52,8 +52,8 @@ body { font-size-adjust: from-font; margin: 0; }
   gap: 2rem;
 }
 @media (max-width: 768px) {
-  .nav-list { gap: 1rem; }
-  .nav-list .nav-label { display: none; }
+  .nav-list { gap: 0.75rem; }
+  .nav-list .nav-label { font-size: 0.6rem; }
 }
 
 /* ── Buttons ── */
