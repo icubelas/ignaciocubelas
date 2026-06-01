@@ -1,16 +1,17 @@
 ---
-// src/components/SeoHead.astro
 interface Props {
   title: string;
   description: string;
   canonical?: string;
   ogImage?: string;
+  ogType?: string;
 }
 const {
   title,
   description,
   canonical = Astro.url.href,
   ogImage = '/og-default.png',
+  ogType = 'website',
 } = Astro.props;
 const siteName = 'Ignacio Cubelas';
 ---
@@ -18,7 +19,9 @@ const siteName = 'Ignacio Cubelas';
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 <!-- Open Graph -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={ogType} />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:site_name" content={siteName} />
 <meta property="og:url" content={canonical} />
 <meta property="og:title" content={`${title} — ${siteName}`} />
 <meta property="og:description" content={description} />

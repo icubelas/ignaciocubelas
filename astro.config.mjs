@@ -14,5 +14,5 @@ export default defineConfig({
   },
 
   adapter: cloudflare(),
-  integrations: [sitemap()]
+  integrations: [sitemap({ lastmod: new Date() })]
 });
