@@ -25,18 +25,29 @@ const personSchema = {
   "name": "Ignacio Cubelas",
   "url": "https://ignaciocubelas.com",
   "image": "https://ignaciocubelas.com/og-default.png",
-  "description": "Consultor en automatización, IA aplicada y digitalización de PYMEs",
+  "description": "Consultor en IA generativa, automatización de procesos y digitalización de PYMEs. Background en gestión empresarial y comunicación corporativa.",
   "sameAs": [
     "https://linkedin.com/in/icubelas",
     "https://github.com/iCBCreate"
   ],
-  "jobTitle": "Consultor en tecnología, automatización e IA",
-  "knowsAbout": ["Inteligencia Artificial", "Automatización", "Python", "Astro", "LLMs", "n8n", "Cloudflare"]
+  "jobTitle": "Consultor en IA y automatización",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Vigo",
+    "addressRegion": "Galicia",
+    "addressCountry": "ES"
+  },
+  "alumniOf": "Galicia Business School",
+  "knowsAbout": [
+    "Inteligencia Artificial Generativa", "Automatización de procesos",
+    "Python", "Claude", "Codex", "LLMs", "n8n", "Cloudflare",
+    "Astro", "Digitalización de PYMEs", "Gestión empresarial"
+  ]
 };
 ---
 <BaseLayout
   title="Consultor en Automatización e IA"
-  description="Ignacio Cubelas — consultor especializado en automatización de procesos, IA aplicada y digitalización de PYMEs. Proyectos reales, resultados medibles.">
+  description="Ignacio Cubelas, Vigo — consultor en IA generativa, automatización de procesos y digitalización de PYMEs. Construyo sistemas que funcionan. Disponible.">
 <Fragment slot="head">
   <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 </Fragment>
@@ -155,8 +166,25 @@ const personSchema = {
       </div>
       <a href="/sobre" class="link-hover">Ver más →</a>
     </div>
-    <!-- Contenido pendiente -->
-    <p style="font-family:var(--font-body); color:var(--color-muted); font-size:1rem; line-height:1.7;">&mdash;</p>
+    <div style="max-width:720px; display:flex; flex-direction:column; gap:1.5rem;">
+      <p style="font-family:var(--font-body); font-size:1.1rem; color:var(--color-text); line-height:1.8; margin:0;">
+        Vengo del negocio antes que de la tecnología. Ocho años gestionando una empresa propia
+        y siete liderando comunicación corporativa me enseñaron lo que ningún bootcamp enseña:
+        cómo funciona una organización cuando los recursos son limitados y las decisiones tienen consecuencias reales.
+      </p>
+      <p style="font-family:var(--font-body); font-size:1.1rem; color:var(--color-text); line-height:1.8; margin:0;">
+        Hoy trabajo en la intersección entre IA generativa y automatización operativa.
+        Elijo la herramienta según el problema —Claude, Codex, n8n, Python, o lo que haga
+        falta— y acompaño a PYMEs en procesos de digitalización con retorno real.
+        En Galicia Business School trabajo directamente con empresas: detecto qué tecnología
+        tiene sentido para cada negocio y acompaño la implantación.
+      </p>
+      <p style="font-family:var(--font-body); font-size:1.1rem; color:var(--color-muted); line-height:1.8; margin:0; font-style:italic;">
+        Lo que me interesa no es la tecnología en sí, sino el momento en que un proceso que
+        consumía horas de trabajo manual ocurre solo, en segundo plano, sin errores.
+        Que la IA deje de ser una promesa y se convierta en una herramienta con un caso de uso concreto.
+      </p>
+    </div>
   </section>
 
   <!-- Últimos artículos -->
