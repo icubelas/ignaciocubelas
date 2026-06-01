@@ -1,4 +1,31 @@
 User-agent: *
 Allow: /
+Disallow:
+
+# AI Search — permitir para visibilidad en ChatGPT, Perplexity, Google AIO
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Scrapers de entrenamiento — bloquear
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
 
 Sitemap: https://ignaciocubelas.com/sitemap-index.xml

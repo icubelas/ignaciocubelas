@@ -1,0 +1,21 @@
+# Ignacio Cubelas
+> Consultor en IA generativa, automatización de procesos y digitalización de PYMEs. Vigo, Galicia.
+
+## Páginas principales
+- [Inicio](https://ignaciocubelas.com/): Perfil profesional y últimos artículos sobre IA y automatización
+- [Sobre mí](https://ignaciocubelas.com/sobre/): Trayectoria profesional, enfoque y filosofía de trabajo
+- [Proyectos](https://ignaciocubelas.com/proyectos/): CuentasKlaras, IdentidadArtificial, SCITP
+- [Experiencia](https://ignaciocubelas.com/experiencia/): Galicia Business School, Escuela Aura, AJE Pontevedra
+- [Artículos](https://ignaciocubelas.com/articulos/): Posts sobre automatización con n8n, IA generativa y herramientas
+- [Contacto](https://ignaciocubelas.com/contacto/): icubelas@gmail.com
+
+## Quién soy
+Vengo del negocio antes que de la tecnología. Ocho años gestionando una empresa propia y siete liderando comunicación corporativa. Hoy trabajo en la intersección entre IA generativa y automatización operativa: Claude, Codex, n8n, Python, Astro, Cloudflare.
+
+## Disponibilidad
+- Consultoría en IA y automatización de procesos para PYMEs
+- Posiciones senior en equipos tech
+
+## Perfiles
+- LinkedIn: https://linkedin.com/in/icubelas
+- GitHub: https://github.com/iCBCreate
