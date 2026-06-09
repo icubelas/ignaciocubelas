@@ -1,9 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const aboutSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "Experiencia — Ignacio Cubelas",
+  "url": "https://ignaciocubelas.com/experiencia",
+  "mainEntity": { "@id": "https://ignaciocubelas.com/#person" }
+};
 ---
 <BaseLayout
   title="Experiencia"
   description="De arreglar ordenadores de crío a construir sistemas de IA para empresas. La trayectoria de Ignacio Cubelas, contada como historia y no como CV.">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(aboutSchema)} />
+  </Fragment>
 
   <article class="page-shell">
     <header class="page-header reveal">

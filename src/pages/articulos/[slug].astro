@@ -22,13 +22,18 @@ const articleSchema = {
   "datePublished": post.data.pubDate.toISOString(),
   "author": {
     "@type": "Person",
+    "@id": "https://ignaciocubelas.com/#person",
     "name": "Ignacio Cubelas",
     "url": "https://ignaciocubelas.com"
   },
   "publisher": {
     "@type": "Organization",
     "name": "Ignacio Cubelas",
-    "url": "https://ignaciocubelas.com"
+    "url": "https://ignaciocubelas.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ignaciocubelas.com/og-default.png"
+    }
   },
   "mainEntityOfPage": {
     "@type": "WebPage",

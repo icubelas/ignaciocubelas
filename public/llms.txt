@@ -5,12 +5,12 @@
 - [Inicio](https://ignaciocubelas.com/): Perfil profesional y marco de trabajo sobre tecnología aplicada, automatización e IA
 - [Sobre mí](https://ignaciocubelas.com/sobre/): Trayectoria profesional, enfoque y filosofía de trabajo
 - [Proyectos](https://ignaciocubelas.com/proyectos/): IdentidadArtificial como publicación y sistema editorial propio
-- [Experiencia](https://ignaciocubelas.com/experiencia/): Galicia Business School, Escuela Aura, AJE Pontevedra
+- [Experiencia](https://ignaciocubelas.com/experiencia/): Trayectoria contada como historia — del origen técnico de la infancia a 8 años de empresa propia y 7 dirigiendo comunicación
 - [Artículos](https://ignaciocubelas.com/articulos/): Lecturas y piezas seleccionadas sobre IA, automatización y tecnología aplicada
 - [Contacto](https://ignaciocubelas.com/contacto/): icubelas@gmail.com
 
 ## Quién soy
-Vengo del negocio antes que de la tecnología. He trabajado en empresa propia, comunicación corporativa y proyectos de digitalización. Hoy miro la inteligencia artificial desde los procesos: qué se repite, qué información falta y qué herramientas pueden sostenerse cuando dejan de ser una prueba.
+Vengo del negocio antes que de la tecnología, aunque la tecnología siempre estuvo ahí: de crío arreglaba ordenadores y monté mi primera web en HTML a los 12. Ocho años con empresa propia y siete dirigiendo comunicación corporativa me enseñaron cómo funciona una organización por dentro. Hoy trabajo en la intersección entre IA generativa y automatización: empiezo por el atasco —qué tarea se repite, quién la odia, cuántas horas se come— y después elijo la herramienta. Acompaño a PYMEs en digitalización desde Galicia Business School.
 
 ## Proyecto destacado
 - IdentidadArtificial: publicación sobre inteligencia artificial, sistemas editoriales y tecnología aplicada. https://identidadartificial.com

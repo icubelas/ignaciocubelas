@@ -31,6 +31,7 @@ const ideas = [
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": "https://ignaciocubelas.com/#person",
   "name": "Ignacio Cubelas",
   "url": "https://ignaciocubelas.com",
   "image": "https://ignaciocubelas.com/og-default.png",
@@ -46,7 +47,10 @@ const personSchema = {
     "addressRegion": "Galicia",
     "addressCountry": "ES"
   },
-  "alumniOf": "Galicia Business School",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Galicia Business School"
+  },
   "knowsAbout": [
     "Inteligencia Artificial Generativa", "Automatización de procesos",
     "Python", "Claude", "Codex", "LLMs", "n8n", "Cloudflare",
