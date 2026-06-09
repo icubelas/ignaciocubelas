@@ -1,113 +1,103 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { experience } from '../content/experience';
 ---
 <BaseLayout
   title="Experiencia"
-  description="Trayectoria profesional de Ignacio Cubelas: gestión empresarial, comunicación corporativa y tecnología. Consultor IA en Galicia Business School.">
+  description="De arreglar ordenadores de crío a construir sistemas de IA para empresas. La trayectoria de Ignacio Cubelas, contada como historia y no como CV.">
 
-  <section class="page-shell">
+  <article class="page-shell">
     <header class="page-header reveal">
       <span class="page-number">04</span>
       <div>
         <p class="page-label">Experiencia</p>
-        <h1 class="page-title">Trayectoria pegada a operaciones reales.</h1>
+        <h1 class="page-title">No empecé en la tecnología. Pero siempre estuvo ahí.</h1>
         <p class="page-intro">
-          Gestión empresarial, comunicación y digitalización. El hilo común:
-          traducir objetivos de negocio en sistemas, procesos y decisiones mantenibles.
+          Esta no es la lista de empresas por las que he pasado —para eso está LinkedIn—.
+          Es lo que me llevo de cada sitio, y de dónde viene todo.
         </p>
       </div>
     </header>
 
-    <div class="experience-list reveal-list">
-      {experience.map(exp => (
-        <article class="experience-item">
-          <div class="exp-meta">
-            <span class="exp-period">{exp.period}</span>
+    <div class="editorial-grid reveal">
+      <div class="editorial-text">
+        <p>
+          De pequeño tenía ordenadores en casa, y como muchos de mi generación me dedicaba a
+          destrozarlos y volver a montarlos. Ahí, sin saberlo, aprendí lo que era una BIOS, una
+          UEFI y por qué a veces una máquina no arranca. A los 12 monté mi primera web en HTML
+          un día de Semana Santa, porque me aburría. No sabía que aquello tenía nombre ni que
+          serviría para nada: solo quería que algo de mi cabeza apareciera en una pantalla.
+        </p>
+        <p>
+          Lo demás vino del negocio. Ocho años levantando de cero una escuela de auxiliares de
+          vuelo hasta llevarla a tres ciudades, tomando decisiones con el dinero justo y sin red
+          debajo. Siete dirigiendo comunicación con un equipo a cargo, traduciendo lo que la
+          empresa quería en algo que la gente entendiera. Años en una junta directiva viendo,
+          desde dentro, cómo respira el tejido empresarial gallego.
+        </p>
+        <p>
+          De todo eso no me llevo un cargo. Me llevo una intuición: sé dónde se atasca una
+          organización antes de que nadie lo diga en voz alta, y sé lo que cuesta una hora de
+          trabajo manual repetida cada semana, porque la he pagado.
+        </p>
+        <p class="muted">
+          Y al final el crío que arreglaba ordenadores y montaba webs en Semana Santa seguía ahí.
+          En algún momento la tecnología dejó de ser un hobby de fondo y pasó a primer plano:
+          hoy construyo los sistemas que antes solo intuía que hacían falta.
+        </p>
+      </div>
+
+      <aside class="editorial-panel">
+        <div class="meta-list">
+          <div class="meta-item">
+            <span class="meta-label">Negocio</span>
+            <span class="meta-value">8 años · empresa propia</span>
           </div>
-          <div class="exp-content">
-            <h2 class="exp-role">{exp.role}</h2>
-            <span class="exp-company">{exp.company}</span>
-            <ul class="exp-bullets">
-              {exp.bullets.map(bullet => (
-                <li>{bullet}</li>
-              ))}
-            </ul>
+          <div class="meta-item">
+            <span class="meta-label">Comunicación</span>
+            <span class="meta-value">7 años · equipo a cargo</span>
           </div>
-        </article>
-      ))}
+          <div class="meta-item">
+            <span class="meta-label">Hoy</span>
+            <span class="meta-value">IA y automatización para PYMEs</span>
+          </div>
+        </div>
+        <div class="aside-links">
+          <a href="https://linkedin.com/in/icubelas" target="_blank" rel="noopener noreferrer" class="meta-link">
+            Las fechas, en LinkedIn →
+          </a>
+          <a href="/proyectos" class="meta-link">
+            Ver proyectos →
+          </a>
+          <a href="/contacto" class="meta-link">
+            Contactar →
+          </a>
+        </div>
+      </aside>
     </div>
 
-  </section>
+  </article>
 </BaseLayout>
 
 <style>
-  .experience-list {
+  .aside-links {
     border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
   }
 
-  .experience-item {
-    display: grid;
-    grid-template-columns: 160px 1fr;
-    gap: 3rem;
-    padding: clamp(1.6rem, 3vw, 2.4rem) 0;
-    border-bottom: 1px solid var(--color-border);
-    align-items: start;
-  }
-
-  .exp-meta {
-    padding-top: 0.2rem;
-  }
-  .exp-period {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
+  .meta-link {
     color: var(--color-muted);
-    white-space: nowrap;
-  }
-
-  .exp-role {
-    font-family: var(--font-display);
-    font-size: clamp(1.55rem, 2.6vw, 2.5rem);
-    font-weight: 700;
-    line-height: 1.05;
-    margin: 0 0 0.25rem;
-    text-wrap: balance;
-  }
-  .exp-company {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.08em;
+    text-decoration: none;
     text-transform: uppercase;
-    color: var(--color-accent);
-  }
-  .exp-bullets {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-  .exp-bullets li {
-    font-family: var(--font-body);
-    font-size: 0.98rem;
-    line-height: 1.62;
-    color: var(--color-muted);
-    padding-left: 1.25rem;
-    position: relative;
-  }
-  .exp-bullets li::before {
-    content: '—';
-    position: absolute;
-    left: 0;
-    color: var(--color-border);
+    transition: color 150ms;
   }
 
-  @media (max-width: 768px) {
-    .experience-item { grid-template-columns: 1fr; gap: 0.75rem; }
-    .exp-meta { padding-top: 0; }
-  }
+  .meta-link:hover { color: var(--color-accent); }
 </style>
