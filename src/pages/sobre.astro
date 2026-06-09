@@ -35,17 +35,21 @@ const profileSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(profileSchema)} />
   </Fragment>
 
-  <article class="sobre-page">
-
-    <header class="section-header reveal">
-      <div class="section-number-row">
-        <span class="section-number">01</span>
-        <h1 class="section-label">Sobre mí</h1>
+  <article class="page-shell">
+    <header class="page-header reveal">
+      <span class="page-number">01</span>
+      <div>
+        <p class="page-label">Sobre mí</p>
+        <h1 class="page-title">Negocio, comunicación y tecnología aplicada.</h1>
+        <p class="page-intro">
+          Una trayectoria construida cerca de empresas reales: operaciones, marca,
+          digitalización y sistemas que tienen que funcionar cuando dejan de ser una prueba.
+        </p>
       </div>
     </header>
 
-    <div class="sobre-body reveal">
-      <div class="bio-text">
+    <div class="editorial-grid reveal">
+      <div class="editorial-text">
         <p>
           Vengo del negocio antes que de la tecnología. Ocho años gestionando una empresa propia
           y siete liderando comunicación corporativa me enseñaron lo que ningún bootcamp enseña:
@@ -64,27 +68,29 @@ const profileSchema = {
           automatización que conectan plataformas sin intervención manual. Todo código propio,
           sin depender de SaaS de terceros cuando no tiene sentido.
         </p>
-        <p class="philosophy">
+        <p class="muted">
           Lo que me interesa no es la tecnología en sí, sino el momento en que un proceso que
           consumía horas de trabajo manual ocurre solo, en segundo plano, sin errores.
           Que la IA deje de ser una promesa y se convierta en una herramienta con un caso de uso concreto.
         </p>
       </div>
 
-      <aside class="bio-meta">
-        <div class="meta-block">
-          <span class="meta-label">Ubicación</span>
-          <span class="meta-value">Vigo, Galicia</span>
+      <aside class="editorial-panel">
+        <div class="meta-list">
+          <div class="meta-item">
+            <span class="meta-label">Ubicación</span>
+            <span class="meta-value">Vigo, Galicia</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Disponibilidad</span>
+            <span class="meta-value available">Disponible</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Enfoque</span>
+            <span class="meta-value">Empleo senior · Consultoría</span>
+          </div>
         </div>
-        <div class="meta-block">
-          <span class="meta-label">Disponibilidad</span>
-          <span class="meta-value available">Disponible</span>
-        </div>
-        <div class="meta-block">
-          <span class="meta-label">Enfoque</span>
-          <span class="meta-value">Empleo senior · Consultoría</span>
-        </div>
-        <div class="meta-links">
+        <div class="aside-links">
           <a href="https://linkedin.com/in/icubelas" target="_blank" rel="noopener noreferrer" class="meta-link">
             LinkedIn →
           </a>
@@ -102,114 +108,25 @@ const profileSchema = {
 </BaseLayout>
 
 <style>
-  .sobre-page {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 3rem 6rem;
-  }
-
-  .section-header {
+  .aside-links {
     border-top: 1px solid var(--color-border);
-    padding-top: 3rem;
-    margin-top: 0;
-    margin-bottom: 3rem;
-  }
-  .section-number-row {
-    display: flex;
-    align-items: baseline;
-    gap: 2rem;
-  }
-  .section-number {
-    font-family: var(--font-display);
-    font-size: 3.5rem;
-    font-weight: 900;
-    color: var(--color-accent);
-    line-height: 1;
-  }
-  .section-label {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    margin: 0;
-  }
-
-  .sobre-body {
-    display: grid;
-    grid-template-columns: 1fr 280px;
-    gap: 5rem;
-    align-items: start;
-  }
-
-  .bio-text p {
-    font-family: var(--font-body);
-    font-size: 1.1rem;
-    line-height: 1.85;
-    color: var(--color-text);
-    margin: 0 0 1.5rem;
-  }
-  .bio-text p.philosophy {
-    color: var(--color-muted);
-    font-style: italic;
-    margin-bottom: 0;
-  }
-
-  .bio-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    border-left: 1px solid var(--color-border);
-    padding-left: 2rem;
-  }
-  .meta-block {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-  .meta-label {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-  }
-  .meta-value {
-    font-family: var(--font-body);
-    font-size: 0.9375rem;
-    color: var(--color-text);
-  }
-  .meta-value.available::before {
-    content: '● ';
-    color: var(--color-accent);
-  }
-  .meta-links {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    padding-top: 0.5rem;
-    border-top: 1px solid var(--color-border);
+    margin-top: 1.5rem;
+    padding-top: 1rem;
   }
+
   .meta-link {
+    color: var(--color-muted);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-muted);
     text-decoration: none;
+    text-transform: uppercase;
     transition: color 150ms;
   }
-  .meta-link:hover { color: var(--color-accent); }
 
-  @media (max-width: 900px) {
-    .sobre-body { grid-template-columns: 1fr; gap: 2.5rem; }
-    .bio-meta { border-left: none; border-top: 1px solid var(--color-border); padding-left: 0; padding-top: 1.5rem; }
-  }
-  @media (max-width: 768px) {
-    .sobre-page { padding: 0 1.5rem 4rem; }
-    .section-header { padding-top: 2rem; margin-bottom: 2rem; }
-  }
+  .meta-link:hover { color: var(--color-accent); }
 </style>

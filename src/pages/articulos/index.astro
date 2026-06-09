@@ -10,36 +10,34 @@ const posts = (await getCollection('articulos', ({ data }) => !data.draft))
   title="Artículos"
   description="Artículos sobre IA generativa, automatización de procesos y tecnología aplicada. Por Ignacio Cubelas.">
 
-  <section style="max-width: 1400px; margin: 0 auto; padding: 4rem 3rem 6rem;">
-    <div style="display:flex; align-items:baseline; gap:2rem; margin-bottom:3rem; border-top:1px solid var(--color-border); padding-top:3rem;">
-      <span style="font-family:var(--font-display); font-size:3.5rem; font-weight:900; color:var(--color-accent); line-height:1;">02</span>
-      <h1 style="font-family:var(--font-mono); font-size:0.75rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--color-muted); margin:0;">
-        Artículos
-      </h1>
-    </div>
+  <section class="page-shell">
+    <header class="page-header reveal">
+      <span class="page-number">02</span>
+      <div>
+        <p class="page-label">Artículos</p>
+        <h1 class="page-title">Lecturas para separar señal de ruido.</h1>
+        <p class="page-intro">
+          Comentarios y piezas sobre IA generativa, automatización y tecnología aplicada.
+          Pocas entradas, con contexto, mejor que ruido constante.
+        </p>
+      </div>
+    </header>
 
     {posts.length === 0 ? (
-      <p style="font-family:var(--font-body); color:var(--color-muted);">Próximamente.</p>
+      <p class="muted-text">Próximamente.</p>
     ) : (
-      <div style="display:flex; flex-direction:column; gap:0;">
+      <div class="article-list reveal-list">
         {posts.map(post => (
           <a href={`/articulos/${post.id}`}
-             style="display:grid; grid-template-columns: 8rem 1fr auto; align-items:baseline; gap:2rem; padding:1.75rem 0; border-bottom:1px solid var(--color-border); text-decoration:none; color:inherit; transition:background 150ms;"
              class="article-row">
-            <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--color-muted); letter-spacing:0.04em;">
+            <span class="article-date">
               {formatDateShort(post.data.pubDate)}
             </span>
             <div>
-              <h2 style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; line-height:1.2; margin:0 0 0.35rem; color:var(--color-text); text-wrap:balance;">
-                {post.data.title}
-              </h2>
-              <p style="font-family:var(--font-body); font-size:0.875rem; color:var(--color-muted); line-height:1.5; margin:0; text-wrap:pretty;">
-                {post.data.description}
-              </p>
+              <h2>{post.data.title}</h2>
+              <p>{post.data.description}</p>
             </div>
-            <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-accent); white-space:nowrap;">
-              Leer →
-            </span>
+            <span class="article-action">Leer →</span>
           </a>
         ))}
       </div>
@@ -48,11 +46,68 @@ const posts = (await getCollection('articulos', ({ data }) => !data.draft))
 </BaseLayout>
 
 <style>
-  .article-row:hover h2 { color: var(--color-accent); }
+  .article-list {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .article-row {
+    align-items: baseline;
+    border-bottom: 1px solid var(--color-border);
+    color: inherit;
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 8rem minmax(0, 1fr) auto;
+    padding: 1.6rem 0;
+    text-decoration: none;
+  }
+
+  .article-date,
+  .article-action {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .article-action {
+    color: var(--color-accent);
+    text-transform: uppercase;
+  }
+
+  .article-row h2 {
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.8vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    margin: 0 0 0.45rem;
+    text-wrap: balance;
+    transition: color 150ms;
+  }
+
+  .article-row p {
+    color: var(--color-muted);
+    font-size: 0.96rem;
+    line-height: 1.55;
+    margin: 0;
+    max-width: 720px;
+    text-wrap: pretty;
+  }
+
+  .article-row:hover h2 {
+    color: var(--color-accent);
+  }
 
   @media (max-width: 768px) {
-    section { padding: 2rem 1.5rem 4rem !important; }
-    .article-row { grid-template-columns: 1fr !important; gap: 0.5rem !important; }
-    .article-row span:last-child { display: none; }
+    .article-row {
+      gap: 0.7rem;
+      grid-template-columns: 1fr;
+    }
+
+    .article-action {
+      display: none;
+    }
   }
 </style>

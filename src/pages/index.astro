@@ -4,19 +4,28 @@ import { getCollection } from 'astro:content';
 
 const allPosts = (await getCollection('articulos', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const recentPosts = allPosts.slice(0, 3);
+const featuredPost = allPosts[0];
 
 function formatDate(date: Date) {
   return date.toLocaleDateString('es-ES', { year: 'numeric', month: 'short' });
 }
 
-const chips = [
-  { label: 'IA Aplicada',    bg: '#E63030', rot: '-2deg'  },
-  { label: 'Automatización', bg: '#2563EB', rot: '1.5deg' },
-  { label: 'n8n',            bg: '#7C3AED', rot: '-1deg'  },
-  { label: 'Python',         bg: '#059669', rot: '2deg'   },
-  { label: 'Sistemas',       bg: '#D97706', rot: '-1.5deg'},
-  { label: 'Cloudflare',     bg: '#0891B2', rot: '1deg'   },
+const ideas = [
+  {
+    label: 'Idea',
+    title: 'Primero el criterio, después la herramienta',
+    text: 'La automatización útil no empieza en una app concreta. Empieza cuando entiendes qué decisión se repite, qué información falta y qué parte del proceso merece convertirse en sistema.',
+  },
+  {
+    label: 'Lectura',
+    title: 'Leer tecnología como señal, no como novedad',
+    text: 'Me interesan las noticias que ayudan a entender hacia dónde se mueven los procesos, los equipos y las herramientas. No todo lanzamiento cambia algo; algunas señales sí.',
+  },
+  {
+    label: 'Sistema',
+    title: 'Un buen sistema reduce decisiones pendientes',
+    text: 'Si una solución necesita explicación constante, vigilancia manual o excepciones diarias, quizá no era un sistema. La tecnología tiene que sobrevivir al lunes siguiente.',
+  },
 ];
 
 const personSchema = {
@@ -46,260 +55,436 @@ const personSchema = {
 };
 ---
 <BaseLayout
-  title="Consultor en Automatización e IA"
-  description="Ignacio Cubelas, Vigo — consultor en IA generativa, automatización de procesos y digitalización de PYMEs. Construyo sistemas que funcionan. Disponible.">
-<Fragment slot="head">
-  <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-</Fragment>
+  title="Tecnología aplicada, automatización e IA"
+  description="Ignacio Cubelas — ideas, lecturas y contexto profesional sobre tecnología aplicada, automatización, inteligencia artificial y sistemas.">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  </Fragment>
 
-  <!-- Hero -->
-  <section class="hero-section">
-    <!-- Blobs animados de fondo -->
-    <div class="hero-bg" aria-hidden="true">
-      <div class="blob blob-1"></div>
-      <div class="blob blob-2"></div>
-      <div class="blob blob-3"></div>
-    </div>
-
-    <!-- Top: chips superiores + badge ubicación -->
-    <div class="hero-top-bar" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:2.5rem;">
-      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
-        {chips.slice(0, 4).map(c => (
-          <span style={`
-            background: ${c.bg};
-            color: #fff;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 0.5rem 1rem;
-            display: inline-block;
-            transform: rotate(${c.rot});
-            border-radius: 4px;
-          `}>{c.label}</span>
-        ))}
-      </div>
-      <div style="
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        letter-spacing: 0.1em;
-        color: rgba(255,255,255,0.4);
-        text-align: right;
-        line-height: 2;
-        text-transform: uppercase;
-      ">
-        Vigo · España<br/>
-        <span style="color:#E63030;">●</span> Disponible
-      </div>
-    </div>
-
-    <!-- Centro: nombre + línea + tagline -->
-    <div style="align-self: center;">
-      <h1 style="
-        font-family: var(--font-display);
-        font-size: clamp(4rem, 11vw, 8rem);
-        font-weight: 900;
-        line-height: 0.95;
-        letter-spacing: -0.02em;
-        color: #fff;
-        margin: 0 0 1.5rem;
-        text-wrap: balance;
-      ">
-        Ignacio<br/>Cubelas
-      </h1>
-      <div style="height:3px; background:#E63030; margin-bottom:1.5rem; max-width:500px; border-radius:2px;"></div>
-      <p style="
-        font-family: var(--font-body);
-        font-size: clamp(1rem, 1.8vw, 1.2rem);
-        color: rgba(255,255,255,0.55);
-        margin: 0 0 0.4rem;
-        text-wrap: pretty;
-      ">
-        Del negocio a la tecnología.
+  <section class="home-hero">
+    <div class="hero-index" aria-hidden="true">01</div>
+    <div class="hero-content">
+      <p class="eyebrow">Tecnología aplicada · Automatización · IA</p>
+      <h1>Automatizar no es acelerar ruido. Es decidir qué merece convertirse en sistema.</h1>
+      <p class="hero-summary">
+        Soy Ignacio Cubelas. Trabajo entre negocio, tecnología y comunicación, y miro la
+        inteligencia artificial desde los procesos: qué se repite, qué información falta y
+        qué herramientas pueden sostenerse cuando dejan de ser una prueba.
       </p>
-      <p style="
-        font-family: var(--font-body);
-        font-size: clamp(1rem, 1.8vw, 1.2rem);
-        color: #fff;
-        font-weight: 600;
-        margin: 0;
-        text-wrap: pretty;
-      ">
-        Digitalización · Automatización · IA aplicada.
-      </p>
-    </div>
-
-    <!-- Bottom: CTAs + 2 chips extras -->
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; padding-top:2.5rem;">
-      <div style="display:flex; gap:1.5rem; align-items:center; flex-wrap:wrap;">
-        <a href="#articulos" class="btn-hero">Ver artículos →</a>
-      </div>
-      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-        {chips.slice(4).map(c => (
-          <span style={`
-            background: ${c.bg};
-            color: #fff;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 0.5rem 1rem;
-            display: inline-block;
-            transform: rotate(${c.rot});
-            border-radius: 4px;
-          `}>{c.label}</span>
-        ))}
+      <div class="hero-actions" aria-label="Acciones principales">
+        <a href="/contacto" class="action action-primary">Contactar</a>
+        <a href="#lectura" class="action action-accent">Lectura</a>
+        <a href="#contexto" class="action">Contexto</a>
       </div>
     </div>
   </section>
 
-  <!-- Perfil -->
-  <section id="perfil" class="article-section" style="max-width: 1400px; margin: 0 auto; padding: 0 3rem 5rem;">
-    <div style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:3rem; border-top:1px solid var(--color-border); padding-top:3rem;">
-      <div style="display:flex; align-items:baseline; gap:2rem;">
-        <span style="font-family:var(--font-display); font-size:3.5rem; font-weight:900; color:var(--color-accent); line-height:1;">01</span>
-        <h2 style="font-family:var(--font-mono); font-size:0.75rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--color-muted); margin:0;">
-          Perfil
-        </h2>
+  <section class="home-grid" aria-label="Portada editorial">
+    <article id="lectura" class="feature feature-reading reveal">
+      <div class="section-kicker">
+        <span>Lectura</span>
+        {featuredPost && <time datetime={featuredPost.data.pubDate.toISOString()}>{formatDate(featuredPost.data.pubDate)}</time>}
       </div>
-      <a href="/sobre" class="link-hover">Ver más →</a>
-    </div>
-    <div style="max-width:720px; display:flex; flex-direction:column; gap:1.5rem;">
-      <p style="font-family:var(--font-body); font-size:1.1rem; color:var(--color-text); line-height:1.8; margin:0;">
-        Vengo del negocio antes que de la tecnología. Ocho años gestionando una empresa propia
-        y siete liderando comunicación corporativa me enseñaron lo que ningún bootcamp enseña:
-        cómo funciona una organización cuando los recursos son limitados y las decisiones tienen consecuencias reales.
+      {featuredPost ? (
+        <>
+          <h2>{featuredPost.data.title}</h2>
+          <p>{featuredPost.data.description}</p>
+          <a href={`/articulos/${featuredPost.id}`} class="text-link">Leer con contexto →</a>
+        </>
+      ) : (
+        <>
+          <h2>Una lectura para separar señal de ruido.</h2>
+          <p>Este espacio destaca noticias, artículos o cambios que merecen una lectura pausada sobre IA, sistemas y automatización.</p>
+        </>
+      )}
+    </article>
+
+    <aside id="contexto" class="feature feature-context reveal">
+      <div class="section-kicker">
+        <span>Contexto</span>
+        <span>Vigo · disponible</span>
+      </div>
+      <h2>Un perfil entre gestión, comunicación y sistemas.</h2>
+      <p>
+        He trabajado en empresa propia, comunicación corporativa y proyectos de digitalización.
+        Esa mezcla me lleva a mirar la tecnología desde el uso real: dónde se atasca un equipo,
+        qué trabajo se repite y qué solución puede mejorar el proceso sin hacerlo más pesado.
       </p>
-      <p style="font-family:var(--font-body); font-size:1.1rem; color:var(--color-text); line-height:1.8; margin:0;">
-        Hoy trabajo en la intersección entre IA generativa y automatización operativa.
-        Elijo la herramienta según el problema —Claude, Codex, n8n, Python, o lo que haga
-        falta— y acompaño a PYMEs en procesos de digitalización con retorno real.
-        En Galicia Business School trabajo directamente con empresas: detecto qué tecnología
-        tiene sentido para cada negocio y acompaño la implantación.
-      </p>
-      <p style="font-family:var(--font-body); font-size:1.1rem; color:var(--color-muted); line-height:1.8; margin:0; font-style:italic;">
-        Lo que me interesa no es la tecnología en sí, sino el momento en que un proceso que
-        consumía horas de trabajo manual ocurre solo, en segundo plano, sin errores.
-        Que la IA deje de ser una promesa y se convierta en una herramienta con un caso de uso concreto.
-      </p>
-    </div>
+      <a href="/sobre" class="text-link">Ver contexto profesional →</a>
+    </aside>
   </section>
 
-  <!-- Últimos artículos -->
-  <section id="articulos" class="article-section" style="max-width: 1400px; margin: 0 auto; padding: 0 3rem 5rem;">
-    <div style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:3rem; border-top:1px solid var(--color-border); padding-top:3rem;">
-      <div style="display:flex; align-items:baseline; gap:2rem;">
-        <span style="font-family:var(--font-display); font-size:3.5rem; font-weight:900; color:var(--color-accent); line-height:1;">02</span>
-        <h2 style="font-family:var(--font-mono); font-size:0.75rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--color-muted); margin:0;">
-          Últimos artículos
-        </h2>
-      </div>
-      <a href="/articulos" class="link-hover">Ver todos →</a>
+  <section class="ideas-section reveal">
+    <div class="section-heading">
+      <span class="section-number">02</span>
+      <h2>Ideas para seguir pensando</h2>
     </div>
-    <div class="article-grid" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:1.5rem;">
-      {recentPosts.map(post => (
-        <a href={`/articulos/${post.id}`} style="text-decoration:none; display:flex; flex-direction:column; background:var(--color-bg); border:1px solid var(--color-border); padding:1.75rem; transition:border-color 200ms, transform 200ms; color:inherit;" class="article-card">
-          <span style="font-family:var(--font-mono); font-size:0.7rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--color-muted); margin-bottom:1rem;">{formatDate(post.data.pubDate)}</span>
-          <h3 style="font-family:var(--font-display); font-size:1.4rem; font-weight:800; line-height:1.2; margin:0 0 0.75rem; color:var(--color-text); text-wrap:balance;">{post.data.title}</h3>
-          <p style="font-family:var(--font-body); font-size:0.875rem; color:var(--color-muted); line-height:1.6; margin:0; flex:1; text-wrap:pretty;">{post.data.description}</p>
-          <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-accent); margin-top:1.5rem;">Leer →</span>
-        </a>
+    <div class="idea-list">
+      {ideas.map((idea) => (
+        <article class="idea-row">
+          <span class={`idea-label idea-${idea.label.toLowerCase()}`}>{idea.label}</span>
+          <div>
+            <h3>{idea.title}</h3>
+            <p>{idea.text}</p>
+          </div>
+        </article>
       ))}
     </div>
   </section>
 
+  <section class="contact-strip reveal">
+    <div>
+      <span class="section-number">03</span>
+      <h2>Cuando una conversación pide sistema</h2>
+    </div>
+    <p>
+      Si estás pensando en IA aplicada, automatización, sistemas editoriales o procesos internos
+      que necesitan orden antes que más herramientas, podemos hablarlo con calma.
+    </p>
+    <a href="/contacto" class="action action-primary">Escribirme</a>
+  </section>
 </BaseLayout>
 
 <style>
-  .hero-section {
-    min-height: calc(100vh - 3.5rem);
-    background: #1C1F26;
+  .home-hero {
     display: grid;
-    grid-template-rows: auto 1fr auto;
-    padding: 3rem;
-    position: relative;
-    overflow: hidden;
+    grid-template-columns: minmax(96px, 0.18fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.25rem);
+    margin: 0 auto;
+    max-width: 1440px;
+    min-height: calc(72svh - 3.5rem);
+    padding: clamp(2.75rem, 5.5vw, 4.75rem) 3rem clamp(2.5rem, 5vw, 4rem);
   }
 
-  /* Todos los hijos directos del hero por encima de los blobs */
-  .hero-section > *:not(.hero-bg) {
-    position: relative;
-    z-index: 1;
+  .hero-index {
+    align-self: start;
+    border-top: 6px solid var(--color-accent);
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 4.8vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.85;
+    padding-top: 0.75rem;
   }
 
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
+  .hero-content {
+    align-self: center;
+    max-width: 880px;
   }
 
-  .blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.18;
+  .eyebrow,
+  .section-kicker,
+  .idea-label,
+  .section-number {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
-  .blob-1 {
-    width: 500px;
-    height: 500px;
-    background: #E63030;
-    top: -100px;
-    right: 10%;
-    animation: blob-drift-1 18s ease-in-out infinite;
+  .eyebrow {
+    color: var(--color-blue);
+    margin: 0 0 1.05rem;
   }
 
-  .blob-2 {
-    width: 400px;
-    height: 400px;
-    background: #2563EB;
-    bottom: 0;
-    right: 30%;
-    animation: blob-drift-2 22s ease-in-out infinite;
+  .home-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6.7vw, 7rem);
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 0.95;
+    margin: 0;
+    max-width: 900px;
+    text-wrap: balance;
   }
 
-  .blob-3 {
-    width: 350px;
-    height: 350px;
-    background: #7C3AED;
-    top: 30%;
-    right: 5%;
-    animation: blob-drift-3 16s ease-in-out infinite;
+  .hero-summary {
+    color: var(--color-muted);
+    font-size: clamp(1rem, 1.35vw, 1.16rem);
+    line-height: 1.55;
+    margin: 1.35rem 0 0;
+    max-width: 720px;
+    text-wrap: pretty;
   }
 
-  @keyframes blob-drift-1 {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    33%       { transform: translate(-60px, 40px) scale(1.1); }
-    66%       { transform: translate(40px, -30px) scale(0.95); }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.45rem;
   }
 
-  @keyframes blob-drift-2 {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    40%       { transform: translate(50px, -60px) scale(1.05); }
-    70%       { transform: translate(-40px, 30px) scale(0.9); }
+  .action {
+    border: 1px solid var(--color-border);
+    color: var(--color-muted);
+    display: inline-flex;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 0.72rem 0.9rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: border-color 150ms, color 150ms, background 150ms;
   }
 
-  @keyframes blob-drift-3 {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50%       { transform: translate(-30px, 50px) scale(1.15); }
+  .action:hover {
+    border-color: var(--color-text);
+    color: var(--color-text);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .blob { animation: none; }
+  .action-primary {
+    background: var(--color-text);
+    border-color: var(--color-text);
+    color: var(--color-bg);
   }
 
-  .article-card:hover {
+  .action-primary:hover {
+    background: var(--color-accent);
     border-color: var(--color-accent);
-    transform: translateY(-2px);
+    color: var(--color-bg);
   }
 
-  @media (max-width: 768px) {
-    .hero-section { padding: 1.5rem; }
-    .hero-top-bar { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-    .article-section { padding: 0 1.5rem 3rem !important; }
-    .article-grid { grid-template-columns: 1fr !important; }
+  .action-accent {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .home-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    margin: 0 auto;
+    max-width: 1440px;
+    padding: 0 3rem 5rem;
+  }
+
+  .feature {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    min-height: 20rem;
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .feature-reading {
+    background:
+      linear-gradient(90deg, transparent 0 24%, rgba(47, 99, 120, 0.13) 24% calc(24% + 1px), transparent calc(24% + 1px)),
+      var(--color-surface);
+  }
+
+  .section-kicker {
+    color: var(--color-muted);
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .feature h2,
+  .section-heading h2,
+  .contact-strip h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.8vw, 4rem);
+    font-weight: 700;
+    line-height: 1;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .feature p {
+    color: var(--color-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 1rem 0 0;
+    max-width: 42rem;
+  }
+
+  .text-link {
+    color: var(--color-accent);
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    margin-top: 1.5rem;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .text-link:hover {
+    color: var(--color-text);
+  }
+
+  .ideas-section {
+    margin: 0 auto;
+    max-width: 1440px;
+    padding: 0 3rem 5rem;
+  }
+
+  .section-heading {
+    align-items: baseline;
+    border-top: 1px solid var(--color-border);
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 120px 1fr;
+    padding-top: 2.15rem;
+  }
+
+  .section-number {
+    color: var(--color-accent);
+  }
+
+  .idea-list {
+    border-top: 1px solid var(--color-border);
+    margin-top: 2.15rem;
+  }
+
+  .idea-row {
+    border-bottom: 1px solid var(--color-border);
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 120px 1fr;
+    padding: 1.2rem 0;
+  }
+
+  .idea-label {
+    color: var(--color-muted);
+    padding-top: 0.35rem;
+  }
+
+  .idea-idea { color: var(--color-blue); }
+  .idea-lectura { color: var(--color-accent); }
+  .idea-sistema { color: var(--color-green); }
+
+  .idea-row h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.45vw, 2.15rem);
+    font-weight: 700;
+    line-height: 1.08;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .idea-row p {
+    color: var(--color-muted);
+    font-size: 0.98rem;
+    line-height: 1.55;
+    margin: 0.6rem 0 0;
+    max-width: 48rem;
+  }
+
+  .contact-strip {
+    align-items: end;
+    background: var(--color-surface-2);
+    border-top: 1px solid var(--color-border);
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr minmax(280px, 0.7fr) auto;
+    margin: 0 auto;
+    max-width: 1440px;
+    padding: clamp(2.25rem, 4vw, 3rem) 3rem;
+  }
+
+  .contact-strip p {
+    color: var(--color-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .home-hero,
+    .home-grid,
+    .section-heading,
+    .idea-row,
+    .contact-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .home-hero {
+      min-height: auto;
+      padding: 2.5rem 1.5rem 2.75rem;
+    }
+
+    .hero-index {
+      font-size: 2.55rem;
+      max-width: 6rem;
+    }
+
+    .home-grid,
+    .ideas-section,
+    .contact-strip {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    .feature {
+      min-height: auto;
+    }
+
+    .section-kicker {
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .home-hero {
+      gap: 1.2rem;
+      padding-top: 2rem;
+      padding-bottom: 2.35rem;
+    }
+
+    .hero-index {
+      border-top-width: 4px;
+      font-size: 2.1rem;
+      padding-top: 0.45rem;
+    }
+
+    .eyebrow {
+      font-size: 0.66rem;
+      letter-spacing: 0.07em;
+      margin-bottom: 0.85rem;
+    }
+
+    .home-hero h1 {
+      font-size: clamp(2.35rem, 11vw, 2.85rem);
+      line-height: 0.98;
+    }
+
+    .hero-summary {
+      font-size: 0.98rem;
+      line-height: 1.5;
+      margin-top: 1rem;
+    }
+
+    .hero-actions {
+      gap: 0.55rem;
+      margin-top: 1.15rem;
+    }
+
+    .action {
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      padding: 0.68rem 0.75rem;
+    }
+
+    .feature {
+      padding: 1.35rem;
+    }
+
+    .feature h2,
+    .section-heading h2,
+    .contact-strip h2 {
+      font-size: clamp(1.75rem, 9vw, 2.3rem);
+      line-height: 1.04;
+    }
+
+    .home-grid,
+    .ideas-section,
+    .contact-strip {
+      padding-bottom: 3.5rem;
+    }
   }
 </style>
