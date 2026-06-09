@@ -1,5 +1,9 @@
 # Guía de contenido
 
+> Nota: el inventario vivo de páginas, componentes y fuentes de contenido vive
+> en `docs/site-structure/`. Cuando cambie la web, actualizar esa carpeta junto
+> con esta guía si cambia el tono o el criterio editorial.
+
 ## Tono
 
 - Directo, sin florituras

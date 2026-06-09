@@ -29,15 +29,20 @@ const contactSchema = {
       <span class="page-number">05</span>
       <div>
         <p class="page-label">Contacto</p>
-        <h1 class="page-title">Cuando una conversación pide sistema.</h1>
+        <h1 class="page-title">Cuando algo necesita orden antes que ruido.</h1>
         <p class="page-intro">
-          IA aplicada, automatización, sistemas editoriales o procesos internos
-          que necesitan orden antes que más herramientas.
+          Si tienes un proceso, una idea o un sistema que ordenar, escríbeme.
+          Me interesan las conversaciones donde la tecnología tiene que aclarar,
+          conectar o hacer avanzar trabajo real.
         </p>
       </div>
     </header>
 
     <div class="contacto-body editorial-panel reveal">
+      <p class="contact-note">
+        Mejor si el punto de partida es concreto: qué ocurre ahora, qué frena el avance
+        y qué debería quedar funcionando cuando deje de ser una prueba.
+      </p>
       <ul class="contact-list">
         <li class="contact-item">
           <span class="contact-type">Email</span>
@@ -71,8 +76,18 @@ const contactSchema = {
   .contact-list {
     list-style: none;
     padding: 0;
-    margin: 0;
+    margin: 1.35rem 0 0;
   }
+
+  .contact-note {
+    color: var(--color-muted);
+    font-size: clamp(1rem, 1.25vw, 1.08rem);
+    line-height: 1.64;
+    margin: 0;
+    max-width: 640px;
+    text-wrap: pretty;
+  }
+
   .contact-item {
     display: grid;
     grid-template-columns: 100px 1fr;
@@ -103,6 +118,8 @@ const contactSchema = {
     font-family: var(--font-body);
     font-size: 1rem;
     color: var(--color-text);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     text-decoration: none;
     transition: color 150ms;
   }
@@ -110,5 +127,13 @@ const contactSchema = {
 
   @media (max-width: 768px) {
     .contact-item { grid-template-columns: 80px 1fr; gap: 1rem; }
+  }
+
+  @media (max-width: 430px) {
+    .contact-item {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+      padding: 1.2rem 0;
+    }
   }
 </style>

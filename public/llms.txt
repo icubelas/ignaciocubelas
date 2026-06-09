@@ -1,20 +1,24 @@
 # Ignacio Cubelas
-> Consultor en IA generativa, automatización de procesos y digitalización de PYMEs. Vigo, Galicia.
+> Perfil profesional sobre tecnología aplicada, automatización, inteligencia artificial y sistemas editoriales. Vigo, Galicia.
 
 ## Páginas principales
-- [Inicio](https://ignaciocubelas.com/): Perfil profesional y últimos artículos sobre IA y automatización
+- [Inicio](https://ignaciocubelas.com/): Perfil profesional y marco de trabajo sobre tecnología aplicada, automatización e IA
 - [Sobre mí](https://ignaciocubelas.com/sobre/): Trayectoria profesional, enfoque y filosofía de trabajo
-- [Proyectos](https://ignaciocubelas.com/proyectos/): CuentasKlaras, IdentidadArtificial, SCITP
+- [Proyectos](https://ignaciocubelas.com/proyectos/): IdentidadArtificial como publicación y sistema editorial propio
 - [Experiencia](https://ignaciocubelas.com/experiencia/): Galicia Business School, Escuela Aura, AJE Pontevedra
-- [Artículos](https://ignaciocubelas.com/articulos/): Posts sobre automatización con n8n, IA generativa y herramientas
+- [Artículos](https://ignaciocubelas.com/articulos/): Lecturas y piezas seleccionadas sobre IA, automatización y tecnología aplicada
 - [Contacto](https://ignaciocubelas.com/contacto/): icubelas@gmail.com
 
 ## Quién soy
-Vengo del negocio antes que de la tecnología. Ocho años gestionando una empresa propia y siete liderando comunicación corporativa. Hoy trabajo en la intersección entre IA generativa y automatización operativa: Claude, Codex, n8n, Python, Astro, Cloudflare.
+Vengo del negocio antes que de la tecnología. He trabajado en empresa propia, comunicación corporativa y proyectos de digitalización. Hoy miro la inteligencia artificial desde los procesos: qué se repite, qué información falta y qué herramientas pueden sostenerse cuando dejan de ser una prueba.
 
-## Disponibilidad
-- Consultoría en IA y automatización de procesos para PYMEs
-- Posiciones senior en equipos tech
+## Proyecto destacado
+- IdentidadArtificial: publicación sobre inteligencia artificial, sistemas editoriales y tecnología aplicada. https://identidadartificial.com
+
+## Conversaciones
+- Procesos internos que necesitan orden
+- Ideas que deben convertirse en sistema
+- Automatización e IA aplicada a trabajo real
 
 ## Perfiles
 - LinkedIn: https://linkedin.com/in/icubelas

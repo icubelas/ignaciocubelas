@@ -71,6 +71,15 @@ Para que Google reconozca "Ignacio Cubelas" como entidad:
 - Google Rich Results Test — validar Schema.org
 - Google Search Console — monitoreo ongoing
 
+## Inventario operativo
+
+La estructura de mantenimiento vive en `docs/seo-geo/`:
+
+- `page-map.md` para intención, schema y estado por URL
+- `entity-profile.md` para datos canónicos de Ignacio Cubelas
+- `geo-playbook.md` para `llms.txt`, AI Search y señales generativas
+- `release-checklist.md` para validar cambios antes de publicar
+
 ## Notas
 
 - No perseguir keywords de alto volumen — nicho + branded es suficiente para el objetivo (empleo + consultoría)
