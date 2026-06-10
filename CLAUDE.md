@@ -60,4 +60,4 @@ docs/
 - Sin librerías de animación externas.
 - Contenido en español. `lang="es"` en todo.
 - No añadir sección de servicios ni tarifas.
-- El blog apunta a IdentidadArtificial (`~/Documents/Proyectos/IdentidadArtificial`), no vive aquí.
+- Artículos breves de marca viven aquí en `/articulos` (colección `src/content/articulos/`); IdentidadArtificial (`~/Documents/Proyectos/IdentidadArtificial`) aloja el contenido editorial largo. Ver ADR 002 (enmendado 2026-06-10).

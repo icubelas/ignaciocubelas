@@ -21,8 +21,31 @@
 | Variable | Entorno | Descripción |
 |----------|---------|-------------|
 | `NODE_VERSION` | Production + Preview | `22` |
+| `RESEND_API_KEY` | Production (secret) | API key de Resend para el formulario de contacto |
 
 Añadir en Cloudflare Pages → Settings → Environment variables.
+
+### 2b. Formulario de contacto (Resend)
+
+El endpoint `src/pages/api/contact.ts` envía email vía Resend. Setup una vez:
+
+1. Crear cuenta en [resend.com](https://resend.com) y verificar el dominio `ignaciocubelas.com` (registros DNS SPF/DKIM en Cloudflare).
+2. Crear API key y guardarla como secret `RESEND_API_KEY` en el proyecto Cloudflare (dashboard, o `wrangler secret put RESEND_API_KEY`).
+3. Remitente configurado: `contacto@ignaciocubelas.com` → entrega a `icubelas@gmail.com` con `reply_to` del visitante.
+4. Probar: enviar desde `/contacto` en producción y confirmar recepción.
+
+### 2c. Cloudflare Web Analytics
+
+Sin cookies, sin banner de consentimiento. CSP ya permite `static.cloudflareinsights.com`.
+
+1. Dashboard → Analytics & Logs → Web Analytics → Add site (`ignaciocubelas.com`).
+2. Copiar el snippet beacon y pegarlo antes de `</body>` en `src/layouts/BaseLayout.astro`:
+   ```html
+   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "TOKEN_AQUI"}'></script>
+   ```
+3. Verificar en consola del navegador que el beacon carga sin error CSP.
+
+Nota: no se usa `integrity` (SRI) en el beacon porque Cloudflare lo actualiza sin versionar y rompería la carga; la CSP limita `script-src` a ese origen como mitigación.
 
 ### 3. Dominio personalizado
 

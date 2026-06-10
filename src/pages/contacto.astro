@@ -44,6 +44,50 @@ const contactSchema = {
         Ayuda si vienes con algo concreto: qué pasa hoy, qué lo frena y qué te gustaría
         ver funcionando dentro de un mes. Con eso ya tenemos por dónde empezar.
       </p>
+
+      <div class="form-status form-status-ok" role="status" hidden>
+        Mensaje enviado. Te respondo pronto.
+      </div>
+      <div class="form-status form-status-error" role="alert" hidden>
+        No se pudo enviar. Revisa los campos o escríbeme directamente a icubelas@gmail.com.
+      </div>
+
+      <form class="contact-form" method="POST" action="/api/contact">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required maxlength="200" autocomplete="name" />
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required maxlength="200" autocomplete="email" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" required rows="6" maxlength="5000"></textarea>
+        </div>
+        <div class="form-honeypot" aria-hidden="true">
+          <label for="empresa">Empresa</label>
+          <input type="text" id="empresa" name="empresa" tabindex="-1" autocomplete="off" />
+        </div>
+        <button type="submit" class="btn-primary">Enviar mensaje</button>
+      </form>
+
+      <script is:inline>
+        {
+          const estado = new URLSearchParams(location.search).get('estado');
+          if (estado === 'enviado' || estado === 'error') {
+            const el = document.querySelector(
+              estado === 'enviado' ? '.form-status-ok' : '.form-status-error'
+            );
+            if (el) el.hidden = false;
+            history.replaceState(null, '', '/contacto');
+          }
+        }
+      </script>
+
+      <p class="contact-note contact-alt">También puedes encontrarme aquí:</p>
       <ul class="contact-list">
         <li class="contact-item">
           <span class="contact-type">Email</span>
@@ -72,6 +116,93 @@ const contactSchema = {
 <style>
   .contacto-body {
     max-width: 780px;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+    margin: 2rem 0 2.5rem;
+    align-items: flex-start;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.35rem;
+    width: 100%;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    width: 100%;
+  }
+
+  .form-field label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .form-field input,
+  .form-field textarea {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 0.7rem 0.9rem;
+    border-radius: 0;
+    transition: border-color 150ms;
+  }
+
+  .form-field input:focus-visible,
+  .form-field textarea:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  .form-field textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+
+  .contact-form .btn-primary {
+    border: 0;
+    cursor: pointer;
+  }
+
+  .form-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-status {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    padding: 0.85rem 1rem;
+    margin-top: 1.5rem;
+    border: 1px solid var(--color-border);
+  }
+
+  .form-status-ok { border-left: 3px solid var(--color-green); }
+  .form-status-error { border-left: 3px solid var(--color-accent); }
+
+  .contact-alt {
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
   }
 
   .contact-list {

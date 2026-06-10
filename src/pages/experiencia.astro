@@ -3,10 +3,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const aboutSchema = {
   "@context": "https://schema.org",
-  "@type": "AboutPage",
+  "@type": "ProfilePage",
   "name": "Experiencia — Ignacio Cubelas",
   "url": "https://ignaciocubelas.com/experiencia",
-  "mainEntity": { "@id": "https://ignaciocubelas.com/#person" }
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://ignaciocubelas.com/#person",
+    "name": "Ignacio Cubelas",
+    "url": "https://ignaciocubelas.com",
+    "jobTitle": "Consultor en IA y automatización",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Vigo",
+      "addressRegion": "Galicia",
+      "addressCountry": "ES"
+    },
+    "sameAs": [
+      "https://linkedin.com/in/icubelas",
+      "https://github.com/iCBCreate"
+    ]
+  }
 };
 ---
 <BaseLayout
