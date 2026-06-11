@@ -13,7 +13,7 @@ Objetivo dual: empleo asalariado + consultoría. El contenido vende de forma ind
 - **Estilos:** Tailwind CSS v4
 - **Runtime:** Bun (`~/.bun/bin/bun`)
 - **Deploy:** Cloudflare Pages
-- **Tipografías:** Fraunces (display) + DM Sans (cuerpo) + JetBrains Mono (mono)
+- **Tipografías:** Newsreader (display) + DM Sans (cuerpo) + JetBrains Mono (mono)
 
 ## Comandos
 

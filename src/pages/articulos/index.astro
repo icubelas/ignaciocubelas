@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDateShort } from '../../utils/dates';
+import { readingTime } from '../../utils/reading-time';
 
 const posts = (await getCollection('articulos', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -13,7 +14,7 @@ const posts = (await getCollection('articulos', ({ data }) => !data.draft))
 
   <section class="page-shell">
     <header class="page-header reveal">
-      <span class="page-number">02</span>
+      <span class="page-number">04</span>
       <div>
         <p class="page-label">Artículos</p>
         <h1 class="page-title">Lecturas para separar señal de ruido.</h1>
@@ -35,8 +36,12 @@ const posts = (await getCollection('articulos', ({ data }) => !data.draft))
               {formatDateShort(post.data.pubDate)}
             </span>
             <div>
-              <h2>{post.data.title}</h2>
+              <h2 style={`view-transition-name: t-${post.id}`}>{post.data.title}</h2>
               <p>{post.data.description}</p>
+              <div class="article-row-meta">
+                <span class="article-minutes">{readingTime(post.body)} min</span>
+                {post.data.tags?.map(tag => <span class="tag">{tag}</span>)}
+              </div>
             </div>
             {post.data.cover ? (
               <Image
@@ -126,6 +131,36 @@ const posts = (await getCollection('articulos', ({ data }) => !data.draft))
 
   .article-row:hover h2 {
     color: var(--color-accent);
+  }
+
+  .article-row-meta {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+  }
+
+  .article-minutes {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .article-action {
+    transition: transform 150ms;
+  }
+
+  .article-row:hover .article-action,
+  .article-row:focus-visible .article-action {
+    transform: translateX(4px);
+  }
+
+  .article-row:focus-visible {
+    outline-offset: -2px;
   }
 
   @media (max-width: 768px) {

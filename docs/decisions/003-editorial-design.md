@@ -10,7 +10,7 @@ Dirección estética "Editorial Typographic": tipografía como protagonista abso
 ## Razones
 
 - Diferenciación fuerte respecto a portfolios tech genéricos
-- Fraunces (serif variable) transmite criterio y personalidad
+- Newsreader (serif variable; originalmente Fraunces, cambiada en implementación) transmite criterio y personalidad
 - Sin gradientes ni sombras → rendimiento CLS mejorado
 - Animaciones CSS puras → 0 JS de animación → INP garantizado
 

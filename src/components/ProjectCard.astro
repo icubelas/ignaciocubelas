@@ -43,6 +43,12 @@ const { project } = Astro.props;
     gap: clamp(1.25rem, 3vw, 2.25rem);
     grid-template-columns: minmax(0, 1fr) fit-content(10rem);
     padding: clamp(1.35rem, 3.5vw, 2.35rem);
+    transition: border-color 150ms;
+  }
+
+  .project-feature:hover,
+  .project-feature:focus-within {
+    border-color: var(--color-accent);
   }
 
   .project-main {

@@ -24,7 +24,7 @@ Web independiente de IdentidadArtificial. El blog vive en IdentidadArtificial; e
 |------|-----------|
 | Framework | Astro 6 |
 | Estilos | Tailwind CSS v4 |
-| Tipografía | Fraunces (display serif) + DM Sans (cuerpo) + JetBrains Mono (código/detalles) |
+| Tipografía | Newsreader (display serif; el spec original decía Fraunces) + DM Sans (cuerpo) + JetBrains Mono (código/detalles) |
 | Deploy | Cloudflare Pages |
 | Dominio | ignaciocubelas.com |
 
@@ -58,7 +58,7 @@ Web independiente de IdentidadArtificial. El blog vive en IdentidadArtificial; e
 
 ### Tipografía
 
-- **Display:** Fraunces (variable, serif) — titulares enormes, peso 700–900, óptico `opsz`
+- **Display:** Newsreader (variable, serif; spec original: Fraunces) — titulares enormes, peso 700–900, óptico `opsz`
 - **Cuerpo:** DM Sans — legible, geometric, no genérica
 - **Mono:** JetBrains Mono — labels técnicos, números, metadatos
 

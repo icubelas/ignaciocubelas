@@ -13,7 +13,7 @@
 
 | Rol | Familia | Peso | Uso |
 |-----|---------|------|-----|
-| Display | Fraunces | 700–900 | Titulares H1, H2 |
+| Display | Newsreader | 700–900 | Titulares H1, H2 |
 | Cuerpo | DM Sans | 400, 500 | Párrafos, navegación |
 | Mono | JetBrains Mono | 400 | Labels técnicos, fechas, números |
 

@@ -39,11 +39,12 @@ const websiteSchema = {
     <slot name="head" />
   </head>
   <body>
+    <a href="#main" class="skip-link">Saltar al contenido</a>
     <header class="site-header">
       <a href="/" class="site-mark">Ignacio Cubelas</a>
       <Nav />
     </header>
-    <main><slot /></main>
+    <main id="main"><slot /></main>
     <Footer />
   </body>
 </html>

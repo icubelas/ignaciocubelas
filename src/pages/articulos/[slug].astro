@@ -1,19 +1,23 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedPosts from '../../components/RelatedPosts.astro';
 import { formatDateLong } from '../../utils/dates';
+import { readingTime } from '../../utils/reading-time';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('articulos', ({ data }) => !data.draft);
-  return posts.map(post => ({
+  const posts = (await getCollection('articulos', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  return posts.map((post, i) => ({
     params: { slug: post.id },
-    props: { post },
+    // prev = más antiguo, next = más reciente
+    props: { post, prev: posts[i + 1] ?? null, next: posts[i - 1] ?? null, all: posts },
   }));
 }
 
-const { post } = Astro.props;
+const { post, prev, next, all } = Astro.props;
 const { Content } = await render(post);
+const minutes = readingTime(post.body);
 
 // PNG estable en public/covers/ (el asset de src/assets se emite solo como transforms hasheados)
 const ogImageUrl = post.data.cover
@@ -82,12 +86,13 @@ const breadcrumbSchema = {
         <a href="/articulos">Artículos</a>
       </nav>
 
-      <h1 class="article-title">{post.data.title}</h1>
+      <h1 class="article-title" style={`view-transition-name: t-${post.id}`}>{post.data.title}</h1>
 
       <div class="article-meta">
         <time datetime={post.data.pubDate.toISOString()}>
           {formatDateLong(post.data.pubDate)}
         </time>
+        <span class="article-minutes">{minutes} min de lectura</span>
         {post.data.tags && post.data.tags.length > 0 && (
           <div class="article-tags">
             {post.data.tags.map(tag => <span class="tag">{tag}</span>)}
@@ -98,25 +103,28 @@ const breadcrumbSchema = {
       <p class="article-description">{post.data.description}</p>
     </header>
 
-    {post.data.cover && (
-      <Picture
-        src={post.data.cover}
-        formats={['avif']}
-        fallbackFormat="png"
-        widths={[640, 960, 1200]}
-        sizes="(max-width: 920px) 100vw, 880px"
-        alt=""
-        loading="eager"
-        fetchpriority="high"
-        class="article-cover"
-      />
-    )}
-
     <div class="article-body prose">
       <Content />
     </div>
 
     <footer class="article-footer">
+      {(prev || next) && (
+        <nav class="article-pagination" aria-label="Más artículos">
+          {prev ? (
+            <a href={`/articulos/${prev.id}`} class="pagination-link pagination-prev">
+              <span class="pagination-label">← Anterior</span>
+              <span class="pagination-title">{prev.data.title}</span>
+            </a>
+          ) : <span />}
+          {next ? (
+            <a href={`/articulos/${next.id}`} class="pagination-link pagination-next">
+              <span class="pagination-label">Siguiente →</span>
+              <span class="pagination-title">{next.data.title}</span>
+            </a>
+          ) : <span />}
+        </nav>
+      )}
+      <RelatedPosts current={post} posts={all} />
       <a href="/articulos" class="link-hover">← Volver a artículos</a>
     </footer>
   </article>
@@ -168,6 +176,12 @@ const breadcrumbSchema = {
     margin-bottom: 1.5rem;
   }
   .article-meta time {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    letter-spacing: 0.04em;
+  }
+  .article-minutes {
     font-family: var(--font-mono);
     font-size: 0.8rem;
     color: var(--color-muted);
@@ -270,12 +284,45 @@ const breadcrumbSchema = {
     color: var(--color-accent);
   }
 
-  .article-cover {
-    width: 100%;
-    height: auto;
-    display: block;
-    border: 1px solid var(--color-border);
-    margin-bottom: 3rem;
+  .article-pagination {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 1rem;
+  }
+  .pagination-link {
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-decoration: none;
+  }
+  .pagination-next { text-align: right; }
+  .pagination-label {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pagination-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.15;
+    transition: color 150ms;
+  }
+  .pagination-link:hover .pagination-title { color: var(--color-accent); }
+
+  @media (max-width: 600px) {
+    .article-pagination { grid-template-columns: 1fr; }
+    .pagination-next { text-align: left; }
+  }
+
+  .article-footer .link-hover {
+    display: inline-block;
+    margin-top: 2rem;
   }
 
   .article-footer {
