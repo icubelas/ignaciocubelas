@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Aviso legal"
+  description="Aviso legal de ignaciocubelas.com: identificación del titular, condiciones de uso y propiedad intelectual.">
+
+  <article class="page-shell">
+    <header class="page-header reveal">
+      <div>
+        <p class="page-label">Legal</p>
+        <h1 class="page-title">Aviso legal</h1>
+        <p class="page-intro">
+          Información general en cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios
+          de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE).
+        </p>
+      </div>
+    </header>
+
+    <div class="editorial-text legal-text reveal">
+      <h2>Titular del sitio web</h2>
+      <p>
+        El presente sitio web, accesible en el dominio <strong>ignaciocubelas.com</strong>,
+        es titularidad de <strong>Ignacio Cubelas</strong>, con domicilio en Vigo (Galicia, España).
+        Puedes contactar con el titular en el correo electrónico
+        <a href="mailto:info@icubelas.com">info@icubelas.com</a> o a través del
+        <a href="/contacto">formulario de contacto</a>.
+      </p>
+
+      <h2>Objeto</h2>
+      <p>
+        Este sitio web tiene carácter informativo y de marca personal. Su finalidad es dar a
+        conocer la trayectoria profesional, los proyectos y los artículos de su titular. El
+        acceso y la navegación implican la aceptación de las condiciones recogidas en este
+        aviso legal.
+      </p>
+
+      <h2>Propiedad intelectual</h2>
+      <p>
+        Salvo indicación expresa en contrario, los contenidos de este sitio —textos, diseño,
+        código y elementos gráficos— son propiedad de su titular o se utilizan con autorización.
+        No está permitida su reproducción, distribución o transformación con fines comerciales
+        sin consentimiento previo y por escrito.
+      </p>
+
+      <h2>Responsabilidad</h2>
+      <p>
+        El titular no se hace responsable del mal uso que se haga de los contenidos de este
+        sitio ni de los daños derivados de él. Tampoco responde de los contenidos de sitios de
+        terceros a los que se enlace desde estas páginas.
+      </p>
+
+      <h2>Legislación aplicable</h2>
+      <p>
+        La relación entre el titular y las personas usuarias se rige por la normativa española
+        y europea vigente. Para cualquier controversia, las partes se someten a los juzgados y
+        tribunales que correspondan conforme a derecho.
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .legal-text { max-width: 65ch; }
+  .legal-text h2 {
+    font-family: var(--font-display, inherit);
+    font-size: 1.35rem;
+    margin: 2.5rem 0 0.75rem;
+  }
+  .legal-text a { color: var(--color-accent); }
+</style>

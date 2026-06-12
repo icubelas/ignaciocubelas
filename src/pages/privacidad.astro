@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Política de privacidad"
+  description="Política de privacidad de ignaciocubelas.com: qué datos se recogen, con qué finalidad y cuáles son tus derechos.">
+
+  <article class="page-shell">
+    <header class="page-header reveal">
+      <div>
+        <p class="page-label">Legal</p>
+        <h1 class="page-title">Política de privacidad</h1>
+        <p class="page-intro">
+          Información sobre el tratamiento de datos personales conforme al Reglamento (UE)
+          2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).
+        </p>
+      </div>
+    </header>
+
+    <div class="editorial-text legal-text reveal">
+      <h2>Responsable del tratamiento</h2>
+      <p>
+        <strong>Ignacio Cubelas</strong>, con domicilio en Vigo (Galicia, España), titular de
+        <strong>ignaciocubelas.com</strong>. Contacto:
+        <a href="mailto:info@icubelas.com">info@icubelas.com</a> o
+        <a href="/contacto">formulario de contacto</a>.
+      </p>
+
+      <h2>Qué datos se recogen y con qué finalidad</h2>
+      <p>
+        Este sitio solo recoge datos personales a través del formulario de contacto: nombre,
+        dirección de correo electrónico y el contenido del mensaje. La única finalidad es
+        atender y responder a tu consulta. No se usan los datos para enviar comunicaciones
+        comerciales ni se ceden a terceros con fines de marketing.
+      </p>
+
+      <h2>Base jurídica</h2>
+      <p>
+        El tratamiento se basa en tu consentimiento, que otorgas al enviar voluntariamente el
+        formulario (art. 6.1.a RGPD).
+      </p>
+
+      <h2>Destinatarios y encargados</h2>
+      <p>
+        Para el envío del formulario se utiliza el servicio <strong>Resend</strong> como
+        proveedor de correo transaccional, y el sitio se aloja en <strong>Cloudflare</strong>.
+        Ambos actúan como encargados del tratamiento y pueden implicar transferencias
+        internacionales de datos amparadas en garantías adecuadas (cláusulas contractuales
+        tipo o marcos de adecuación vigentes).
+      </p>
+
+      <h2>Conservación</h2>
+      <p>
+        Los datos se conservan únicamente durante el tiempo necesario para gestionar tu
+        consulta y las responsabilidades que pudieran derivarse de ella.
+      </p>
+
+      <h2>Tus derechos</h2>
+      <p>
+        Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión,
+        oposición, limitación del tratamiento y portabilidad dirigiéndote al titular a través
+        del <a href="/contacto">formulario de contacto</a>. Si consideras que el tratamiento no
+        se ajusta a la normativa, puedes presentar una reclamación ante la
+        <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">Agencia Española
+        de Protección de Datos</a>.
+      </p>
+
+      <h2>Decisiones automatizadas</h2>
+      <p>
+        No se realizan perfilados ni se toman decisiones automatizadas con tus datos.
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .legal-text { max-width: 65ch; }
+  .legal-text h2 {
+    font-family: var(--font-display, inherit);
+    font-size: 1.35rem;
+    margin: 2.5rem 0 0.75rem;
+  }
+  .legal-text a { color: var(--color-accent); }
+</style>

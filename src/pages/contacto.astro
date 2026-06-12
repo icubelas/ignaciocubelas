@@ -11,7 +11,6 @@ const contactSchema = {
     "@type": "Person",
     "@id": "https://ignaciocubelas.com/#person",
     "name": "Ignacio Cubelas",
-    "email": "icubelas@gmail.com",
     "sameAs": [
       "https://linkedin.com/in/icubelas",
       "https://github.com/iCBCreate"
@@ -50,7 +49,7 @@ const contactSchema = {
         Mensaje enviado. Te respondo pronto.
       </div>
       <div class="form-status form-status-error" role="alert" hidden>
-        No se pudo enviar. Revisa los campos o escríbeme directamente a icubelas@gmail.com.
+        No se pudo enviar. Revisa los campos e inténtalo de nuevo.
       </div>
 
       <form class="contact-form" method="POST" action="/api/contact">
@@ -90,12 +89,6 @@ const contactSchema = {
 
       <p class="contact-note contact-alt">También puedes encontrarme aquí:</p>
       <ul class="contact-list">
-        <li class="contact-item">
-          <span class="contact-type">Email</span>
-          <a href="mailto:icubelas@gmail.com" class="contact-link">
-            icubelas@gmail.com →
-          </a>
-        </li>
         <li class="contact-item">
           <span class="contact-type">LinkedIn</span>
           <a href="https://linkedin.com/in/icubelas" target="_blank" rel="noopener noreferrer" class="contact-link">

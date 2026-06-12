@@ -20,22 +20,4 @@ export const projects: Project[] = [
     url: 'https://identidadartificial.com',
     period: '2024–presente',
   },
-  {
-    name: 'CuentasKlaras',
-    description: 'Una app interna que convierte los XLS que exporta el banco en un informe financiero legible. Cada revisión de cuentas era una tarde de Excel manual; ahora son segundos.',
-    purpose: 'Eliminar la fricción de revisar las finanzas personales: subir el fichero del banco, obtener el informe. Sin tocar una celda.',
-    system: 'Pipeline de cuatro pasos en Python y Flask: importación del XLS, categorización de movimientos, matching de comercios contra un conjunto de reglas configurables, y generación del informe en HTML.',
-    demonstrates: 'Que automatizar una tarea repetitiva no requiere una plataforma grande: a veces basta con entender bien el problema, definir las reglas y dejar que la máquina haga el trabajo tedioso.',
-    stack: ['Python', 'Flask', 'XLS parsing', 'HTML'],
-    period: '2024–presente',
-  },
-  {
-    name: 'SCITP',
-    description: 'Motor de categorización de transacciones bancarias. Clasifica automáticamente miles de movimientos y marca como dudosos solo los casos sin match exacto, para que la revisión humana sea mínima.',
-    purpose: 'Resolver el problema de clasificar a mano grandes volúmenes de movimientos bancarios: inviable, lento y propenso a error.',
-    system: 'Motor en Python con un sistema de reglas y matching configurable. Los movimientos con match exacto se clasifican solos; los que no encajan quedan etiquetados como dudosos para revisión explícita.',
-    demonstrates: 'Cómo un sistema de reglas bien diseñado puede hacerse cargo del trabajo repetitivo y dejar el criterio humano solo donde de verdad hace falta.',
-    stack: ['Python'],
-    period: '2024–presente',
-  },
 ];
