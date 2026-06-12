@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 # wrangler runtime state
 .wrangler/state/
+
+# local agent tooling
+.claude/
+.superpowers/
