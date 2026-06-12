@@ -1,7 +1,11 @@
 {
 	"compatibility_date": "2026-05-29",
 	"compatibility_flags": ["global_fetch_strictly_public"],
-	"name": "puffy-proxima",
+	"name": "ignaciocubelas",
+	"routes": [
+		{ "pattern": "ignaciocubelas.com", "custom_domain": true },
+		{ "pattern": "www.ignaciocubelas.com", "custom_domain": true }
+	],
 	"main": "@astrojs/cloudflare/entrypoints/server",
 	"assets": {
 		"directory": "./dist",
