@@ -38,8 +38,6 @@ body {
   @view-transition { navigation: auto; }
   ::view-transition-old(root) { animation: 200ms ease both fade-out; }
   ::view-transition-new(root) { animation: 200ms ease both fade-in; }
-  /* Títulos de artículo con view-transition-name compartido listado↔detalle */
-  ::view-transition-group(*) { animation-duration: 250ms; }
 }
 @keyframes fade-out { to   { opacity: 0; } }
 @keyframes fade-in  { from { opacity: 0; } }

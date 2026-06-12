@@ -1,14 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { formatDateShort } from '../utils/dates';
 
 const allPosts = (await getCollection('articulos', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const featuredPost = allPosts[0];
-
-function formatDate(date: Date) {
-  return date.toLocaleDateString('es-ES', { year: 'numeric', month: 'short' });
-}
 
 const ideas = [
   {
@@ -87,7 +84,7 @@ const personSchema = {
     <article id="lectura" class="feature feature-reading reveal">
       <div class="section-kicker">
         <span>Lectura</span>
-        {featuredPost && <time datetime={featuredPost.data.pubDate.toISOString()}>{formatDate(featuredPost.data.pubDate)}</time>}
+        {featuredPost && <time datetime={featuredPost.data.pubDate.toISOString()}>{formatDateShort(featuredPost.data.pubDate)}</time>}
       </div>
       {featuredPost ? (
         <>

@@ -6,6 +6,7 @@ import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const PAGES_DIR = 'src/pages';
 const ARTICULOS_DIR = 'src/content/articulos';
@@ -34,37 +35,42 @@ export default defineConfig({
   ],
 });
 
+// Fecha real de última modificación: último commit que tocó el archivo.
+// mtime no sirve en CI (el checkout de git pone mtime = fecha del build).
+function lastmodFor(filePath) {
+  try {
+    const iso = execFileSync('git', ['log', '-1', '--format=%cI', '--', filePath], { encoding: 'utf8' }).trim();
+    if (iso) return new Date(iso);
+  } catch { /* sin git (tarball) → fallback */ }
+  return statSync(filePath).mtime;
+}
+
 function buildSitemapLastmodByPath() {
   const map = new Map();
 
-  // Páginas raíz .astro
-  if (existsSync(PAGES_DIR)) {
-    for (const file of readdirSync(PAGES_DIR)) {
-      if (!file.endsWith('.astro')) continue;
-      const filename = basename(file, '.astro');
-      const pathname = filename === 'index' ? '/' : `/${filename}/`;
-      map.set(pathname, statSync(join(PAGES_DIR, file)).mtime);
-    }
-  }
-
-  // Subdirectorios de pages (p.ej. /articulos/index.astro, /articulos/[slug].astro)
   if (existsSync(PAGES_DIR)) {
     for (const entry of readdirSync(PAGES_DIR, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      const subDir = join(PAGES_DIR, entry.name);
-      const indexFile = join(subDir, 'index.astro');
-      if (existsSync(indexFile)) {
-        map.set(`/${entry.name}/`, statSync(indexFile).mtime);
+      if (entry.isDirectory()) {
+        // p.ej. /articulos/index.astro
+        const indexFile = join(PAGES_DIR, entry.name, 'index.astro');
+        if (existsSync(indexFile)) {
+          map.set(`/${entry.name}/`, lastmodFor(indexFile));
+        }
+      } else if (entry.name.endsWith('.astro')) {
+        const filename = basename(entry.name, '.astro');
+        const pathname = filename === 'index' ? '/' : `/${filename}/`;
+        map.set(pathname, lastmodFor(join(PAGES_DIR, entry.name)));
       }
     }
   }
 
-  // Artículos markdown — usa mtime del archivo .md
+  // Artículos markdown (recursivo, espeja el glob '**/*.md' de la colección)
   if (existsSync(ARTICULOS_DIR)) {
-    for (const file of readdirSync(ARTICULOS_DIR)) {
-      if (!file.endsWith('.md')) continue;
-      const slug = basename(file, '.md');
-      map.set(`/articulos/${slug}/`, statSync(join(ARTICULOS_DIR, file)).mtime);
+    for (const file of readdirSync(ARTICULOS_DIR, { recursive: true })) {
+      const rel = String(file);
+      if (!rel.endsWith('.md')) continue;
+      const id = rel.replace(/\\/g, '/').replace(/\.md$/, '');
+      map.set(`/articulos/${id}/`, lastmodFor(join(ARTICULOS_DIR, rel)));
     }
   }
 

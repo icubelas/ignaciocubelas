@@ -6,7 +6,7 @@
  */
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'fs'
-import { resolve, join, basename } from 'path'
+import { resolve, join, dirname, relative } from 'path'
 import satori from 'satori'
 import { Resvg } from '@resvg/resvg-js'
 
@@ -45,6 +45,11 @@ function accentForTags(tags) {
     if (TAG_COLORS[key]) return TAG_COLORS[key]
   }
   return DEFAULT_COLOR
+}
+
+// Normaliza BOM y CRLF para que los regex con \n funcionen con archivos de Windows/Notion
+function normalizeContent(raw) {
+  return raw.replace(/^﻿/, '').replace(/\r\n/g, '\n')
 }
 
 // --- Parser de frontmatter YAML minimal ---
@@ -100,8 +105,12 @@ function wrapText(text, maxCharsPerLine, maxLines) {
   const lines = []
   let current = ''
 
-  for (const word of words) {
+  for (let word of words) {
     if (lines.length >= maxLines) break
+    // Palabra suelta más larga que la línea: corte duro para no desbordar el lienzo
+    if (word.length > maxCharsPerLine) {
+      word = word.slice(0, maxCharsPerLine - 1) + '…'
+    }
     const test = current ? `${current} ${word}` : word
     if (test.length > maxCharsPerLine && current) {
       lines.push(current)
@@ -285,15 +294,20 @@ async function renderCover({ title, tags, pubDate }) {
 }
 
 // --- Main ---
-const files = readdirSync(POSTS_DIR).filter(f => f.endsWith('.md'))
+// Recursivo: espeja el patrón '**/*.md' del loader glob de la colección.
+const files = readdirSync(POSTS_DIR, { recursive: true })
+  .map(String)
+  .filter(f => f.endsWith('.md'))
 const manifest = {}
 
 let generated = 0
 let skipped = 0
 
 for (const file of files) {
-  const slug = basename(file, '.md')
-  const content = readFileSync(join(POSTS_DIR, file), 'utf-8')
+  // slug = post.id de Astro: ruta relativa sin extensión (subdirectorios incluidos)
+  const slug = file.replace(/\\/g, '/').replace(/\.md$/, '')
+  const mdPath = join(POSTS_DIR, file)
+  const content = normalizeContent(readFileSync(mdPath, 'utf-8'))
   const fm = parseFrontmatter(content)
 
   if (fm.draft === true) {
@@ -310,17 +324,26 @@ for (const file of files) {
   })
 
   const outPath = join(OUT_DIR, `${slug}.png`)
+  mkdirSync(dirname(outPath), { recursive: true })
   writeFileSync(outPath, png)
-  writeFileSync(join(PUBLIC_DIR, `${slug}.png`), png)
+  const publicPath = join(PUBLIC_DIR, `${slug}.png`)
+  mkdirSync(dirname(publicPath), { recursive: true })
+  writeFileSync(publicPath, png)
   manifest[slug] = { length: png.length }
   console.log(`  ✓ ${slug}.png (${png.length} bytes)`)
 
-  // Añade cover al frontmatter si falta
-  const coverRelPath = `../../assets/covers/${slug}.png`
-  if (!fm.cover) {
+  // Añade cover al frontmatter si falta (guard extra contra duplicados
+  // si el parse fallara: nunca inyectar si ya existe una línea cover:)
+  const hasCoverLine = /^cover:/m.test(content)
+  if (!fm.cover && !hasCoverLine) {
+    const coverRelPath = relative(dirname(mdPath), outPath).replace(/\\/g, '/')
     const updated = content.replace(/^---\n/, `---\ncover: "${coverRelPath}"\n`)
-    writeFileSync(join(POSTS_DIR, file), updated)
-    console.log(`    → frontmatter cover añadido`)
+    if (updated !== content) {
+      writeFileSync(mdPath, updated)
+      console.log(`    → frontmatter cover añadido`)
+    } else {
+      console.warn(`  ⚠ no se pudo inyectar cover en ${file} (frontmatter no reconocido)`)
+    }
   }
 
   generated++

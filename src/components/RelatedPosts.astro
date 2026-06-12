@@ -1,12 +1,13 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { formatDateShort } from '../utils/dates';
 
 interface Props {
   current: CollectionEntry<'articulos'>;
-  posts: CollectionEntry<'articulos'>[];
 }
-const { current, posts } = Astro.props;
+const { current } = Astro.props;
+
+const posts = await getCollection('articulos', ({ data }) => !data.draft);
 
 const currentTags = new Set(current.data.tags ?? []);
 const related = posts

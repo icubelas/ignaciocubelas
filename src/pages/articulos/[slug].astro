@@ -11,11 +11,11 @@ export async function getStaticPaths() {
   return posts.map((post, i) => ({
     params: { slug: post.id },
     // prev = más antiguo, next = más reciente
-    props: { post, prev: posts[i + 1] ?? null, next: posts[i - 1] ?? null, all: posts },
+    props: { post, prev: posts[i + 1] ?? null, next: posts[i - 1] ?? null },
   }));
 }
 
-const { post, prev, next, all } = Astro.props;
+const { post, prev, next } = Astro.props;
 const { Content } = await render(post);
 const minutes = readingTime(post.body);
 
@@ -124,7 +124,7 @@ const breadcrumbSchema = {
           ) : <span />}
         </nav>
       )}
-      <RelatedPosts current={post} posts={all} />
+      <RelatedPosts current={post} />
       <a href="/articulos" class="link-hover">← Volver a artículos</a>
     </footer>
   </article>
