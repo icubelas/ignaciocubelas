@@ -23,6 +23,9 @@ export default defineConfig({
   adapter: cloudflare({ imageService: 'compile' }),
   integrations: [
     sitemap({
+      // Páginas legales: indexables no, sitemap no (llevan además noindex)
+      filter: (page) =>
+        !['/aviso-legal/', '/cookies/', '/privacidad/'].some((p) => page.endsWith(p)),
       serialize(item) {
         const pathname = new URL(item.url).pathname;
         const lastmod = sitemapLastmodByPath.get(pathname);

@@ -28,4 +28,7 @@ Disallow: /
 User-agent: Bytespider
 Disallow: /
 
+User-agent: Google-Extended
+Disallow: /
+
 Sitemap: https://ignaciocubelas.com/sitemap-index.xml
