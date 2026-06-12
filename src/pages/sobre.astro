@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { safeJsonLd } from '../utils/json-ld';
 
 const profileSchema = {
   "@context": "https://schema.org",
@@ -33,7 +34,7 @@ const profileSchema = {
   title="Sobre mí"
   description="Ignacio Cubelas — background en gestión empresarial y comunicación. Hoy construyo sistemas de IA y automatización para PYMEs. Vigo, Galicia.">
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(profileSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(profileSchema)} />
   </Fragment>
 
   <article class="page-shell">

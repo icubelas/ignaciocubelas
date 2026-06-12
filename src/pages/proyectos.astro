@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects } from '../content/projects';
+import { safeJsonLd } from '../utils/json-ld';
 
 const itemListSchema = {
   "@context": "https://schema.org",
@@ -20,7 +21,7 @@ const itemListSchema = {
   title="Proyectos"
   description="Proyectos de Ignacio Cubelas: automatización, sistemas editoriales e inteligencia artificial aplicada. Proyectos internos y públicos en producción real.">
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(itemListSchema)} />
   </Fragment>
 
   <section class="page-shell">

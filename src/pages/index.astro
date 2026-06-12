@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { formatDateShort } from '../utils/dates';
+import { safeJsonLd } from '../utils/json-ld';
 
 const allPosts = (await getCollection('articulos', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -59,7 +60,7 @@ const personSchema = {
   title="Tecnología aplicada, automatización e IA"
   description="Ignacio Cubelas — ideas, lecturas y contexto profesional sobre tecnología aplicada, automatización, inteligencia artificial y sistemas.">
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(personSchema)} />
   </Fragment>
 
   <section class="home-hero">

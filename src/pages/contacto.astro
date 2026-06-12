@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { safeJsonLd } from '../utils/json-ld';
 
 const contactSchema = {
   "@context": "https://schema.org",
@@ -22,7 +23,7 @@ const contactSchema = {
   title="Contacto"
   description="Contacta con Ignacio Cubelas para conversaciones sobre IA aplicada, automatización, sistemas editoriales y tecnología. Vigo, Galicia.">
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(contactSchema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(contactSchema)} />
   </Fragment>
 
   <section class="page-shell">
