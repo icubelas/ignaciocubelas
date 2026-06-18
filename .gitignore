@@ -26,6 +26,9 @@ pnpm-debug.log*
 # wrangler runtime state
 .wrangler/state/
 
+# local secrets (service account keys, API keys)
+secrets/
+
 # local agent tooling
 .claude/
 .superpowers/
