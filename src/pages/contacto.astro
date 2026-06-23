@@ -12,6 +12,8 @@ const contactSchema = {
     "@type": "Person",
     "@id": "https://ignaciocubelas.com/#person",
     "name": "Ignacio Cubelas",
+    "givenName": "Ignacio",
+    "familyName": "Cubelas Fortes",
     "sameAs": [
       "https://linkedin.com/in/icubelas",
       "https://github.com/iCBCreate"
@@ -75,16 +77,14 @@ const contactSchema = {
         <button type="submit" class="btn-primary">Enviar mensaje</button>
       </form>
 
-      <script is:inline>
-        {
-          const estado = new URLSearchParams(location.search).get('estado');
-          if (estado === 'enviado' || estado === 'error') {
-            const el = document.querySelector(
-              estado === 'enviado' ? '.form-status-ok' : '.form-status-error'
-            );
-            if (el) el.hidden = false;
-            history.replaceState(null, '', '/contacto');
-          }
+      <script>
+        const estado = new URLSearchParams(location.search).get('estado');
+        if (estado === 'enviado' || estado === 'error') {
+          const el = document.querySelector(
+            estado === 'enviado' ? '.form-status-ok' : '.form-status-error'
+          );
+          if (el) el.hidden = false;
+          history.replaceState(null, '', '/contacto');
         }
       </script>
 
