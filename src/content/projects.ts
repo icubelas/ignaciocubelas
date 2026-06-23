@@ -11,12 +11,12 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: 'OpenClaw',
-    description: 'Un asistente personal local-first con Gateway persistente que conecta modelos, agentes, herramientas, canales de mensajería, automatizaciones, plugins y skills. La pieza que faltaba para orquestar con un modelo y ejecutar con otro desde un solo plano de control.',
-    purpose: 'Tener un asistente diario corriendo en mi propio VPS, sin depender de un dashboard SaaS. Unificar suscripciones OAuth y APIs por token en un solo punto: Claude para decidir, DeepSeek para ejecutar.',
-    system: 'Gateway WebSocket en Ubuntu 24.04 sobre VPS, accesible vía SSH tunnel y Tailscale. Agentes con perfiles de herramienta por canal. Cron para informes recurrentes. Skills propias para rutinas: VPS, SEO, finanzas, investigación.',
-    demonstrates: 'Ejecutar un asistente de IA sobre infraestructura propia de forma segura. Separar el modelo que orquesta del que ejecuta, con costes controlados y sin exponer herramientas peligrosas a canales externos.',
-    stack: ['Node.js', 'WebSocket', 'SQLite', 'systemd', 'Tailscale', 'Claude API', 'DeepSeek API'],
+    name: 'Asistente IA en VPS propio',
+    description: 'Un asistente diario corriendo en un VPS de Contabo sobre OpenClaw: hablo con él por Telegram, ejecuta tareas recurrentes con cron, y publica contenido en producción cuando le doy luz verde. El plano de control único que echaba de menos entre Claude Code y Opencode.',
+    purpose: 'Centralizar mis modelos y automatizaciones en un solo asistente, accesible desde cualquier sitio por Telegram, sin exponer puertos públicos. Claude OAuth para pensar y decidir; DeepSeek API para ejecutar barato. Que el VPS trabaje aunque yo no esté mirando.',
+    system: 'OpenClaw Gateway como daemon systemd en Ubuntu 24.04, bind loopback, acceso solo por SSH tunnel. Canal Telegram con allowlist. Cron jobs para Morning Brief, Daily Close y Weekly Review. Skill propia que clona IdentidadArtificial, genera posts, y despliega a Cloudflare — con approval gate humano por chat.',
+    demonstrates: 'Infraestructura de IA propia, segura y productiva sin depender de SaaS. Un asistente que no solo responde: ejecuta, publica y recuerda. Separación real entre modelo orquestador y modelos ejecutores con control de costes.',
+    stack: ['OpenClaw', 'Node.js', 'systemd', 'Telegram Bot API', 'SSH', 'Claude API', 'DeepSeek API', 'Wrangler'],
     url: 'https://github.com/openclaw/openclaw',
     period: '2026–presente',
   },
