@@ -10,6 +10,9 @@ const profileSchema = {
     "@type": "Person",
     "@id": "https://ignaciocubelas.com/#person",
     "name": "Ignacio Cubelas",
+    "givenName": "Ignacio",
+    "familyName": "Cubelas Fortes",
+    "alternateName": "Ignacio Cubelas Fortes",
     "url": "https://ignaciocubelas.com",
     "description": "Consultor en IA generativa, automatización de procesos y digitalización de PYMEs. Background en gestión empresarial y comunicación corporativa.",
     "jobTitle": "Consultor en IA y automatización",
@@ -33,7 +36,7 @@ const profileSchema = {
 ---
 <BaseLayout
   title="Sobre mí"
-  description="Ignacio Cubelas — background en gestión empresarial y comunicación. Hoy construyo sistemas de IA y automatización para PYMEs. Vigo, Galicia.">
+  description="Ignacio Cubelas Fortes — background en gestión empresarial y comunicación. Hoy construyo sistemas de IA y automatización para PYMEs. Vigo, Galicia.">
   <Fragment slot="head">
     <script type="application/ld+json" set:html={safeJsonLd(profileSchema)} />
   </Fragment>
