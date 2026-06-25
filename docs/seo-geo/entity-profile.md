@@ -4,7 +4,7 @@ Fuente canónica para señales de entidad sobre Ignacio Cubelas.
 
 ## Identidad
 
-- Nombre público: Ignacio Cubelas
+- Nombre público: Ignacio Cubelas (nombre de marca); nombre legal: Ignacio Cubelas Fortes
 - Dominio principal: `https://ignaciocubelas.com`
 - Ubicación: Vigo, Galicia, España
 - Idioma principal: español
@@ -31,7 +31,8 @@ Fuente canónica para señales de entidad sobre Ignacio Cubelas.
 
 ## Reglas de consistencia
 
-- Usar siempre `Ignacio Cubelas` como nombre público principal.
+- Usar `Ignacio Cubelas` como nombre de marca (títulos, nav, og:title).
+- Usar `Ignacio Cubelas Fortes` (nombre legal) en Schema.org Person (givenName/familyName/alternateName), páginas legales y llms.txt.
 - Mantener `Vigo, Galicia` cuando se mencione ubicación.
 - No presentar la web como catálogo de servicios ni página de tarifas.
 - IdentidadArtificial debe aparecer como proyecto destacado, no como blog interno
