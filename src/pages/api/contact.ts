@@ -74,7 +74,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   });
 
   if (!res.ok) {
-    console.error('Resend error', res.status, await res.text());
+    console.error('Resend error', res.status, await res.text().catch(() => ''));
     return redirect('/contacto?estado=error', 303);
   }
 

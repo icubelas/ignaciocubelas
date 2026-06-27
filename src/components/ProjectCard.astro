@@ -5,7 +5,6 @@ const { project } = Astro.props;
 ---
 <article class="project-feature">
   <div class="project-main">
-    <p class="eyebrow-label">Proyecto</p>
     <h3>{project.name}</h3>
     <p class="project-description">{project.description}</p>
     <dl class="project-details">
@@ -53,11 +52,6 @@ const { project } = Astro.props;
 
   .project-main {
     min-inline-size: 0;
-  }
-
-  .eyebrow-label {
-    color: var(--color-green);
-    margin: 0 0 0.85rem;
   }
 
   h3 {

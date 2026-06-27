@@ -200,6 +200,7 @@ body {
   transition: background 150ms;
 }
 .btn-primary:hover { background: var(--color-accent); }
+.btn-primary:active { transform: scale(0.98); }
 
 .link-hover {
   text-decoration: none;
@@ -231,8 +232,7 @@ body {
   padding-top: clamp(1.8rem, 3vw, 2.5rem);
 }
 
-.page-number,
-.section-number {
+.page-number {
   color: var(--color-accent);
   font-family: var(--font-display);
   font-size: clamp(2.35rem, 4.5vw, 4.5rem);
@@ -242,8 +242,7 @@ body {
 
 .page-label,
 .section-label,
-.meta-label,
-.eyebrow-label {
+.meta-label {
   color: var(--color-muted);
   font-family: var(--font-mono);
   font-size: 0.72rem;

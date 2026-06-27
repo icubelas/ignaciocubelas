@@ -70,7 +70,7 @@ const personSchema = {
   <section class="home-hero">
     <div class="hero-index" aria-hidden="true">0.1</div>
     <div class="hero-content">
-      <p class="eyebrow">Tecnología aplicada · Automatización · IA</p>
+      <p class="eyebrow">IA aplicada · Automatización</p>
       <h1>Automatizar no es acelerar ruido. Es decidir qué merece convertirse en sistema.</h1>
       <p class="hero-summary">
         Soy Ignacio Cubelas. Trabajo entre negocio, tecnología y comunicación. Miro la
@@ -80,7 +80,6 @@ const personSchema = {
       <div class="hero-actions" aria-label="Acciones principales">
         <a href="/contacto" class="action action-primary">Contactar</a>
         <a href="#lectura" class="action action-accent">Lectura</a>
-        <a href="#contexto" class="action">Contexto</a>
       </div>
     </div>
   </section>
@@ -122,7 +121,6 @@ const personSchema = {
 
   <section class="ideas-section reveal">
     <div class="section-heading">
-      <span class="section-number">0.2</span>
       <h2>Ideas para seguir pensando</h2>
     </div>
     <div class="idea-list">
@@ -140,7 +138,6 @@ const personSchema = {
 
   <section class="contact-strip reveal">
     <div>
-      <span class="section-number">0.3</span>
       <h2>Cuando una conversación pide sistema</h2>
     </div>
     <p>
@@ -180,8 +177,7 @@ const personSchema = {
 
   .eyebrow,
   .section-kicker,
-  .idea-label,
-  .section-number {
+  .idea-label {
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 500;
@@ -257,6 +253,10 @@ const personSchema = {
     color: var(--color-accent);
   }
 
+  .action:active {
+    transform: scale(0.97);
+  }
+
   .home-grid {
     display: grid;
     gap: 1.5rem;
@@ -329,16 +329,9 @@ const personSchema = {
   }
 
   .section-heading {
-    align-items: baseline;
     border-top: 1px solid var(--color-border);
-    display: grid;
-    gap: 2rem;
-    grid-template-columns: 120px 1fr;
     padding-top: 2.15rem;
-  }
-
-  .section-number {
-    color: var(--color-accent);
+    padding-left: calc(120px + 2rem);
   }
 
   .idea-list {
