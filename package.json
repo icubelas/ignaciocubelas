@@ -11,7 +11,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "generate-types": "wrangler types",
-    "covers": "bun run scripts/generate-covers.mjs"
+    "covers": "bun run scripts/generate-covers.mjs",
+    "indexnow": "bun run scripts/indexnow.mjs",
+    "deploy": "bun run build && bunx wrangler deploy && bun run indexnow"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^13.7.0",
