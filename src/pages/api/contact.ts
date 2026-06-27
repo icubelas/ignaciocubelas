@@ -4,8 +4,34 @@ import { env } from 'cloudflare:workers';
 export const prerender = false;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const ALLOWED_ORIGINS = [
+  'https://ignaciocubelas.com',
+  'https://www.ignaciocubelas.com',
+  'http://localhost:4321',
+];
 
 export const POST: APIRoute = async ({ request, redirect }) => {
+  // CSRF: verificar Origin/Referer por origin exacto
+  const origin = request.headers.get('origin');
+  const referer = request.headers.get('referer');
+  if (origin && !ALLOWED_ORIGINS.includes(origin)) {
+    return redirect('/contacto?estado=error', 303);
+  }
+  if (referer) {
+    try {
+      const refOrigin = new URL(referer).origin;
+      if (!ALLOWED_ORIGINS.includes(refOrigin)) {
+        return redirect('/contacto?estado=error', 303);
+      }
+    } catch {
+      return redirect('/contacto?estado=error', 303);
+    }
+  }
+  // Rechazar si no hay ningún header de origen (curl, scripts bare)
+  if (!origin && !referer) {
+    return redirect('/contacto?estado=error', 303);
+  }
+
   let form: FormData;
   try {
     form = await request.formData();

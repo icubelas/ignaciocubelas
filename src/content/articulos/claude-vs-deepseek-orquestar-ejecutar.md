@@ -1,4 +1,5 @@
 ---
+cover: "../../assets/covers/claude-vs-deepseek-orquestar-ejecutar.png"
 title: "Claude vs DeepSeek: orquestar con uno, ejecutar con otro"
 description: "Por qué uso dos modelos distintos en dos herramientas distintas y qué falta para unificarlos en un solo flujo de trabajo."
 pubDate: 2026-06-23

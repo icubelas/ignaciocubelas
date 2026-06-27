@@ -76,7 +76,7 @@ const breadcrumbSchema = {
 <BaseLayout title={post.data.title} description={post.data.description} ogType="article" ogImage={ogImageUrl}>
   <Fragment slot="head">
     <meta property="article:published_time" content={post.data.pubDate.toISOString()} />
-    <meta property="article:author" content="Ignacio Cubelas Fortes" />
+    <meta property="article:author" content="Ignacio Cubelas" />
     <script type="application/ld+json" set:html={safeJsonLd(articleSchema)} />
     <script type="application/ld+json" set:html={safeJsonLd(breadcrumbSchema)} />
   </Fragment>
