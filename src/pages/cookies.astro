@@ -9,7 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <article class="page-shell">
     <header class="page-header reveal">
-      <div>
+      <div style="grid-column: 1 / -1">
         <p class="page-label">Legal</p>
         <h1 class="page-title">Política de cookies</h1>
         <p class="page-intro">
@@ -18,7 +18,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </header>
 
-    <div class="editorial-text legal-text reveal">
+    <div class="editorial-text reveal">
       <h2>Qué son las cookies</h2>
       <p>
         Las cookies son pequeños archivos que un sitio web almacena en tu navegador para
@@ -54,12 +54,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </article>
 </BaseLayout>
 
-<style is:global>
-  .legal-text { max-width: 65ch; }
-  .legal-text h2 {
+<style>
+  h2 {
     font-family: var(--font-display, inherit);
     font-size: 1.35rem;
     margin: 2.5rem 0 0.75rem;
   }
-  .legal-text a { color: var(--color-accent); }
+  a { color: var(--color-accent); }
 </style>
