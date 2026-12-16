@@ -11,17 +11,17 @@ Objetivo dual: empleo asalariado + consultoría. El contenido vende de forma ind
 
 - **Framework:** Astro 6
 - **Estilos:** Tailwind CSS v4
-- **Runtime:** Bun (`~/.bun/bin/bun`)
-- **Deploy:** Cloudflare Pages
+- **Runtime:** Node 22 + npm (`npm ci` con `package-lock.json`, versiones exactas)
+- **Deploy:** Cloudflare Workers (`ignaciocubelas`) desde GitHub Actions al hacer push a `main`
 - **Tipografías:** Fraunces (display) + DM Sans (cuerpo) + JetBrains Mono (mono)
 
 ## Comandos
 
 ```bash
-bun install          # instalar dependencias
-bun dev              # servidor de desarrollo
-bun run build        # build de producción
-bun run preview      # previsualizar build
+npm ci               # instalar dependencias
+npm run dev            # servidor de desarrollo
+npm run build        # build de producción
+npm run preview      # previsualizar build
 ```
 
 ## Estructura

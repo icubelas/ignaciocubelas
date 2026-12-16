@@ -1,29 +1,29 @@
 # ignaciocubelas.com
 
-Web de marca personal. Astro 6 + Tailwind CSS v4. Deploy en Cloudflare Pages.
+Web de marca personal. Astro 6 + Tailwind CSS v4. Deploy en Cloudflare Workers vía GitHub Actions.
 
 ## Setup
 
 ```bash
-bun install
-bun dev
+npm ci
+npm run dev
 ```
 
 ## Comandos
 
 | Comando | Acción |
 |---------|--------|
-| `bun dev` | Servidor de desarrollo → localhost:4321 |
-| `bun run build` | Build de producción → `dist/` |
-| `bun run preview` | Preview del build |
-| `bun astro add <integration>` | Añadir integración |
+| `npm run dev` | Servidor de desarrollo → localhost:4321 |
+| `npm run build` | Build de producción → `dist/` |
+| `npm run preview` | Preview del build |
+| `npx astro add <integration>` | Añadir integración |
 
 ## Stack
 
 - [Astro 6](https://astro.build)
 - [Tailwind CSS v4](https://tailwindcss.com)
 - [Fraunces](https://fonts.google.com/specimen/Fraunces) + [DM Sans](https://fonts.google.com/specimen/DM+Sans)
-- Cloudflare Pages
+- Cloudflare Workers
 
 ## Documentación
 

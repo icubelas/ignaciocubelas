@@ -2,28 +2,26 @@
 
 ## Plataforma
 
-**Cloudflare Pages** — deploy automático desde rama `main`.
+**Cloudflare Workers** (Worker `ignaciocubelas`, adaptador `@astrojs/cloudflare`). Repositorio `icubelas/ignaciocubelas` en GitHub. Cada push a `main` ejecuta `.github/workflows/deploy.yml`: `npm ci`, `npm run build`, `npx wrangler deploy` e IndexNow. Las PR contra `main` pasan `ci.yml` (solo build).
 
 ## Setup inicial (una vez)
 
-### 1. Conectar repositorio
+### 1. Secrets del repositorio
 
-1. Ir a [Cloudflare Dashboard](https://dash.cloudflare.com) → Pages → Create a project
-2. Conectar GitHub repo
-3. Build settings:
-   - **Framework preset:** Astro
-   - **Build command:** `bun run build`
-   - **Build output directory:** `dist`
-   - **Root directory:** `/` (raíz del repo)
+En GitHub → Settings → Secrets and variables → Actions:
+
+- `CLOUDFLARE_API_TOKEN`: token con permiso de edición de Workers en la cuenta.
+- `CLOUDFLARE_ACCOUNT_ID`: id de la cuenta de Cloudflare.
+
+El build no funciona en la Raspberry Pi: `workerd` falla allí por el espacio de direcciones virtual del kernel. Se construye en GitHub Actions.
 
 ### 2. Variables de entorno
 
 | Variable | Entorno | Descripción |
 |----------|---------|-------------|
-| `NODE_VERSION` | Production + Preview | `22` |
 | `RESEND_API_KEY` | Production (secret) | API key de Resend para el formulario de contacto |
 
-Añadir en Cloudflare Pages → Settings → Environment variables.
+`RESEND_API_KEY` es un secret del Worker (`wrangler secret put RESEND_API_KEY`); `wrangler deploy` lo conserva.
 
 ### 2b. Formulario de contacto (Resend)
 
@@ -49,24 +47,20 @@ Nota: no se usa `integrity` (SRI) en el beacon porque Cloudflare lo actualiza si
 
 ### 3. Dominio personalizado
 
-1. Cloudflare Pages → Custom domains → Add domain
-2. Añadir `ignaciocubelas.com`
-3. Si el dominio está en Cloudflare DNS: propagación automática
-4. Si está en otro registrador: apuntar CNAME a `<project>.pages.dev`
+`wrangler.jsonc` declara `ignaciocubelas.com` y `www.ignaciocubelas.com` como `custom_domain`; el deploy los mantiene. El DNS está en Cloudflare.
 
 ## Flujo de trabajo
 
 ```
-feature branch → PR → preview deploy automático en <hash>.ignaciocubelas.pages.dev
-main → producción automática en ignaciocubelas.com
+rama → PR (ci.yml: build) → merge a main → deploy.yml → ignaciocubelas.com
 ```
 
 ## Comandos locales
 
 ```bash
-bun dev              # desarrollo local → localhost:4321
-bun run build        # build → dist/
-bun run preview      # preview del build → localhost:4321
+npm run dev            # desarrollo local → localhost:4321
+npm run build        # build → dist/
+npm run preview      # preview del build → localhost:4321
 ```
 
 ## Verificación post-deploy

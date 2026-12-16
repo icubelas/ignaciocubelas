@@ -7,29 +7,29 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "bun run scripts/generate-covers.mjs && astro build",
+    "build": "node scripts/generate-covers.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "generate-types": "wrangler types",
-    "covers": "bun run scripts/generate-covers.mjs",
-    "indexnow": "bun run scripts/indexnow.mjs",
-    "deploy": "bun run build && bunx wrangler deploy && bun run indexnow"
+    "covers": "node scripts/generate-covers.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "deploy": "npm run build && wrangler deploy && npm run indexnow"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^13.7.0",
-    "@astrojs/rss": "^4.0.18",
-    "@astrojs/sitemap": "^3.7.3",
-    "@tailwindcss/vite": "^4.3.1",
-    "astro": "^6.4.8",
-    "tailwindcss": "^4.3.1",
-    "wrangler": "^4.103.0"
+    "@astrojs/cloudflare": "13.7.0",
+    "@astrojs/rss": "4.0.18",
+    "@astrojs/sitemap": "3.7.3",
+    "@tailwindcss/vite": "4.3.1",
+    "astro": "6.4.8",
+    "tailwindcss": "4.3.1",
+    "wrangler": "4.103.0"
   },
   "overrides": {
-    "vite": "^7"
+    "vite": "7.3.3"
   },
   "devDependencies": {
-    "@resvg/resvg-js": "^2.6.2",
-    "satori": "^0.26.0",
-    "sharp": "^0.35.2"
+    "@resvg/resvg-js": "2.6.2",
+    "satori": "0.26.0",
+    "sharp": "0.35.2"
   }
 }
