@@ -16,8 +16,15 @@ const sitemapLastmodByPath = buildSitemapLastmodByPath();
 // https://astro.build/config
 export default defineConfig({
   site: 'https://ignaciocubelas.com',
+  // Astro 7 usa 'jsx' por defecto y elimina los espacios entre elementos en línea.
+  compressHTML: true,
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    build: {
+      // Sin estos destinos, Vite 8 mete view() dentro de `animation` y el
+      // navegador descarta la animación de .reveal (y se pierde -webkit-).
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    },
   },
 
   adapter: cloudflare({ imageService: 'compile' }),

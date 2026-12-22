@@ -1,6 +1,6 @@
 # ignaciocubelas.com
 
-Web de marca personal. Astro 6 + Tailwind CSS v4. Deploy en Cloudflare Workers con Workers Builds.
+Web de marca personal. Astro 7 + Tailwind CSS v4. Deploy en Cloudflare Workers con Workers Builds.
 
 ## Setup
 
@@ -20,7 +20,7 @@ npm run dev
 
 ## Stack
 
-- [Astro 6](https://astro.build)
+- [Astro 7](https://astro.build)
 - [Tailwind CSS v4](https://tailwindcss.com)
 - [Fraunces](https://fonts.google.com/specimen/Fraunces) + [DM Sans](https://fonts.google.com/specimen/DM+Sans)
 - Cloudflare Workers
