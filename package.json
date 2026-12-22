@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",
@@ -16,16 +16,13 @@
     "deploy": "npm run build && wrangler deploy && npm run indexnow"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "13.7.0",
+    "@astrojs/cloudflare": "14.4.11",
     "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.8",
     "@tailwindcss/vite": "4.3.5",
-    "astro": "6.4.8",
+    "astro": "7.5.2",
     "tailwindcss": "4.3.5",
     "wrangler": "4.176.0"
-  },
-  "overrides": {
-    "vite": "7.3.3"
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",
