@@ -1,6 +1,6 @@
 # ignaciocubelas.com
 
-Web de marca personal. Astro 6 + Tailwind CSS v4. Deploy en Cloudflare Workers vía GitHub Actions.
+Web de marca personal. Astro 6 + Tailwind CSS v4. Deploy en Cloudflare Workers con Workers Builds.
 
 ## Setup
 

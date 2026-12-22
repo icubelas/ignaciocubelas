@@ -12,7 +12,7 @@ Objetivo dual: empleo asalariado + consultoría. El contenido vende de forma ind
 - **Framework:** Astro 6
 - **Estilos:** Tailwind CSS v4
 - **Runtime:** Node 22 + npm (`npm ci` con `package-lock.json`, versiones exactas)
-- **Deploy:** Cloudflare Workers (`ignaciocubelas`) desde GitHub Actions al hacer push a `main`
+- **Deploy:** Cloudflare Workers (`ignaciocubelas`) con Workers Builds (integración Git de Cloudflare) al hacer push a `main`
 - **Tipografías:** Fraunces (display) + DM Sans (cuerpo) + JetBrains Mono (mono)
 
 ## Comandos

@@ -2,18 +2,22 @@
 
 ## Plataforma
 
-**Cloudflare Workers** (Worker `ignaciocubelas`, adaptador `@astrojs/cloudflare`). Repositorio `icubelas/ignaciocubelas` en GitHub. Cada push a `main` ejecuta `.github/workflows/deploy.yml`: `npm ci`, `npm run build`, `npx wrangler deploy` e IndexNow. Las PR contra `main` pasan `ci.yml` (solo build).
+**Cloudflare Workers** (Worker `ignaciocubelas`, adaptador `@astrojs/cloudflare`). Repositorio `icubelas/ignaciocubelas` en GitHub. Workers Builds, la integración Git de Cloudflare, construye y publica cada push a `main`. Las PR contra `main` pasan además `.github/workflows/ci.yml` (solo build).
 
 ## Setup inicial (una vez)
 
-### 1. Secrets del repositorio
+### 1. Workers Builds
 
-En GitHub → Settings → Secrets and variables → Actions:
+En Cloudflare → Workers & Pages → `ignaciocubelas` → Settings → Build:
 
-- `CLOUDFLARE_API_TOKEN`: token con permiso de edición de Workers en la cuenta.
-- `CLOUDFLARE_ACCOUNT_ID`: id de la cuenta de Cloudflare.
+- **Repositorio:** `icubelas/ignaciocubelas`, rama de producción `main`
+- **Build command:** `npm run build`
+- **Deploy command:** `npx wrangler deploy`
+- **Root directory:** `/`
 
-El build no funciona en la Raspberry Pi: `workerd` falla allí por el espacio de direcciones virtual del kernel. Se construye en GitHub Actions.
+El token de API lo gestiona Cloudflare; el repositorio no necesita secrets. IndexNow no se lanza solo: ejecutar `npm run indexnow` después de un build, o añadirlo al deploy command.
+
+El build no funciona en la Raspberry Pi: `workerd` falla allí por el espacio de direcciones virtual del kernel.
 
 ### 2. Variables de entorno
 
@@ -52,7 +56,7 @@ Nota: no se usa `integrity` (SRI) en el beacon porque Cloudflare lo actualiza si
 ## Flujo de trabajo
 
 ```
-rama → PR (ci.yml: build) → merge a main → deploy.yml → ignaciocubelas.com
+rama → PR (ci.yml: build) → merge a main → Workers Builds → ignaciocubelas.com
 ```
 
 ## Comandos locales
