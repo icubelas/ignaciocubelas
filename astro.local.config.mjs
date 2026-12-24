@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 // Local-only dev config. It skips the Cloudflare adapter because this sandbox
@@ -11,7 +10,7 @@ export default defineConfig({
   // Igual que en astro.config.mjs, para que el HTML y el CSS locales sean los de producción.
   compressHTML: true,
   vite: {
-    plugins: [tailwindcss(), workersSimulado()],
+    plugins: [workersSimulado()],
     build: {
       cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
     },

@@ -31,9 +31,10 @@ const colorBarra = { dia: '#a9c3cf', niebla: '#c9d6d2', noche: '#081823' }[paisa
     <link rel="preload" href={`/ria/${paisaje}-movil.webp`} as="image" type="image/webp" fetchpriority="high" media="(max-width: 860px)" />
     <SeoHead {title} {description} {canonical} {ogType} {ogImage} {ogImageAlt} {noindex} />
     <meta name="theme-color" content={colorBarra} />
-    <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {/* Los iconos se guardan un año en el navegador: si cambian, sube el número. */}
+    <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Artículos de Ignacio Cubelas" href="/feed.xml" />
     <link rel="manifest" href="/site.webmanifest" />

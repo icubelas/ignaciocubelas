@@ -20,10 +20,12 @@ Versionado: [SemVer](https://semver.org/lang/es/).
 - Ficha `Person` única en `src/utils/schema.ts`, canónicas y enlaces internos con barra final.
 - El mapa del sitio toma la fecha real de las páginas en subcarpetas.
 - La configuración local de Astro vuelve a construir sin el adaptador de Cloudflare.
+- Icono de la web y portadas de artículos con el diseño «La ría»; mismas direcciones.
 - Pulido de páginas clave y unificación del diseño editorial del sitio.
 
 ### Removed
-- Newsreader, DM Sans y JetBrains Mono de la web (las portadas de artículos conservan las suyas).
+- Newsreader, DM Sans y JetBrains Mono, también en las portadas de artículos.
+- Tailwind CSS, los planes de los diseños anteriores y la ADR 003.
 - `ProjectCard`, `RelatedPosts`, `projects.ts` y `og-default.jpg`.
 
 ### Fixed

@@ -2,13 +2,14 @@
  * generate-covers.mjs
  * Genera portadas 1200×630 para artículos de ignaciocubelas.com
  * Usa Satori + @resvg/resvg-js + sharp
- * Paleta: crema #f3eee4, texto #181512, accent por tag
+ * Diseño «La ría»: paisaje de día, título en Mona Sans y la firma con el sello
  */
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'fs'
 import { resolve, join, dirname, relative } from 'path'
 import satori from 'satori'
 import { Resvg } from '@resvg/resvg-js'
+import sharp from 'sharp'
 
 const ROOT = process.cwd()
 const POSTS_DIR = resolve(ROOT, 'src/content/articulos')
@@ -22,30 +23,25 @@ mkdirSync(OUT_DIR, { recursive: true })
 mkdirSync(PUBLIC_DIR, { recursive: true })
 
 // --- Fuentes estáticas TTF (Satori no acepta variable fonts con tabla fvar) ---
-const FONT_NEWSREADER_BOLD = readFileSync(resolve(FONTS_DIR, 'Newsreader-Bold.ttf'))
-const FONT_JETBRAINS = readFileSync(resolve(FONTS_DIR, 'JetBrainsMono-Regular.ttf'))
+// Mona Sans fijada a peso 640 y anchura 108, los de los títulos de la web.
+// Lleva otro nombre porque la licencia OFL reserva «Mona» para la original.
+const FONT_TITULO = readFileSync(resolve(FONTS_DIR, 'PortadaRia.ttf'))
+const TINTA = '#0a1c28'
 
-// --- Paleta de colores por tag ---
-const TAG_COLORS = {
-  'automatización': '#2f6378',
-  'automatizacion':  '#2f6378',
-  'ia':              '#a74f3b',
-  'inteligencia artificial': '#a74f3b',
-  'herramientas':    '#65714e',
-  'herramienta':     '#65714e',
-  'n8n':             '#65714e',
-  'no-code':         '#65714e',
-}
-const DEFAULT_COLOR = '#bc8b2d'
+// Paisaje común a todas las portadas, aclarado arriba para que el título se lea
+const VELO = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+  <defs><linearGradient id="v" x2="0" y2="1"><stop offset="0" stop-color="#f1f5f7" stop-opacity=".62"/><stop offset=".55" stop-color="#f1f5f7" stop-opacity=".5"/><stop offset=".72" stop-color="#f1f5f7" stop-opacity="0"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#v)"/>
+</svg>`
+const FONDO = await sharp(resolve(ROOT, 'public/ria/dia.webp'))
+  .resize({ width: 1200 })
+  .extract({ left: 0, top: 22, width: 1200, height: 630 })
+  .composite([{ input: Buffer.from(VELO) }])
+  .png()
+  .toBuffer()
 
-function accentForTags(tags) {
-  if (!Array.isArray(tags)) return DEFAULT_COLOR
-  for (const tag of tags) {
-    const key = tag.toLowerCase().trim()
-    if (TAG_COLORS[key]) return TAG_COLORS[key]
-  }
-  return DEFAULT_COLOR
-}
+// El sello de la cabecera, el mismo dibujo que el icono de la pestaña
+const SELLO = `data:image/svg+xml;base64,${readFileSync(resolve(ROOT, 'public/favicon.svg')).toString('base64')}`
 
 // Normaliza BOM y CRLF para que los regex con \n funcionen con archivos de Windows/Notion
 function normalizeContent(raw) {
@@ -95,11 +91,6 @@ function parseFrontmatter(content) {
 }
 
 // --- Helpers ---
-function formatKicker(pubDateStr) {
-  const d = pubDateStr ? new Date(pubDateStr) : new Date()
-  return d.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }).toUpperCase()
-}
-
 function wrapText(text, maxCharsPerLine, maxLines) {
   const words = text.split(' ')
   const lines = []
@@ -131,36 +122,14 @@ function wrapText(text, maxCharsPerLine, maxLines) {
 }
 
 // --- Genera la SVG / PNG via satori ---
-async function renderCover({ title, tags, pubDate }) {
-  const accent = accentForTags(tags)
-  const kicker = `IGNACIOCUBELAS.COM · ${formatKicker(pubDate)}`
-  const firstTag = Array.isArray(tags) && tags.length > 0 ? tags[0].toUpperCase() : ''
-
-  // Font size logic: title más largo → fuente más pequeña
-  const titleLen = title.length
-  const fontSize = titleLen > 80 ? 60 : titleLen > 60 ? 68 : titleLen > 40 ? 76 : 82
-  const maxChars = Math.floor(22 * 82 / fontSize) // ~22 chars a 82px
-
-  const titleLines = wrapText(title, maxChars, 4)
-
-  // Retícula: líneas verticales cada 96px
-  const gridLines = []
-  for (let x = 96; x < 1200; x += 96) {
-    gridLines.push({
-      type: 'div',
-      props: {
-        style: {
-          position: 'absolute',
-          top: '0',
-          left: `${x}px`,
-          width: '1px',
-          height: '630px',
-          background: 'rgba(24,21,18,0.04)',
-        },
-        children: '',
-      },
-    })
-  }
+async function renderCover({ title }) {
+  // Título más largo → letra más pequeña
+  const fontSize = title.length > 80 ? 62 : title.length > 60 ? 70 : title.length > 40 ? 80 : 88
+  const titleLines = wrapText(title, Math.floor(1900 / fontSize), 4)
+  const texto = (contenido, style) => ({
+    type: 'div',
+    props: { style: { fontFamily: 'Portada Ria', fontWeight: 600, color: TINTA, ...style }, children: contenido },
+  })
 
   const svg = await satori(
     {
@@ -172,97 +141,33 @@ async function renderCover({ title, tags, pubDate }) {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#f3eee4',
-          position: 'relative',
-          overflow: 'hidden',
-          padding: '0',
+          padding: '60px 72px 56px',
         },
         children: [
-          // Retícula — wrapper absoluto
           {
             type: 'div',
             props: {
-              style: { position: 'absolute', top: '0', left: '0', width: '1200px', height: '630px', display: 'flex' },
-              children: gridLines,
+              style: { display: 'flex', flexDirection: 'column' },
+              children: titleLines.map((linea) =>
+                texto(linea, { fontSize: `${fontSize}px`, lineHeight: '1.06', letterSpacing: '-0.035em' })
+              ),
             },
           },
-          // Barra superior de color
-          {
-            type: 'div',
-            props: {
-              style: { width: '1200px', height: '8px', background: accent, flexShrink: '0' },
-              children: '',
-            },
-          },
-          // Contenido central
           {
             type: 'div',
             props: {
               style: {
-                flex: '1',
                 display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                padding: '48px 72px 56px',
+                alignItems: 'center',
+                alignSelf: 'flex-start',
+                gap: '16px',
+                padding: '14px 28px 14px 14px',
+                borderRadius: '20px',
+                background: '#fff',
               },
               children: [
-                // Kicker
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      fontFamily: 'JetBrains Mono',
-                      fontSize: '20px',
-                      fontWeight: 400,
-                      color: '#6d665e',
-                      letterSpacing: '0.06em',
-                      textTransform: 'uppercase',
-                    },
-                    children: kicker,
-                  },
-                },
-                // Título (líneas)
-                {
-                  type: 'div',
-                  props: {
-                    style: {
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '4px',
-                    },
-                    children: titleLines.map(line => ({
-                      type: 'div',
-                      props: {
-                        style: {
-                          fontFamily: 'Newsreader',
-                          fontSize: `${fontSize}px`,
-                          fontWeight: 700,
-                          color: '#181512',
-                          lineHeight: '1.05',
-                          letterSpacing: '-0.02em',
-                        },
-                        children: line,
-                      },
-                    })),
-                  },
-                },
-                // Tag inferior
-                firstTag
-                  ? {
-                      type: 'div',
-                      props: {
-                        style: {
-                          fontFamily: 'JetBrains Mono',
-                          fontSize: '18px',
-                          fontWeight: 400,
-                          color: accent,
-                          letterSpacing: '0.08em',
-                          textTransform: 'uppercase',
-                        },
-                        children: firstTag,
-                      },
-                    }
-                  : { type: 'div', props: { style: { display: 'flex' }, children: '' } },
+                { type: 'img', props: { src: SELLO, width: 52, height: 52 } },
+                texto('Ignacio Cubelas', { fontSize: '30px', letterSpacing: '-0.02em' }),
               ],
             },
           },
@@ -272,25 +177,12 @@ async function renderCover({ title, tags, pubDate }) {
     {
       width: 1200,
       height: 630,
-      fonts: [
-        {
-          name: 'Newsreader',
-          data: FONT_NEWSREADER_BOLD,
-          weight: 700,
-          style: 'normal',
-        },
-        {
-          name: 'JetBrains Mono',
-          data: FONT_JETBRAINS,
-          weight: 400,
-          style: 'normal',
-        },
-      ],
+      fonts: [{ name: 'Portada Ria', data: FONT_TITULO, weight: 600, style: 'normal' }],
     }
   )
 
-  const resvg = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } })
-  return resvg.render().asPng()
+  const capa = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng()
+  return sharp(FONDO).composite([{ input: capa }]).png({ palette: true, colours: 256, dither: 0.6, effort: 10 }).toBuffer()
 }
 
 // --- Main ---
@@ -319,8 +211,6 @@ for (const file of files) {
   console.log(`  → generating cover for: ${slug}`)
   const png = await renderCover({
     title: fm.title ?? slug,
-    tags: fm.tags,
-    pubDate: fm.pubDate,
   })
 
   const outPath = join(OUT_DIR, `${slug}.png`)
