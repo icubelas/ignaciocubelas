@@ -1,0 +1,21 @@
+---
+// «Cómo lo comprueba» y «Qué aprendí», debajo del ejemplo de cada panel.
+interface Props {
+  comprueba: string;
+  aprendi: string;
+}
+const { comprueba, aprendi } = Astro.props;
+---
+<div class="notas"><div><h3>Cómo lo comprueba</h3><p>{comprueba}</p></div><div><h3>Qué aprendí</h3><p>{aprendi}</p></div></div>
+
+<style is:global>
+  .notas { display: grid; grid-template-columns: 7fr 5fr; gap: 80px; margin-top: 64px; }
+  .notas > div { border-top: 2px solid currentColor; padding-top: 22px; }
+  .notas > div + div { border-top-color: var(--boya); }
+  .notas h3 { font-size: 24px; letter-spacing: -.025em; }
+  .notas p { margin-top: 10px; font-size: 18px; max-width: 36em; }
+  @media (max-width: 860px) {
+    .notas { grid-template-columns: 1fr; gap: 28px; margin-top: 44px; }
+    .notas p { font-size: 17px; }
+  }
+</style>

@@ -1,25 +1,29 @@
 # Ignacio Cubelas
-> Ignacio Cubelas Fortes. Perfil profesional sobre tecnología aplicada, automatización, inteligencia artificial y sistemas editoriales. Vigo, Galicia.
 
-## Páginas principales
-- [Inicio](https://ignaciocubelas.com/): Perfil profesional y marco de trabajo sobre tecnología aplicada, automatización e IA
-- [Sobre mí](https://ignaciocubelas.com/sobre/): Trayectoria profesional, enfoque y filosofía de trabajo
-- [Proyectos](https://ignaciocubelas.com/proyectos/): IdentidadArtificial como publicación y sistema editorial propio
-- [Experiencia](https://ignaciocubelas.com/experiencia/): Trayectoria contada como historia — del origen técnico de la infancia a 8 años de empresa propia y 7 dirigiendo comunicación
-- [Artículos](https://ignaciocubelas.com/articulos/): Lecturas y piezas seleccionadas sobre IA, automatización y tecnología aplicada
-- [Contacto](https://ignaciocubelas.com/contacto/): icubelas@gmail.com
+> Ignacio Cubelas Fortes, de Vigo (Galicia). Gestor de programas en Galicia Business School y editor de Identidad Artificial.
 
-## Quién soy
-Vengo del negocio antes que de la tecnología, aunque la tecnología siempre estuvo ahí: de crío arreglaba ordenadores y monté mi primera web en HTML a los 12. Ocho años con empresa propia y siete dirigiendo comunicación corporativa me enseñaron cómo funciona una organización por dentro. Hoy trabajo en la intersección entre IA generativa y automatización: empiezo por el atasco —qué tarea se repite, quién la odia, cuántas horas se come— y después elijo la herramienta. Acompaño a PYMEs en digitalización desde Galicia Business School.
+En Galicia Business School es gestor de programas y lleva el soporte de inteligencia artificial e informática. No viene de la programación: viene de gestionar programas, captar alumnado, hacer comunicación y dar soporte técnico.
 
-## Proyecto destacado
-- IdentidadArtificial: publicación sobre inteligencia artificial, sistemas editoriales y tecnología aplicada. https://identidadartificial.com
+Trabaja con asistentes de IA (GPT personalizados y proyectos de Claude), Microsoft 365 y Notion. En etapas anteriores llevó webs, SEO, publicidad en buscadores y en Facebook Ads, HubSpot, identidad visual, fotografía y vídeo.
 
-## Conversaciones
-- Procesos internos que necesitan orden
-- Ideas que deben convertirse en sistema
-- Automatización e IA aplicada a trabajo real
+Tiene cuatro paneles propios y privados en una Raspberry Pi: Finanzas, Perfil y CV, Estado y Jornada. Él especifica, prueba y decide; el código lo construye la inteligencia artificial (Claude Code y Codex). Funcionan con Python, SQLite y Docker sobre Linux. Siguen creciendo, y puede haber más proyectos. Los ejemplos que muestra la web usan datos inventados.
+
+## Páginas
+
+- [Inicio](https://ignaciocubelas.com/): presentación, paneles, trayectoria y artículos
+- [Quién es Ignacio Cubelas](https://ignaciocubelas.com/sobre/): qué hace hoy y por qué construye sus herramientas
+- [Proyectos](https://ignaciocubelas.com/proyectos/): los cuatro paneles e Identidad Artificial
+- [Cuatro paneles propios](https://ignaciocubelas.com/proyectos/paneles/): qué problema resuelve cada uno y cómo se conectan
+- [Trayectoria](https://ignaciocubelas.com/experiencia/): Grupo ABC, Sociment, Aura CRP, AJE Pontevedra, Galicia Business School e Identidad Artificial
+- [Contacto](https://ignaciocubelas.com/contacto/): formulario
+
+## Artículos
+
+- [Claude vs DeepSeek: orquestar con uno, ejecutar con otro](https://ignaciocubelas.com/articulos/claude-vs-deepseek-orquestar-ejecutar/)
+- [Automatización con n8n: primeros pasos](https://ignaciocubelas.com/articulos/automatizacion-n8n-primeros-pasos/)
 
 ## Perfiles
-- LinkedIn: https://linkedin.com/in/icubelas
-- GitHub: https://github.com/iCBCreate
+
+- LinkedIn: https://www.linkedin.com/in/icubelas
+- GitHub: https://github.com/icubelas
+- Identidad Artificial, su publicación sobre IA: https://identidadartificial.com/

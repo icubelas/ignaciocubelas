@@ -1,0 +1,20 @@
+---
+// Dibujo que acompaña a cada artículo en el índice. Un artículo sin dibujo
+// propio usa su portada y, si tampoco la tiene, se queda solo el paisaje.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'articulos'>;
+}
+const { post } = Astro.props;
+---
+<span class="esq">
+  {post.id === 'claude-vs-deepseek-orquestar-ejecutar' ? (
+    <svg viewBox="0 0 560 250" role="img" aria-label="Claude orquesta y reparte el trabajo entre varios DeepSeek que ejecutan"><path d="M280 70C280 130 85 120 85 180M280 70V180M280 70C280 130 475 120 475 180" fill="none" stroke="#0a1c28" stroke-width="2.5" /><g fill="#ff6038"><circle cx="85" cy="176" r="6" /><circle cx="280" cy="176" r="6" /><circle cx="475" cy="176" r="6" /></g><rect x="180" y="26" width="200" height="46" rx="12" fill="#0a1c28" /><text x="280" y="55" text-anchor="middle" fill="#fff">Claude orquesta</text>{[85, 280, 475].map((x) => <Fragment><rect x={x - 80} y="182" width="160" height="46" rx="12" fill="#fff" /><text x={x} y="211" text-anchor="middle" fill="#0a1c28">DeepSeek</text></Fragment>)}</svg>
+  ) : post.id === 'automatizacion-n8n-primeros-pasos' ? (
+    <svg viewBox="0 0 440 250" role="img" aria-label="Un formulario entra en n8n y sale un aviso por Telegram"><path d="M90 48C200 48 120 125 220 125S240 202 350 202" fill="none" stroke="#0a1c28" stroke-width="2.5" /><rect x="4" y="24" width="150" height="46" rx="12" fill="#fff" /><text x="79" y="53" text-anchor="middle" fill="#0a1c28">Formulario</text><rect x="155" y="102" width="130" height="46" rx="12" fill="#ff6038" /><text x="220" y="131" text-anchor="middle" fill="#17110e">n8n</text><rect x="286" y="180" width="150" height="46" rx="12" fill="#fff" /><text x="361" y="209" text-anchor="middle" fill="#0a1c28">Telegram</text></svg>
+  ) : post.data.cover && (
+    <Image src={post.data.cover} width={640} height={336} alt="" loading="lazy" />
+  )}
+</span>

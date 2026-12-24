@@ -1,0 +1,6 @@
+---
+interface Props {
+  nombre: 'flecha' | 'visto' | 'isla';
+}
+---
+<svg aria-hidden="true"><use href={`#i-${Astro.props.nombre}`} /></svg>

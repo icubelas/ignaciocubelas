@@ -1,489 +1,201 @@
 ---
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
-import { formatDateShort } from '../utils/dates';
-import { safeJsonLd } from '../utils/json-ld';
+import Extracto from '../components/Extracto.astro';
+import Footer from '../components/Footer.astro';
+import Icono from '../components/Icono.astro';
+import Sello from '../components/Sello.astro';
+import Trayectoria from '../components/Trayectoria.astro';
+import Ventana from '../components/Ventana.astro';
 
-const allPosts = (await getCollection('articulos', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const featuredPost = allPosts[0];
-
-const ideas = [
-  {
-    label: 'Idea',
-    title: 'Primero el criterio, después la herramienta',
-    text: 'La automatización útil no nace en una app. Nace cuando ves qué decisión se repite, qué dato falta y qué parte del proceso pide convertirse en sistema. La herramienta es la última pregunta, no la primera.',
-  },
-  {
-    label: 'Lectura',
-    title: 'Leer tecnología como señal, no como novedad',
-    text: 'Casi ningún lanzamiento cambia nada. Algunos, pocos, mueven de sitio cómo trabaja un equipo. Me interesa distinguir cuál es cuál antes de que lo haga el hype.',
-  },
-  {
-    label: 'Sistema',
-    title: 'Un buen sistema reduce decisiones pendientes',
-    text: 'Si algo necesita explicación constante, vigilancia manual y una excepción cada martes, no era un sistema: era una promesa con interfaz. Lo que construyo tiene que aguantar la semana sin mí mirándolo.',
-  },
-];
-
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://ignaciocubelas.com/#person",
-  "name": "Ignacio Cubelas",
-  "givenName": "Ignacio",
-  "familyName": "Cubelas Fortes",
-  "alternateName": "Ignacio Cubelas Fortes",
-  "url": "https://ignaciocubelas.com",
-  "image": "https://ignaciocubelas.com/og-default.jpg",
-  "description": "Consultor en IA generativa, automatización de procesos y digitalización de PYMEs. Background en gestión empresarial y comunicación corporativa.",
-  "sameAs": [
-    "https://linkedin.com/in/icubelas",
-    "https://github.com/iCBCreate"
-  ],
-  "jobTitle": "Consultor en IA y automatización",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Vigo",
-    "addressRegion": "Galicia",
-    "addressCountry": "ES"
-  },
-  "worksFor": {
-    "@type": "Organization",
-    "name": "Galicia Business School"
-  },
-  "knowsAbout": [
-    "Inteligencia Artificial Generativa", "Automatización de procesos",
-    "Python", "Claude", "Codex", "LLMs", "n8n", "Cloudflare",
-    "Astro", "Digitalización de PYMEs", "Gestión empresarial"
-  ]
-};
+// Mosaico de Identidad Artificial: posiciones de las cuatro herramientas del laboratorio.
+const boyas = [12, 23, 34, 47];
 ---
 <BaseLayout
-  title="Tecnología aplicada, automatización e IA"
-  description="Ignacio Cubelas — ideas, lecturas y contexto profesional sobre tecnología aplicada, automatización, inteligencia artificial y sistemas.">
-  <Fragment slot="head">
-    <script type="application/ld+json" set:html={safeJsonLd(personSchema)} />
-  </Fragment>
+  paisaje="dia"
+  title="Ignacio Cubelas: formación e inteligencia artificial, en Vigo"
+  description="Ignacio Cubelas, de Vigo. Gestor de programas en Galicia Business School, editor de Identidad Artificial y creador, con IA, de cuatro paneles.">
+<section class="hero"><div class="env">
+<div class="hero-t"><h1>Ignacio Cubelas</h1><p>Coordino formación para empresas y diseño herramientas de IA para el trabajo diario de los equipos. En casa construyo las mías con IA.</p><div class="acc"><a class="bt" href="/proyectos/paneles/">Ver mis cuatro paneles <Icono nombre="flecha" /></a><a class="bt cl" href="/sobre/">Quién soy</a></div></div>
+<div class="bats">
+<a class="bat" href="/proyectos/paneles/#finanzas"><span class="bat-c">Finanzas <Icono nombre="flecha" /></span><div class="cuer"><dl class="dl num"><div><dt>Saldo</dt><dd>500,00 €</dd></div><div><dt>Importe</dt><dd>−42,10 €</dd></div><div class="tot"><dt>Siguiente</dt><dd>457,90 €</dd></div></dl></div><span class="fin">Cuadra. Paso a la fila de abajo.</span></a>
+<a class="bat" href="/proyectos/paneles/#perfil"><span class="bat-c">Perfil y CV <Icono nombre="flecha" /></span><div class="cuer"><ul class="req"><li><Sello />Gestión</li><li><Sello />Formación</li><li><Sello duda />Alemán</li></ul></div><span class="fin">Sin respaldo en el CV: uno.</span></a>
+<a class="bat" href="/proyectos/paneles/#estado"><span class="bat-c">Estado <Icono nombre="flecha" /></span><div class="cuer"><svg viewBox="0 0 220 56" preserveAspectRatio="none" style="width:100%;height:52px" aria-hidden="true"><path d="M0 40C14 38 20 26 34 28s18 12 32 9 18-22 32-20 16 16 30 15 20-14 32-12 22 14 32 9 18-9 28-8V56H0Z" fill="#cfe0e8"/><path d="M0 40C14 38 20 26 34 28s18 12 32 9 18-22 32-20 16 16 30 15 20-14 32-12 22 14 32 9 18-9 28-8" fill="none" stroke="#2f6580" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="serv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i></i><i></i><i></i></div></div><span class="fin">Un servicio pide atención.</span></a>
+<a class="bat" href="/proyectos/paneles/#jornada"><span class="bat-c">Jornada <Icono nombre="flecha" /></span><div class="cuer"><div class="anillo num"><svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="38" fill="none" stroke="#dde7ec" stroke-width="12"/><circle cx="46" cy="46" r="38" fill="none" stroke="#ff6038" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="88 100" transform="rotate(-90 46 46)"/></svg><div><b>9 h 40</b><span>hoy</span></div></div></div><span class="fin">Hora de fichar la salida.</span></a>
+</div><p class="nota">Datos inventados</p></div></section>
 
-  <section class="home-hero">
-    <div class="hero-index" aria-hidden="true">0.1</div>
-    <div class="hero-content">
-      <p class="eyebrow">IA aplicada · Automatización</p>
-      <h1>Automatizar no es acelerar ruido. Es decidir qué merece convertirse en sistema.</h1>
-      <p class="hero-summary">
-        Soy Ignacio Cubelas. Trabajo entre negocio, tecnología y comunicación. Miro la
-        inteligencia artificial desde el suelo de la oficina: qué tarea se repite cada semana,
-        qué dato falta y qué herramienta seguirá en pie el lunes por la mañana.
-      </p>
-      <div class="hero-actions" aria-label="Acciones principales">
-        <a href="/contacto" class="action action-primary">Contactar</a>
-        <a href="#lectura" class="action action-accent">Lectura</a>
-      </div>
-    </div>
-  </section>
+<section class="sec" id="sobre"><div class="env sobre"><div><h2>Llevo programas de formación y la IA que los acompaña</h2><div class="txt"><p>Soy gestor de programas en Galicia Business School, donde también llevo el soporte de IA e informática. Diseño asistentes de IA para el equipo académico y los tutores.</p><p>No soy programador. Vengo de gestionar programas, captar alumnado, hacer comunicación y dar soporte técnico. He estado en los dos lados de la mesa: el que pide la herramienta y el que tiene que hacerla funcionar.</p><p>Con la IA he podido construir lo que echaba en falta.</p></div></div>
+<div class="ahora"><h3>Ahora mismo</h3><ul><li><b>Galicia Business School</b><span>Gestor de programas</span></li><li><b>Identidad Artificial</b><span>Mi publicación sobre IA</span></li><li><b>Cuatro paneles propios</b><span>En una Raspberry Pi</span></li></ul></div></div></section>
 
-  <section class="home-grid" aria-label="Portada editorial">
-    <article id="lectura" class="feature feature-reading reveal">
-      <div class="section-kicker">
-        <span>Lectura</span>
-        {featuredPost && <time datetime={featuredPost.data.pubDate.toISOString()}>{formatDateShort(featuredPost.data.pubDate)}</time>}
-      </div>
-      {featuredPost ? (
-        <>
-          <h2>{featuredPost.data.title}</h2>
-          <p>{featuredPost.data.description}</p>
-          <a href={`/articulos/${featuredPost.id}`} class="text-link">Leer con contexto →</a>
-        </>
-      ) : (
-        <>
-          <h2>Una lectura para separar señal de ruido.</h2>
-          <p>Este espacio destaca noticias, artículos o cambios que merecen una lectura pausada sobre IA, sistemas y automatización.</p>
-        </>
-      )}
-    </article>
+<section class="sec proy" id="proyectos"><div class="env"><div class="cap"><h2>Cuatro paneles hechos a mi medida</h2><p>Son privados y funcionan en una Raspberry Pi, un ordenador muy pequeño. Yo especifico, pruebo y decido. El código lo construye la IA.</p></div>
+<div class="esc"><div class="esc-t"><h3>Finanzas: que cada fila cuadre con la siguiente</h3><p>Mis bancos no se ven entre ellos. Subo cada extracto, el panel hace la cuenta fila a fila y, si algo no está claro, me pregunta.</p><p>Prueba a contestarle.</p></div><Extracto /></div>
+<div class="tres">
+<a class="pan" href="/proyectos/paneles/#perfil"><h3>Perfil y CV <Icono nombre="flecha" /></h3><p>Enseña cómo lee un CV una máquina, requisito a requisito.</p><div class="lam a"><Ventana titulo="Oferta y CV" aviso="Ejemplo inventado"><ul class="of"><li><Sello /><b>Gestión de programas</b><span>Línea 2 del CV</span></li><li><Sello /><b>Atención a alumnado</b><span>Línea 5 del CV</span></li><li><Sello duda /><b>Alemán</b><span>Sin respaldo. No se inventa.</span></li><li><Sello /><b>Soporte técnico</b><span>Línea 7 del CV</span></li></ul></Ventana></div></a>
+<a class="pan" href="/proyectos/paneles/#estado"><h3>Estado <Icono nombre="flecha" /></h3><p>Vigila servicios, red de casa, cortes de internet y copias.</p><div class="lam b"><Ventana titulo="Velocidad de internet" aviso="Datos inventados"><svg class="graf" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C24 20 36 32 58 27s30-9 52-5 28 48 42 48 14-46 34-48 30 10 52 6 38-8 62-4V84H0Z" fill="#cfe0e8"/><path d="M0 26C24 20 36 32 58 27s30-9 52-5 28 48 42 48 14-46 34-48 30 10 52 6 38-8 62-4" fill="none" stroke="#2f6580" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="152" cy="70" r="5" fill="#ff6038"/></svg><ul class="est"><li>Corte de internet<b>04:12</b></li><li>Última copia<b>Hoy</b></li><li>Servicios<b>8 de 9</b></li></ul></Ventana></div></a>
+<a class="pan" href="/proyectos/paneles/#jornada"><h3>Jornada <Icono nombre="flecha" /></h3><p>Cuenta horas y descansos. Me recuerda cuándo toca salir.</p><div class="lam c"><Ventana titulo="Esta semana" aviso="Datos inventados"><ol class="sem"><li><i style="height:66%"></i>L</li><li><i style="height:74%"></i>M</li><li><i class="x" style="height:80%"></i>X</li><li><i style="height:62%"></i>J</li><li><i style="height:40%"></i>V</li></ol></Ventana></div></a>
+</div>
+<div class="lema"><p>La máquina comprueba. Ante la duda, pregunta. Decido yo.</p><a class="bt" href="/proyectos/paneles/">Cómo funcionan por dentro <Icono nombre="flecha" /></a></div></div></section>
 
-    <aside id="contexto" class="feature feature-context reveal">
-      <div class="section-kicker">
-        <span>Contexto</span>
-        <span>Vigo · disponible</span>
-      </div>
-      <h2>Un perfil entre gestión, comunicación y sistemas.</h2>
-      <p>
-        Empresa propia, comunicación corporativa, proyectos de digitalización. Esa mezcla me hizo
-        mirar la tecnología desde donde duele: dónde se atasca un equipo, qué tarea nadie quiere
-        hacer dos veces y qué solución arregla el proceso sin añadirle peso encima.
-      </p>
-      <a href="/sobre" class="text-link">Ver contexto profesional →</a>
-    </aside>
-  </section>
+<section class="sec exp" id="experiencia"><div class="env"><h2>De cada sitio me llevé algo al siguiente</h2>
+<Trayectoria />
+<a class="en" href="/experiencia/">La historia completa <Icono nombre="flecha" /></a></div></section>
 
-  <section class="ideas-section reveal">
-    <div class="section-heading">
-      <h2>Ideas para seguir pensando</h2>
-    </div>
-    <div class="idea-list">
-      {ideas.map((idea) => (
-        <article class="idea-row">
-          <span class={`idea-label idea-${idea.label.toLowerCase()}`}>{idea.label}</span>
-          <div>
-            <h3>{idea.title}</h3>
-            <p>{idea.text}</p>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="contact-strip reveal">
-    <div>
-      <h2>Cuando una conversación pide sistema</h2>
-    </div>
-    <p>
-      ¿IA aplicada, automatización, un sistema editorial, un proceso interno que pide orden antes
-      que otra herramienta más? Cuéntamelo en concreto y lo pensamos con calma.
-    </p>
-    <a href="/contacto" class="action action-primary">Escribirme</a>
-  </section>
+<section class="sec" id="articulos"><div class="env"><h2>También publico sobre IA</h2><div class="esc2">
+<a class="ia" href="https://identidadartificial.com" rel="me noopener"><div><h3>Identidad Artificial</h3><p>Mi publicación sobre IA. Unos 50 artículos y un laboratorio con 4 herramientas interactivas.</p><span class="en">Ir a la publicación <Icono nombre="flecha" /></span></div><div class="mos" aria-hidden="true">{Array.from({ length: 54 }, (_, i) => <i class:list={[{ h: boyas.includes(i) }]} />)}</div></a>
+<div class="arts"><a class="art" href="/articulos/claude-vs-deepseek-orquestar-ejecutar/"><span class="duo"><b>Orquesta</b><Icono nombre="flecha" /><b>Ejecuta</b></span><h3>Claude vs DeepSeek: orquestar con uno, ejecutar con otro</h3></a><a class="art" href="/articulos/automatizacion-n8n-primeros-pasos/"><span class="duo"><b>Entra</b><Icono nombre="flecha" /><b>n8n</b><Icono nombre="flecha" /><b>Sale</b></span><h3>Automatización con n8n: primeros pasos</h3></a></div></div></div></section>
+<Footer slot="pie" titulo="Si algo de esto te interesa, escríbeme"><a class="bt bo" href="/contacto/">Escribir a Ignacio <Icono nombre="flecha" /></a></Footer>
 </BaseLayout>
 
-<style>
-  .home-hero {
-    display: grid;
-    grid-template-columns: minmax(96px, 0.18fr) minmax(0, 1fr);
-    gap: clamp(1.5rem, 4vw, 3.25rem);
-    margin: 0 auto;
-    max-width: 1440px;
-    min-height: calc(72svh - 3.5rem);
-    padding: clamp(2.75rem, 5.5vw, 4.75rem) 3rem clamp(2.5rem, 5vw, 4rem);
-  }
-
-  .hero-index {
-    align-self: start;
-    border-top: 6px solid var(--color-accent);
-    color: var(--color-accent);
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 4.8vw, 5.5rem);
-    font-weight: 800;
-    line-height: 0.85;
-    padding-top: 0.75rem;
-  }
-
-  .hero-content {
-    align-self: center;
-    max-width: 880px;
-  }
-
-  .eyebrow,
-  .section-kicker,
-  .idea-label {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .eyebrow {
-    color: var(--color-blue);
-    margin: 0 0 1.05rem;
-  }
-
-  .home-hero h1 {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 6.7vw, 7rem);
-    font-weight: 800;
-    letter-spacing: 0;
-    line-height: 0.95;
-    margin: 0;
-    max-width: 900px;
-    text-wrap: balance;
-  }
-
-  .hero-summary {
-    color: var(--color-muted);
-    font-size: clamp(1rem, 1.35vw, 1.16rem);
-    line-height: 1.55;
-    margin: 1.35rem 0 0;
-    max-width: 720px;
-    text-wrap: pretty;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.45rem;
-  }
-
-  .action {
-    border: 1px solid var(--color-border);
-    color: var(--color-muted);
-    display: inline-flex;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    padding: 0.72rem 0.9rem;
-    text-decoration: none;
-    text-transform: uppercase;
-    transition: border-color 150ms, color 150ms, background 150ms;
-  }
-
-  .action:hover {
-    border-color: var(--color-text);
-    color: var(--color-text);
-  }
-
-  .action-primary {
-    background: var(--color-text);
-    border-color: var(--color-text);
-    color: var(--color-bg);
-  }
-
-  .action-primary:hover {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    color: var(--color-bg);
-  }
-
-  .action-accent {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
-  }
-
-  .action:active {
-    transform: scale(0.97);
-  }
-
-  .home-grid {
-    display: grid;
-    gap: 1.5rem;
-    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-    margin: 0 auto;
-    max-width: 1440px;
-    padding: 0 3rem 5rem;
-  }
-
-  .feature {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    min-height: 20rem;
-    padding: clamp(1.5rem, 3vw, 2rem);
-  }
-
-  .feature-reading {
-    background:
-      linear-gradient(90deg, transparent 0 24%, rgba(47, 99, 120, 0.13) 24% calc(24% + 1px), transparent calc(24% + 1px)),
-      var(--color-surface);
-  }
-
-  .section-kicker {
-    color: var(--color-muted);
-    display: flex;
-    gap: 1rem;
-    justify-content: space-between;
-    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
-  }
-
-  .feature h2,
-  .section-heading h2,
-  .contact-strip h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.8vw, 4rem);
-    font-weight: 700;
-    line-height: 1;
-    margin: 0;
-    text-wrap: balance;
-  }
-
-  .feature p {
-    color: var(--color-muted);
-    font-size: 1rem;
-    line-height: 1.6;
-    margin: 1rem 0 0;
-    max-width: 42rem;
-  }
-
-  .text-link {
-    color: var(--color-accent);
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    margin-top: 1.5rem;
-    text-decoration: none;
-    text-transform: uppercase;
-  }
-
-  .text-link:hover {
-    color: var(--color-text);
-  }
-
-  .ideas-section {
-    margin: 0 auto;
-    max-width: 1440px;
-    padding: 0 3rem 5rem;
-  }
-
-  .section-heading {
-    border-top: 1px solid var(--color-border);
-    padding-top: 2.15rem;
-    padding-left: calc(120px + 2rem);
-  }
-
-  .idea-list {
-    border-top: 1px solid var(--color-border);
-    margin-top: 2.15rem;
-  }
-
-  .idea-row {
-    border-bottom: 1px solid var(--color-border);
-    display: grid;
-    gap: 2rem;
-    grid-template-columns: 120px 1fr;
-    padding: 1.2rem 0;
-  }
-
-  .idea-label {
-    color: var(--color-muted);
-    padding-top: 0.35rem;
-  }
-
-  .idea-idea { color: var(--color-blue); }
-  .idea-lectura { color: var(--color-accent); }
-  .idea-sistema { color: var(--color-green); }
-
-  .idea-row h3 {
-    font-family: var(--font-display);
-    font-size: clamp(1.4rem, 2.45vw, 2.15rem);
-    font-weight: 700;
-    line-height: 1.08;
-    margin: 0;
-    text-wrap: balance;
-  }
-
-  .idea-row p {
-    color: var(--color-muted);
-    font-size: 0.98rem;
-    line-height: 1.55;
-    margin: 0.6rem 0 0;
-    max-width: 48rem;
-  }
-
-  .contact-strip {
-    align-items: end;
-    background: var(--color-surface-2);
-    border-top: 1px solid var(--color-border);
-    display: grid;
-    gap: 2rem;
-    grid-template-columns: 1fr minmax(280px, 0.7fr) auto;
-    margin: 0 auto;
-    max-width: 1440px;
-    padding: clamp(2.25rem, 4vw, 3rem) 3rem;
-  }
-
-  .contact-strip p {
-    color: var(--color-muted);
-    line-height: 1.6;
-    margin: 0;
-  }
-
-  @media (max-width: 900px) {
-    .home-hero,
-    .home-grid,
-    .section-heading,
-    .idea-row,
-    .contact-strip {
-      grid-template-columns: 1fr;
-    }
-
-    .home-hero {
-      min-height: auto;
-      padding: 2.5rem 1.5rem 2.75rem;
-    }
-
-    .hero-index {
-      font-size: 2.55rem;
-      max-width: 6rem;
-    }
-
-    .home-grid,
-    .ideas-section,
-    .contact-strip {
-      padding-left: 1.5rem;
-      padding-right: 1.5rem;
-    }
-
-    .feature {
-      min-height: auto;
-    }
-
-    .section-kicker {
-      flex-direction: column;
-      gap: 0.45rem;
-      margin-bottom: 1.5rem;
+<style is:global>
+  /* portada */
+  .hero { position: relative; min-height: max(100svh,800px); background: #7da2b6 var(--dia) 60% 58%/cover; display: flex; overflow: clip; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#dceaf180,#dceaf100 62%); }
+  .hero .env { display: flex; flex-direction: column; justify-content: space-between; padding: 120px 0 84px; gap: 36px; }
+  .hero h1 { font-size: clamp(52px,7.3vw,112px); letter-spacing: -.045em; font-stretch: 112%; font-weight: 660; line-height: .95; }
+  .hero-t p { font-size: clamp(19px,1.7vw,24px); line-height: 1.42; max-width: 33em; margin-top: 24px; font-weight: 480; }
+  .bats { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+  .bat { position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 16px; padding: 18px 18px 16px; text-decoration: none; min-height: 226px; box-shadow: 0 0 0 1px #0a1c2812, 0 14px 26px -12px #06202f99; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+  .bat::after { content: ""; position: absolute; left: 3%; right: 3%; top: calc(100% + 1px); height: 46px; background: linear-gradient(#ffffff94,#ffffff2e 55%,#fff0); filter: blur(5px); pointer-events: none; }
+  a.bat:hover { transform: translateY(-5px); }
+  a.bat:active { transform: translateY(-1px); }
+  .bat-c { display: flex; justify-content: space-between; align-items: center; font-weight: 650; font-size: 18px; letter-spacing: -.01em; }
+  .bat-c svg { width: 17px; height: 17px; opacity: .55; transition: transform .25s, opacity .25s; }
+  .bat:hover .bat-c svg { transform: translateX(3px); opacity: 1; }
+  .bat .cuer { flex: 1; display: flex; flex-direction: column; justify-content: center; font-size: 15px; padding: 12px 0; }
+  .bat .fin { font-size: 15px; line-height: 1.35; border-top: 1px solid var(--linea); padding-top: 12px; font-weight: 540; }
+  .dl { display: grid; gap: 7px; }
+  .dl div { display: flex; justify-content: space-between; }
+  .dl dt { color: var(--tinta2); }
+  .dl dd { font-weight: 600; }
+  .dl .tot { border-top: 1.5px solid var(--tinta); padding-top: 7px; }
+  .dl .tot dt { color: inherit; }
+  .req { display: grid; gap: 9px; }
+  .req li { display: flex; align-items: center; gap: 10px; }
+  .req .sello { width: 20px; height: 20px; }
+  .serv { display: flex; gap: 5px; margin-top: 12px; }
+  .serv i { flex: 1; height: 18px; border-radius: 4px; background: #2f8f7a; }
+  .serv i.r { background: var(--boya); }
+  .anillo { display: flex; align-items: center; gap: 16px; }
+  .anillo svg { width: 92px; height: 92px; flex: none; }
+  .anillo b { font-size: 25px; letter-spacing: -.03em; line-height: 1.1; display: block; }
+  .nota { position: absolute; bottom: 18px; background: #081823cc; padding: 4px 12px; border-radius: 9px; right: 0; font-size: 14px; font-weight: 560; color: #fff; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bat { animation: flota .9s cubic-bezier(.2,.75,.2,1) backwards; }
+    .bat:nth-child(2) { animation-delay: .08s; }
+    .bat:nth-child(3) { animation-delay: .16s; }
+    .bat:nth-child(4) { animation-delay: .24s; }
+    @keyframes flota {
+      from { transform: translateY(34px); }
     }
   }
-
-  @media (max-width: 480px) {
-    .home-hero {
-      gap: 1.2rem;
-      padding-top: 2rem;
-      padding-bottom: 2.35rem;
-    }
-
-    .hero-index {
-      border-top-width: 4px;
-      font-size: 2.1rem;
-      padding-top: 0.45rem;
-    }
-
-    .eyebrow {
-      font-size: 0.66rem;
-      letter-spacing: 0.07em;
-      margin-bottom: 0.85rem;
-    }
-
-    .home-hero h1 {
-      font-size: clamp(2.35rem, 11vw, 2.85rem);
-      line-height: 0.98;
-    }
-
-    .hero-summary {
-      font-size: 0.98rem;
-      line-height: 1.5;
-      margin-top: 1rem;
-    }
-
-    .hero-actions {
-      gap: 0.55rem;
-      margin-top: 1.15rem;
-    }
-
-    .action {
-      font-size: 0.66rem;
-      letter-spacing: 0.06em;
-      padding: 0.68rem 0.75rem;
-    }
-
-    .feature {
-      padding: 1.35rem;
-    }
-
-    .feature h2,
-    .section-heading h2,
-    .contact-strip h2 {
-      font-size: clamp(1.75rem, 9vw, 2.3rem);
-      line-height: 1.04;
-    }
-
-    .home-grid,
-    .ideas-section,
-    .contact-strip {
-      padding-bottom: 3.5rem;
-    }
+  /* sobre */
+  .sobre { display: grid; grid-template-columns: 7fr 5fr; gap: 80px; align-items: stretch; }
+  .sobre .txt { display: grid; gap: 22px; margin-top: 34px; font-size: 20px; line-height: 1.55; max-width: 33em; }
+  .sobre h2 { max-width: 13.5em; }
+  .ahora { border-radius: 24px; background: var(--dia) 78% 62%/auto 175%; padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; min-height: 520px; }
+  .ahora h3 { color: var(--tinta); margin: 0 4px auto; font-size: 22px; }
+  .ahora li { background: #fff; border-radius: 14px; padding: 15px 18px; box-shadow: 0 10px 24px -14px #06202fa6; }
+  .ahora ul { display: grid; gap: 10px; }
+  .ahora b { display: block; font-weight: 650; font-size: 18px; }
+  .ahora span { font-size: 16px; color: var(--tinta2); }
+  /* proyectos */
+  .proy { background: linear-gradient(#dde7ec,#e8eff2); }
+  .cap { display: grid; grid-template-columns: 7fr 5fr; gap: 80px; align-items: end; margin-bottom: 56px; }
+  .cap p { font-size: 19px; }
+  .esc { border-radius: 26px; background: #dbe0d6 var(--niebla) 50% 40%/cover; display: grid; grid-template-columns: 4fr 8fr; gap: 44px; padding: 48px 48px 48px 44px; position: relative; isolation: isolate; }
+  .esc::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; background: linear-gradient(90deg,#eef1ebe0 12%,#eef1eb94 36%,#eef1eb00 62%); }
+  .esc-t { display: flex; flex-direction: column; gap: 18px; justify-content: center; }
+  .esc-t h3 { font-size: clamp(28px,2.6vw,38px); letter-spacing: -.03em; font-stretch: 106%; line-height: 1.08; }
+  .esc-t p { font-size: 18px; }
+  .tres { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 24px; }
+  .pan { background: #fff; border-radius: 22px; padding: 28px 28px 0; text-decoration: none; display: flex; flex-direction: column; overflow: hidden; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
+  .pan:hover { transform: translateY(-3px); box-shadow: 0 24px 44px -26px #0a1c2899; }
+  .pan h3 { display: flex; justify-content: space-between; align-items: center; }
+  .pan h3 svg { width: 18px; height: 18px; transition: transform .25s; }
+  .pan:hover h3 svg { transform: translateX(4px); }
+  .pan p { margin: 10px 0 26px; font-size: 17px; }
+  .lam { margin: auto -20px 0; height: 324px; border-radius: 14px 14px 0 0; background: var(--dia) 50% 50%/cover; padding: 26px 24px 0; overflow: hidden; }
+  .lam .vent { border-radius: 14px 14px 0 0; height: 100%; font-size: 15px; }
+  .lam .vent-c { padding: 12px 16px; flex-wrap: wrap; gap: 0 10px; margin-bottom: 12px; }
+  .lam .vent > :not(.vent-c) { margin-inline: 16px; }
+  .lam.b { background-position: 20% 12%; background-size: 210%; }
+  .lam.c { background: var(--nocheimg) 60% 58%/190%; }
+  .lam.a { background-position: 66% 60%; background-size: 330%; }
+  .of { display: grid; gap: 10px; }
+  .of li { display: grid; grid-template-columns: 22px 1fr; gap: 2px 10px; line-height: 1.35; }
+  .of b { font-weight: 620; }
+  .of li > span:last-child { grid-column: 2; color: var(--tinta2); }
+  .graf { width: calc(100% - 32px); height: 92px; display: block; }
+  .est { display: grid; gap: 0; }
+  .est li { display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid var(--linea); }
+  .est b { font-weight: 600; }
+  .sem { display: grid; grid-template-columns: repeat(5,1fr); gap: 9px; height: 226px; align-items: end; }
+  .sem li { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; font-size: 14px; gap: 5px; }
+  .sem i { display: block; border-radius: 6px; background: #2f6580; }
+  .sem .x { background: var(--boya); }
+  .lema { display: flex; justify-content: space-between; align-items: center; gap: 32px; margin-top: 64px; flex-wrap: wrap; }
+  .lema p { font-size: clamp(24px,2.5vw,36px); font-weight: 620; letter-spacing: -.03em; font-stretch: 106%; line-height: 1.15; max-width: 22em; }
+  /* experiencia */
+  .exp { background: linear-gradient(#08182326,#08182399 330px,#081823f5 640px,#081823 860px), var(--noche) var(--nocheimg) 50% 0/max(100%,1300px) auto no-repeat; color: var(--espuma); }
+  .exp h2 { max-width: 12em; color: #fff; }
+  .exp .en { margin-top: 36px; }
+  /* escritura */
+  .esc2 { display: grid; grid-template-columns: 7fr 5fr; gap: 24px; margin-top: 56px; }
+  .ia { border-radius: 24px; background: #fff; text-decoration: none; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; transition: transform .3s, box-shadow .3s; }
+  .ia:hover { transform: translateY(-3px); box-shadow: 0 24px 44px -26px #0a1c2899; }
+  .ia > div { padding: 34px; display: flex; flex-direction: column; }
+  .ia h3 { font-size: 30px; letter-spacing: -.03em; }
+  .ia p { margin-top: 14px; font-size: 18px; }
+  .ia .en { margin-top: auto; align-self: start; }
+  .ia > .mos { background: var(--niebla) 70% 60%/cover; display: grid; grid-template-columns: repeat(9,1fr); gap: 8px; align-content: center; align-items: start; padding: 26px; }
+  .mos i { width: 100%; aspect-ratio: 3/4; border-radius: 4px; background: linear-gradient(#0a1c28 0 0) 24% 22%/46% 2px no-repeat, linear-gradient(#0a1c2866 0 0) 40% 44%/60% 1.5px no-repeat, linear-gradient(#0a1c2866 0 0) 40% 60%/60% 1.5px no-repeat, linear-gradient(#0a1c2866 0 0) 30% 76%/40% 1.5px no-repeat, #f1f5f7; }
+  .mos i.h { background: var(--boya); border-radius: 50%; aspect-ratio: 1; align-self: center; }
+  .arts { display: grid; gap: 24px; }
+  .art { border-radius: 24px; background: #dde7ec; padding: 30px; text-decoration: none; display: flex; flex-direction: column; gap: 34px; justify-content: space-between; transition: background .25s; }
+  .art:hover { background: #cfdee6; }
+  .art h3 { font-size: 25px; letter-spacing: -.025em; }
+  .art .duo { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+  .duo b { background: #fff; border-radius: 9px; padding: 6px 12px; font-weight: 600; }
+  .duo svg { width: 16px; height: 16px; }
+  @media (max-width: 1100px) {
+    .bats { grid-template-columns: 1fr 1fr; }
+    .sobre, .cap, .esc, .esc2 { grid-template-columns: 1fr; gap: 40px; }
+    .esc2 { gap: 24px; }
+    .tres { grid-template-columns: 1fr; }
+    .esc::before { background: #eef1ebb3; }
+    .hero { background-position: 62% 50%; }
+  }
+  @media (max-width: 860px) {
+    .hero { background-position: 63% 0; background-size: auto 112%; }
+    .hero .env { padding: 104px 0 64px; gap: 30px; }
+    .hero::before { background: linear-gradient(#dceaf14d,#dceaf100 60%); }
+    .hero h1 { font-size: clamp(50px,16.5vw,76px); }
+    .bats { gap: 12px; }
+    .bat { padding: 14px 14px 13px; min-height: 0; border-radius: 14px; }
+    .bat-c { font-size: 17px; }
+    .bat .fin { font-size: 15px; }
+    .bat::after { height: 26px; }
+    .bat .cuer { padding: 12px 0; font-size: 14px; }
+    .anillo { gap: 10px; }
+    .anillo svg { width: 54px; height: 54px; }
+    .anillo b { font-size: 20px; }
+    .anillo span { display: none; }
+    .serv { gap: 3px; }
+    .nota { bottom: 14px; }
+    .dl div { gap: 6px; }
+    .sobre .txt { font-size: 18px; }
+    .ahora { min-height: 470px; padding: 18px; }
+    .cap { margin-bottom: 36px; gap: 18px; }
+    .cap p { font-size: 18px; }
+    .esc { padding: 32px 14px 14px; margin-inline: -6px; gap: 28px; }
+    .esc-t { padding: 0 10px; }
+    .pan { padding: 24px 24px 0; }
+    .ia { grid-template-columns: 1fr; }
+    .ia > .mos { order: -1; grid-template-columns: repeat(9,1fr); padding: 22px; gap: 7px; }
+    .ia > div { padding: 26px; }
+    .ia .en { margin-top: 20px; align-self: start; }
+  }
+  @media (max-width: 350px) {
+    .bats { grid-template-columns: 1fr; }
   }
 </style>

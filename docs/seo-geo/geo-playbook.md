@@ -7,8 +7,8 @@ fáciles de resumir.
 ## Superficie pública
 
 - `public/llms.txt`: resumen breve para asistentes y motores IA.
-- `public/robots.txt`: permite bots de búsqueda IA y bloquea scrapers de
-  entrenamiento no deseados.
+- `public/robots.txt`: permite bots de búsqueda IA y bloquea algunos de
+  entrenamiento. `GPTBot` y `ClaudeBot`, que son de entrenamiento, están permitidos.
 - Schema.org por página: fuente estructurada para entidad, artículos y contacto.
 
 ## Reglas para `llms.txt`
@@ -16,7 +16,8 @@ fáciles de resumir.
 - Mantenerlo corto y factual.
 - No listar proyectos o servicios que ya no existan en la web.
 - Enlazar solo URLs canónicas.
-- Reflejar el tono actual: conversación, criterio, procesos, sistemas.
+- Sin correo ni otros datos de contacto: basta el enlace al formulario.
+- Es una propuesta de la comunidad, sin efecto demostrado: mantenerlo, no contar con él.
 - Revisarlo cada vez que cambien `/`, `/sobre`, `/proyectos` o `/contacto`.
 
 ## Reglas para contenido GEO
@@ -26,8 +27,8 @@ fáciles de resumir.
 - Priorizar nombres propios, roles, lugares y tecnologías reales.
 - Evitar claims vagos como "experto líder" si no están sustentados.
 - Repetir entidad y contexto de forma natural, no por keyword stuffing.
-- Mantener conexiones claras entre Ignacio Cubelas, IdentidadArtificial,
-  automatización, IA aplicada y sistemas editoriales.
+- Mantener conexiones claras entre Ignacio Cubelas, Galicia Business School,
+  Identidad Artificial y los cuatro paneles.
 
 ## Señales a revisar cuando la web crezca
 

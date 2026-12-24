@@ -13,8 +13,8 @@ export async function GET(context: APIContext) {
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
   return rss({
-    title: 'Ignacio Cubelas — Artículos',
-    description: 'Artículos sobre IA generativa, automatización de procesos y tecnología aplicada.',
+    title: 'Ignacio Cubelas: artículos',
+    description: 'Artículos de Ignacio Cubelas sobre inteligencia artificial, automatización y las herramientas que prueba.',
     site: context.site!,
     customData: '<language>es-ES</language>',
     items: posts.map(post => {

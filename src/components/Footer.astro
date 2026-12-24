@@ -1,65 +1,19 @@
 ---
+// Pie común. Con título lleva el cierre a gran tamaño sobre el paisaje; sin él, solo los enlaces.
+interface Props {
+  titulo?: string;
+  /** Paisaje de niebla con letra oscura, en lugar del de noche. */
+  claro?: boolean;
+}
+const { titulo, claro = false } = Astro.props;
 const year = new Date().getFullYear();
 ---
-<footer>
-  <span>© {year} Ignacio Cubelas</span>
-  <ul>
-    <li>
-      <a href="https://linkedin.com/in/icubelas" target="_blank" rel="noopener noreferrer" class="footer-link">
-        LinkedIn
-      </a>
-    </li>
-    <li>
-      <a href="https://github.com/iCBCreate" target="_blank" rel="noopener noreferrer" class="footer-link">
-        GitHub
-      </a>
-    </li>
-    <li>
-      <a href="/aviso-legal" class="footer-link">Aviso legal</a>
-    </li>
-    <li>
-      <a href="/privacidad" class="footer-link">Privacidad</a>
-    </li>
-    <li>
-      <a href="/cookies" class="footer-link">Cookies</a>
-    </li>
-  </ul>
-</footer>
-
-<style>
-  footer {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    padding: 2rem 3rem;
-    border-top: 1px solid var(--color-border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-  ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 2rem;
-  }
-  .footer-link {
-    color: var(--color-muted);
-    text-decoration: none;
-    transition: color 150ms;
-    white-space: nowrap;
-  }
-  .footer-link:hover { color: var(--color-text); }
-
-  @media (max-width: 768px) {
-    footer { padding: 1.5rem; }
-    ul { gap: 0.75rem 1.5rem; }
-  }
-</style>
+<footer class:list={['pie', { claro, solo: !titulo }]}><div class="env">
+  {titulo && <div><h2>{titulo}</h2><div class="acc"><slot /></div></div>}
+  <div class="pie-l">
+    <ul><li><a href="https://linkedin.com/in/icubelas" rel="me noopener">LinkedIn</a></li><li><a href="https://github.com/icubelas" rel="me noopener">GitHub</a></li><li><a href="https://identidadartificial.com" rel="me noopener">Identidad Artificial</a></li></ul>
+    <p class="lug">Vigo, Galicia</p>
+    <ul class="legal"><li><a href="/aviso-legal/">Aviso legal</a></li><li><a href="/privacidad/">Privacidad</a></li><li><a href="/cookies/">Cookies</a></li></ul>
+    <p class="der">© {year} Ignacio Cubelas</p>
+  </div>
+</div></footer>

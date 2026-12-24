@@ -1,9 +1,11 @@
 ---
 import '../styles/global.css';
 import SeoHead from '../components/SeoHead.astro';
+import Simbolos from '../components/Simbolos.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { safeJsonLd } from '../utils/json-ld';
+import { baseGraph } from '../utils/schema';
 
 interface Props {
   title: string;
@@ -11,46 +13,38 @@ interface Props {
   canonical?: string;
   ogType?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   noindex?: boolean;
+  /** Paisaje que se ve al entrar: decide la precarga y el color de la barra del navegador. */
+  paisaje: 'dia' | 'niebla' | 'noche';
 }
-const { title, description, canonical, ogType, ogImage, noindex = false } = Astro.props;
-
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": "https://ignaciocubelas.com/#website",
-  "url": "https://ignaciocubelas.com",
-  "name": "Ignacio Cubelas",
-  "inLanguage": "es-ES",
-  "publisher": { "@id": "https://ignaciocubelas.com/#person" }
-};
+const { title, description, canonical, ogType, ogImage, ogImageAlt, noindex = false, paisaje } = Astro.props;
+const colorBarra = { dia: '#a9c3cf', niebla: '#c9d6d2', noche: '#081823' }[paisaje];
 ---
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
-    <SeoHead {title} {description} {canonical} {ogType} {ogImage} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="preload" href="/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`/ria/${paisaje}.webp`} as="image" type="image/webp" fetchpriority="high" media="(min-width: 861px)" />
+    <link rel="preload" href={`/ria/${paisaje}-movil.webp`} as="image" type="image/webp" fetchpriority="high" media="(max-width: 860px)" />
+    <SeoHead {title} {description} {canonical} {ogType} {ogImage} {ogImageAlt} {noindex} />
+    <meta name="theme-color" content={colorBarra} />
     <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title="Ignacio Cubelas — Artículos" href="/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Artículos de Ignacio Cubelas" href="/feed.xml" />
     <link rel="manifest" href="/site.webmanifest" />
-    <script type="application/ld+json" set:html={safeJsonLd(websiteSchema)} />
+    {!noindex && <script type="application/ld+json" set:html={safeJsonLd(baseGraph)} />}
     <slot name="head" />
   </head>
   <body>
-    <a href="#main" class="skip-link">Saltar al contenido</a>
-    <header class="site-header">
-      <a href="/" class="site-mark">Ignacio Cubelas</a>
-      <Nav />
-    </header>
-    <main id="main"><slot /></main>
-    <Footer />
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <Simbolos />
+    <Nav clara={paisaje === 'noche'} />
+    <main id="contenido" tabindex="-1"><slot /></main>
+    <slot name="pie"><Footer /></slot>
   </body>
 </html>

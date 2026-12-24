@@ -1,0 +1,279 @@
+---
+export const prerender = true;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Extracto from '../../components/Extracto.astro';
+import Footer from '../../components/Footer.astro';
+import Icono from '../../components/Icono.astro';
+import Notas from '../../components/Notas.astro';
+import Ruta from '../../components/Ruta.astro';
+import Sello from '../../components/Sello.astro';
+import Ventana from '../../components/Ventana.astro';
+import { safeJsonLd } from '../../utils/json-ld';
+import { PERSON, WEBSITE } from '../../utils/schema';
+
+const url = 'https://ignaciocubelas.com/proyectos/paneles/';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: 'Cuatro paneles propios en una Raspberry Pi',
+      inLanguage: 'es-ES',
+      isPartOf: WEBSITE,
+      mainEntity: { '@id': `${url}#paneles` },
+      breadcrumb: { '@id': `${url}#ruta` },
+    },
+    {
+      '@type': 'CreativeWork',
+      '@id': `${url}#paneles`,
+      name: 'Cuatro paneles propios',
+      description: 'Paneles de uso propio en una Raspberry Pi, todavía en desarrollo. Ignacio Cubelas especifica, prueba y decide; el código lo construye la IA.',
+      creator: PERSON,
+      hasPart: ['Finanzas', 'Perfil y CV', 'Estado', 'Jornada'].map((name) => ({ '@type': 'CreativeWork', name })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#ruta`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://ignaciocubelas.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Proyectos', item: 'https://ignaciocubelas.com/proyectos/' },
+        { '@type': 'ListItem', position: 3, name: 'Cuatro paneles' },
+      ],
+    },
+  ],
+};
+
+// Dibujo de dos huellas iguales (archivos repetidos).
+const dibujo = ['#.###.#', '.......', '..###..', '#..#..#', '#.#.#.#', '##.#.##', '#######'];
+const huella = [0, 130].flatMap((inicio) =>
+  dibujo.flatMap((fila, y) => [...fila].flatMap((c, x) => (c === '#' ? [[inicio + x * 13, y * 13]] : []))));
+---
+<BaseLayout
+  paisaje="noche"
+  title="Cuatro paneles propios en una Raspberry Pi"
+  description="Finanzas, perfil, estado y jornada. Ignacio Cubelas especifica, prueba y decide; el código lo construye la IA. Ejemplos con datos inventados.">
+<script slot="head" type="application/ld+json" set:html={safeJsonLd(schema)} />
+<section class="h"><div class="env"><div><Ruta tramos={[{ texto: 'Inicio', href: '/' }, { texto: 'Proyectos', href: '/proyectos/' }, { texto: 'Cuatro paneles' }]} /><h1>Cuatro paneles para dejar de ir a ciegas</h1><p class="lead">Cada uno nació de una pregunta que no sabía contestar: cuánto tengo, qué lee una máquina en un CV, qué se ha caído en casa y cuántas horas llevo. Los cuatro son privados y viven en una Raspberry Pi, un ordenador muy pequeño.</p></div>
+<div class="mapa"><span class="f" style="grid-area:1/1">Extractos</span><span class="f" style="grid-area:1/3">CV en Notion</span>
+<i class="li" style="grid-area:2/1"></i><i class="li" style="grid-area:2/3"></i>
+<a href="#finanzas" style="grid-area:3/1"><b>Finanzas</b><small>Comprueba que todo cuadra</small></a><a href="#perfil" style="grid-area:3/3"><b>Perfil y CV</b><small>Busca respaldo línea a línea</small></a><i class="li ho" style="grid-area:3/4;transform:scaleX(-1)"></i><a href="#jornada" style="grid-area:3/5"><b>Jornada</b><small>Cuenta horas y descansos</small></a>
+<i class="li su" style="grid-area:4/1"></i><i class="li su" style="grid-area:4/3"></i><i class="li su" style="grid-area:4/5"></i>
+<a class="e" href="#estado" style="grid-row:5"><b>Estado</b><small>Vigila los otros tres y sus copias</small></a></div></div></section>
+
+<section class="sec" id="finanzas"><div class="env"><div class="dos"><h2>Finanzas: que mis bancos se vean entre ellos</h2><div class="t"><p>Cada banco me enseñaba su parte y ninguno la realidad completa. Empecé con un Excel que llegó a la versión 41. Hoy es una base de datos con un panel delante.</p><p>Subo cada extracto a mano y se queda en borrador hasta que lo reviso.</p></div></div>
+<div class="marco"><p class="igual"><span>Saldo anterior</span><i>+</i><span>importe</span><span><i>=</i> saldo siguiente</span></p><Extracto /></div>
+<div class="tr"><div><svg viewBox="0 0 220 92" aria-hidden="true"><g fill="#0a1c28">{huella.map(([x, y]) => <rect x={x} y={y} width="11" height="11" rx="2.5" />)}</g><path d="M103 40h14M103 52h14" stroke="#b93510" stroke-width="4" stroke-linecap="round"/></svg><h3>Archivos repetidos</h3><p>Reconoce cada archivo por su huella digital. Si ya entró, no entra otra vez.</p></div>
+<div><svg viewBox="0 0 220 92" aria-hidden="true"><rect y="10" width="140" height="30" rx="8" fill="#2f6580"/><rect x="86" y="52" width="134" height="30" rx="8" fill="#c4d6df"/><rect x="140" y="52" width="80" height="30" rx="8" fill="#ff6038"/><path d="M140 2v88" stroke="#0a1c28" stroke-width="2" stroke-dasharray="4 5"/></svg><h3>Periodos solapados</h3><p>Cuando dos extractos se pisan, añade solo lo nuevo.</p></div>
+<div><svg viewBox="0 0 220 92" aria-hidden="true"><rect x="0" y="64" width="120" height="18" rx="6" fill="#2f6580"/><rect x="0" y="40" width="120" height="18" rx="6" fill="#2f6580"/><rect x="1.5" y="13.5" width="117" height="19" rx="6" fill="none" stroke="#b93510" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M142 23c34-8 50 14 40 38M142 23l12-9M142 23l11 10" fill="none" stroke="#b93510" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Marcha atrás</h3><p>La última importación se puede deshacer entera.</p></div></div>
+<Notas comprueba="Si el extracto trae saldo, repite la cuenta en cada fila. Si una no da, puede faltar un movimiento. Un error bloquea la entrada y una duda espera mi respuesta." aprendi="Que puedo tener un sistema propio sin escribir el código. Hacen falta una Raspberry Pi, buenas instrucciones y bastante trabajo." /></div></section>
+
+<section class="sec perf" id="perfil"><div class="env"><div class="dos"><h2>Perfil y CV: cómo lee un CV una máquina</h2><div class="t"><p>Veía currículums descartados sin saber por qué. Este panel lee una oferta, separa los requisitos y enseña qué línea del CV respalda cada uno. Lo que no tiene respaldo, lo dice.</p></div></div>
+<div class="lee"><Ventana titulo="Lo que pide la oferta" aviso="Ejemplo inventado"><ul><li class="on"><Sello /><b>Gestión de programas</b><small>Línea 2</small></li><li class="on"><Sello /><b>Soporte a usuarios</b><small>Línea 4</small></li><li class="no"><Sello duda /><b>Alemán</b><small>Sin respaldo</small></li><li class="on"><Sello /><b>Comunicación</b><small>Línea 1</small></li><li class="on"><Sello /><b>Captación</b><small>Línea 3</small></li></ul></Ventana>
+<svg class="hil" viewBox="0 0 130 368" aria-hidden="true"><path d="M0 89C65 89 65 151 130 151M0 151C65 151 65 275 130 275M0 275C65 275 65 89 130 89M0 337C65 337 65 213 130 213"/><circle cx="130" cy="213" r="6"/><path d="M0 213h46" stroke-dasharray="5 6" style="stroke:#b93510"/><circle cx="130" cy="151" r="6"/><circle cx="130" cy="275" r="6"/><circle cx="130" cy="89" r="6"/><circle cx="52" cy="213" r="6" style="fill:#b93510"/></svg>
+<Ventana titulo="Lo que dice el CV" aviso="Ejemplo inventado"><ol><li class="on"><span class="nn">1</span>Campañas y contenidos para varios centros</li><li class="on"><span class="nn">2</span>Coordinación de cursos y docentes</li><li class="on"><span class="nn">3</span>Captación y atención a alumnado</li><li class="on"><span class="nn">4</span>Resolución de incidencias del equipo</li><li><span class="nn">5</span>Diseño de asistentes de IA</li></ol></Ventana></div>
+<p class="ats">Mi CV vive en un solo sitio, Notion, y el panel se actualiza solo. También intenta reconocer cuál de 14 programas de candidaturas, los llamados ATS, hay detrás de cada oferta.</p>
+<Notas comprueba="Elige y ordena líneas que ya existen, sin reescribirlas. Después abre el documento que ha creado y lo vuelve a leer, para ver si el texto sale completo y en orden." aprendi="Hablé con profesionales de recursos humanos y entendí el filtro: estos programas buscan palabras clave. Si el CV cuenta lo mismo con otras palabras, puede quedarse fuera." /></div></section>
+
+<section class="sec osc" id="estado"><div class="env"><div class="dos"><h2>Estado: el centro de todo</h2><div class="t"><p>Quería no perder de vista los programas que tenía en marcha. Empezó enseñando procesador y memoria, y fue creciendo. Ahora vigila los servicios, la red de casa, los cortes de internet, la velocidad y las copias.</p></div></div>
+<div class="tab"><div class="tab-c"><fieldset class="sel"><legend class="oculto">Versión del panel</legend><label><input type="radio" name="ver" id="t1">Al principio</label><label><input type="radio" name="ver" id="t2" checked>Ahora</label></fieldset><span class="inv">Datos inventados</span></div>
+<div class="v v1"><div class="k" style="grid-column:span 6"><h3>Procesador</h3><span class="g">23 %</span><svg viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C40 110 60 60 100 80s60 40 100 20 60-60 100-40 60 50 100 40V160H0Z" fill="#2c6480"/></svg></div><div class="k" style="grid-column:span 6"><h3>Memoria</h3><span class="g">41 %</span><svg viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100C60 96 100 90 160 92s120-14 240-10V160H0Z" fill="#2c6480"/></svg></div></div>
+<div class="v v2"><div class="k" style="grid-column:span 7"><h3>Internet, últimas 24 horas</h3><svg viewBox="0 0 640 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C40 30 70 48 110 42s60-14 100-8 40 100 66 100 30-96 70-98 60 16 110 12 60-16 184-8V150H0Z" fill="#2c6480"/><path d="M0 40C40 30 70 48 110 42s60-14 100-8 40 100 66 100 30-96 70-98 60 16 110 12 60-16 184-8" fill="none" stroke="#a9dcf2" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><ul><li>Corte detectado<b>04:12, seis minutos</b></li></ul></div>
+<div class="k" style="grid-column:span 5"><h3>Servicios</h3><ul class="pt"><li>Finanzas</li><li>Perfil</li><li>Jornada</li><li>Copias</li><li>Red</li><li class="r">Avisos</li></ul></div>
+<div class="k" style="grid-column:span 4"><h3>Copias</h3><ul><li>Finanzas<b>Hoy</b></li><li>Jornada<b>Hoy</b></li></ul></div><div class="k" style="grid-column:span 4"><h3>Red de casa</h3><ul><li>Equipos conocidos<b>11</b></li><li>Por identificar<b>1</b></li></ul></div><div class="k" style="grid-column:span 4"><h3>Velocidad</h3><ul><li>Bajada<b>512 Mb/s</b></li><li>Subida<b>498 Mb/s</b></li></ul></div></div></div>
+<Notas comprueba="Mira la conexión cada minuto y guarda el historial. Compara la huella digital de las copias para saber si están intactas. Si la Raspberry Pi deja de responder, me llega un aviso al ordenador." aprendi="Linux, a base de prueba y error. Tenía la Raspberry Pi sin saber qué hacer con ella y este panel me dio un motivo para usarla." /></div></section>
+
+<section class="sec" id="jornada"><div class="env jor"><div><h2>Jornada: alguien que me diga «cuádrate un poco»</h2><div class="t"><p>Vengo de horarios maratonianos de autónomo. Quería saber si hago horas de más o de menos sin llevar la cuenta de cabeza.</p><p>Ficho con un toque. El panel suma horas, descansos, festivos y vacaciones, y me avisa en el móvil. Perfil puede leer esas horas, pero no cambiarlas.</p></div></div>
+<div class="mv"><Ventana titulo="Esta semana" aviso="Datos inventados"><ol class="sema"><li><span></span><span class="hs"><span>8 h</span><span>12 h</span><span>16 h</span><span>20 h</span></span><span></span></li>
+<li><span class="dn">L<span>unes</span></span><div class="dia"><i style="--a:8;--n:38"></i><i style="--a:58;--n:29"></i></div><b>8 h</b></li><li><span class="dn">M<span>artes</span></span><div class="dia"><i style="--a:8;--n:40"></i><i style="--a:58;--n:22"></i></div><b>7 h 30</b></li><li><span class="dn">M<span>iércoles</span></span><div class="dia"><i style="--a:4;--n:44"></i><i class="x" style="--a:54;--n:44"></i></div><b>10 h 34</b></li><li><span class="dn">J<span>ueves</span></span><div class="dia"><i style="--a:12;--n:34"></i><i style="--a:58;--n:24"></i></div><b>7 h</b></li><li><span class="dn">V<span>iernes</span></span><div class="dia fe"></div><b>Festivo</b></li></ol></Ventana>
+<div class="av"><Icono nombre="isla" /><div><b>Objetivo alcanzado</b><span>Recuerda fichar la salida.</span></div></div></div></div>
+<div class="env"><Notas comprueba="Aplica siempre las mismas reglas: qué descansos restan, qué festivos hay en Galicia y en Vigo y cuántas horas caben en el año." aprendi="Que antes de contar horas hay que decidir qué cuenta. Escribir esas reglas fue parte del trabajo." /></div></section>
+
+<section class="sec como" id="como"><div class="env"><h2>Así los he construido, poco a poco</h2>
+<div class="ola"><svg viewBox="0 0 1240 150" aria-hidden="true"><path d="M8 92C90 92 110 40 190 40S300 92 330 92 420 40 500 40 600 128 642 128 740 40 810 40 920 92 952 92 1050 18 1232 18" fill="none" stroke="#2f6580" stroke-width="4" stroke-linecap="round"/><g fill="#0a1c28"><circle cx="8" cy="92" r="10"/><circle cx="326" cy="92" r="10"/><circle cx="952" cy="92" r="10"/></g><circle cx="642" cy="128" r="10" fill="#ff6038"/></svg>
+<ol><li><b>Pedir</b>Escribo qué tiene que hacer y qué no.</li><li><b>Probar</b>Lo uso y miro si hace lo que pedí.</li><li><b>Equivocarse</b>Aparece lo que no había pensado.</li><li><b>Volver a pedir</b>Y vuelta a empezar, con algo que ya funciona.</li></ol></div>
+<div class="quien"><div><h3>Yo especifico, pruebo y decido</h3><p>El código lo construye la IA, con Claude Code y Codex. A mí me toca saber qué pedir, comprobar que lo que sale es verdad y decir que no cuando no lo es.</p><p>Por dentro son Python y bases de datos SQLite, con cientos de comprobaciones automáticas.</p></div><div><h3>Por el camino</h3><p>Aprendí a moverme en Linux. Ahora uso a diario SSH para entrar en la Raspberry Pi desde otro ordenador, Docker para tener cada programa en su caja y Tailscale para conectar mis dispositivos.</p></div></div>
+<div class="sigue"><h3>Esto sigue en marcha</h3><p>No sé cuándo estará terminado, ni si lo estará algún día. Los cuatro paneles siguen creciendo, y puede que mañana tenga otro proyecto más.</p></div></div></section>
+<Footer slot="pie" claro titulo="¿Estás montando algo parecido? Cuéntamelo"><a class="bt" href="/contacto/">Escribir a Ignacio <Icono nombre="flecha" /></a><a class="bt cl" href="/">Volver a la portada</a></Footer>
+</BaseLayout>
+
+<style is:global>
+  .h { position: relative; background-repeat: no-repeat!important; color: #fff; background: var(--noche) var(--nocheimg) 30% 0/max(132%,1500px) auto; min-height: max(100svh,820px); display: flex; isolation: isolate; }
+  .h::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#08182380,#08182326 45%,#081823b3); }
+  .h .env { padding: 120px 0 64px; display: flex; flex-direction: column; justify-content: space-between; gap: 44px; }
+  .h h1 { font-size: clamp(44px,5.8vw,86px); max-width: 12em; }
+  .h .ruta { margin-bottom: 10px; }
+  .h .lead { font-size: clamp(18px,1.5vw,21px); max-width: 35em; margin-top: 22px; font-weight: 480; }
+  .mapa { display: grid; grid-template-columns: 1fr 90px 1fr 90px 1fr; grid-template-rows: auto 40px auto 40px auto; font-size: 17px; }
+  .mapa a, .mapa span.f { text-decoration: none; border-radius: 14px; display: flex; flex-direction: column; justify-content: center; }
+  .mapa a { background: #fff; color: var(--tinta); padding: 16px 20px; box-shadow: 0 18px 34px -18px #000c; transition: transform .28s cubic-bezier(.2,.7,.2,1); }
+  .mapa a:hover { transform: translateY(-3px); }
+  .mapa a b { font-size: 20px; letter-spacing: -.015em; font-weight: 650; }
+  .mapa a small { font-size: 16px; color: var(--tinta2); }
+  .mapa .f { justify-self: center; min-height: 44px; padding: 0 20px; background: #0b2130e6; border: 1px solid #ffffff66; font-weight: 560; }
+  .mapa .e { grid-column: 1/-1; flex-direction: row; justify-content: space-between; align-items: center; gap: 16px; background: var(--boya); color: #17110e; }
+  .mapa .e small { color: #17110e; }
+  .li { position: relative; justify-self: center; width: 2px; background: #ffffffa6; }
+  .li.ho { justify-self: stretch; width: auto; height: 2px; align-self: center; }
+  .li::after { content: ""; position: absolute; left: -4px; top: 0; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px #ffffff40; }
+  .li.ho::after { left: auto; right: 0; top: -4px; }
+  .li.su::after { top: auto; bottom: 0; background: var(--boya); }
+  @media (prefers-reduced-motion: no-preference) {
+    .li::after { animation: baja 1.5s cubic-bezier(.4,0,.3,1) 3; }
+    .li.su::after { animation-name: sube; }
+    .li.ho::after { animation-name: lado; }
+    @keyframes baja {
+      from { top: 0; opacity: 0; }
+      30% { opacity: 1; }
+      to { top: calc(100% - 10px); }
+    }
+    @keyframes sube {
+      from { bottom: calc(100% - 10px); opacity: 0; }
+      30% { opacity: 1; }
+      to { bottom: 0; }
+    }
+    @keyframes lado {
+      from { right: calc(100% - 10px); }
+      to { right: 0; }
+    }
+  }
+  .li::after { top: calc(100% - 10px); }
+  .li.ho::after { top: -4px; }
+  .dos { display: grid; grid-template-columns: 7fr 5fr; gap: 80px; align-items: end; }
+  .dos .t { font-size: 19px; display: grid; gap: 14px; }
+  .marco { border-radius: 26px; margin-top: 56px; padding: 56px; background: #dbe0d6 var(--niebla) 50% 42%/cover; }
+  .marco .vent { max-width: 820px; margin-inline: auto; }
+  .igual { display: flex; align-items: baseline; justify-content: center; gap: 10px 22px; flex-wrap: wrap; font-size: clamp(24px,2.7vw,40px); font-weight: 620; font-stretch: 106%; letter-spacing: -.03em; margin: 0 0 36px; line-height: 1.1; }
+  .igual i { font-style: normal; color: #8c2506; }
+  .tr { display: grid; grid-template-columns: repeat(3,1fr); gap: 56px; margin-top: 56px; }
+  .tr svg { height: 92px; display: block; margin-bottom: 22px; width: auto; }
+  .tr p { margin-top: 8px; }
+  /* perfil */
+  .perf { background: #7da2b6 var(--dia) 60% 30%/cover; position: relative; isolation: isolate; }
+  .perf::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#dceaf199,#dceaf14d 50%,#dceaf100); }
+  .lee { display: grid; grid-template-columns: 5fr 130px 6fr; margin-top: 60px; }
+  .lee .vent { box-shadow: 0 0 0 1px #0a1c2814, 0 26px 50px -20px #06202fb3; }
+  .lee li { display: flex; align-items: center; gap: 14px; height: 62px; padding: 0 20px; border-top: 1px solid #0a1c2814; font-size: 17px; line-height: 1.3; }
+  .lee .vent-c { height: 58px; }
+  .lee li b { font-weight: 620; }
+  .lee li small { margin-left: auto; font-size: 15px; color: var(--tinta2); text-align: right; }
+  .lee .nn { width: 28px; height: 28px; border-radius: 9px; background: var(--espuma); display: grid; place-items: center; font-size: 15px; font-weight: 650; flex: none; }
+  .lee .on .nn { background: var(--tinta); color: #fff; }
+  .lee .no { background: #fff1ec; }
+  .lee .hil { width: 130px; height: 368px; display: block; overflow: visible; }
+  .hil path { fill: none; stroke: var(--tinta); stroke-width: 2.5; }
+  .hil circle { fill: var(--tinta); }
+  .lee li { transition: background .2s; }
+  .lee li.on:hover { background: var(--espuma); }
+  .ats { margin-top: 36px; font-size: 19px; max-width: 44em; background: #fff; border-radius: 18px; padding: 22px 26px; box-shadow: 0 20px 40px -24px #06202fb3; }
+  .perf .notas { gap: 24px; margin-top: 24px; }
+  .perf .notas > div { background: #fff; border-radius: 18px; padding: 24px 26px; border-top: 0; box-shadow: 0 20px 40px -24px #06202fb3; }
+  /* estado */
+  .osc { background: radial-gradient(90% 70% at 75% 15%,#173e56,#081823 70%); color: var(--espuma); }
+  .osc h2 { color: #fff; }
+  .tab { background: #0f2736; color: var(--espuma); border-radius: 22px; margin-top: 56px; box-shadow: inset 0 0 0 1px #ffffff24, 0 40px 80px -30px #000; padding: 22px; }
+  .tab-c { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 2px 6px 20px; }
+  .tab .inv { color: #b4c8d3; }
+  .sel { display: flex; background: #081823; border-radius: 14px; padding: 4px; border: 0; margin: 0; }
+  .sel label { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 11px; font-weight: 600; font-size: 16px; cursor: pointer; transition: background .25s, color .25s; }
+  .sel input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; width: 100%; height: 100%; }
+  .sel label:has(:checked) { background: #fff; color: var(--tinta); }
+  .sel label:has(:focus-visible) { outline: 3px solid var(--aro); outline-offset: 2px; }
+  .v { display: none; grid-template-columns: repeat(12,1fr); gap: 14px; min-height: 452px; }
+  .tab:has(#t2:checked) .v2, .tab:has(#t1:checked) .v1 { display: grid; }
+  .k { background: #17364a; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; box-shadow: inset 0 1px 0 #ffffff1a; }
+  .k h3 { font-size: 17px; font-weight: 600; letter-spacing: 0; color: #fff; }
+  .k svg { width: 100%; flex: 1; min-height: 100px; }
+  .k li { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-top: 1px solid #ffffff1a; font-size: 16px; }
+  .k li:first-child { border: 0; }
+  .k li b { font-weight: 600; color: #fff; }
+  .k .pt { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-top: 8px; flex: 1; }
+  .k .pt li { border: 0; background: #24506a; border-radius: 10px; padding: 0 13px; font-size: 15px; justify-content: flex-start; gap: 9px; min-height: 44px; }
+  .k .pt li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #7fe0c3; }
+  .k .pt .r { background: var(--boya); color: #17110e; font-weight: 600; }
+  .k .pt .r::before { background: #17110e; }
+  .g { font-size: 52px; font-weight: 620; letter-spacing: -.04em; color: #fff; line-height: 1; }
+  /* jornada */
+  .jor { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; }
+  .jor .t { font-size: 19px; margin-top: 26px; display: grid; gap: 14px; }
+  .sema { padding: 8px 22px 24px; }
+  .sema li { display: grid; grid-template-columns: 86px 1fr 62px; gap: 14px; align-items: center; height: 54px; border-top: 1px solid #0a1c2812; }
+  .sema li:first-child { border: 0; height: 36px; font-size: 14px; color: var(--tinta2); }
+  .sema li b { text-align: right; font-weight: 620; }
+  .dia { position: relative; height: 26px; border-radius: 8px; background: var(--espuma); }
+  .dia i { position: absolute; inset: 0 auto 0 calc(var(--a)*1%); width: calc(var(--n)*1%); background: #2f6580; border-radius: 7px; }
+  .dia i.x { background: var(--boya); }
+  .dia.fe { background: repeating-linear-gradient(115deg,#d5e0e6 0 4px,#eef3f5 4px 10px); }
+  .hs { display: flex; justify-content: space-between; }
+  .mv { position: relative; border-radius: 26px; padding: 44px 44px 104px; background: var(--dia) 80% 45%/210%; }
+  .av { position: absolute; right: 28px; bottom: 26px; width: min(360px,calc(100% - 40px)); background: #fff; border-radius: 20px; padding: 16px 18px; display: flex; gap: 14px; align-items: center; box-shadow: 0 22px 44px -14px #06202fcc; }
+  .av svg { width: 42px; height: 42px; flex: none; }
+  .av b { display: block; font-weight: 650; }
+  .av span { font-size: 16px; color: var(--tinta2); line-height: 1.35; display: block; }
+  /* como */
+  .como { background: linear-gradient(#dde7ec,#e8eff2); }
+  .ola { margin-top: 64px; position: relative; }
+  .ola svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .ola ol { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; margin-top: 22px; }
+  .ola b { font-size: 24px; letter-spacing: -.02em; font-weight: 650; display: block; margin-bottom: 6px; }
+  .quien { display: grid; grid-template-columns: 7fr 5fr; gap: 24px; margin-top: 72px; }
+  .quien>div { border-radius: 24px; padding: 34px; background: #fff; }
+  .quien>div + div { background: var(--tinta); color: var(--espuma); }
+  .sigue { display: grid; grid-template-columns: 5fr 7fr; gap: 24px 80px; align-items: baseline; margin-top: 72px; border-top: 2px solid var(--tinta); padding-top: 28px; }
+  .sigue h3 { font-size: 28px; letter-spacing: -.03em; }
+  .sigue p { font-size: 20px; }
+  .quien h3 { font-size: 28px; letter-spacing: -.03em; }
+  .quien p { margin-top: 12px; font-size: 18px; }
+  @media (max-width: 1100px) {
+    .dos, .jor, .quien { grid-template-columns: 1fr; gap: 32px; }
+    .lee { grid-template-columns: 1fr; gap: 20px; }
+    .lee .hil { display: none; }
+    .tr { gap: 32px; }
+    .v .k { grid-column: span 12!important; }
+  }
+  @media (max-width: 860px) {
+    .h { background-position: 33% 0; background-size: auto 128%; }
+    .h::before { background: linear-gradient(#081823a6,#081823a6 45%,#08182340 60%,#081823b3); }
+    .h .env { padding: 108px 0 40px; }
+    .mapa { grid-template-columns: 1fr 14px 1.12fr 14px 1fr; font-size: 15px; grid-template-rows: auto 30px auto 30px auto; }
+    .mapa a { padding: 13px 11px; }
+    .mapa a b { font-size: 16px; }
+    .mapa a small { display: none; }
+    .mapa .e small { display: block; font-size: 14px; text-align: right; }
+    .mapa .f { padding: 0 8px; font-size: 14px; white-space: nowrap; }
+    .marco { padding: 26px 12px 12px; margin: 36px -6px 0; }
+    .igual { margin-bottom: 22px; gap: 4px 12px; }
+    .tr { grid-template-columns: 1fr; margin-top: 44px; gap: 36px; }
+    .tr svg { height: 76px; margin-bottom: 14px; }
+    .lee { margin-top: 36px; }
+    .lee li { height: auto; min-height: 62px; padding: 10px 16px; gap: 12px; }
+    .lee li small { white-space: nowrap; }
+    .ats { font-size: 17px; padding: 18px 20px; }
+    .tab { padding: 14px; margin-top: 36px; }
+    .sel { width: 100%; }
+    .sel label { flex: 1; justify-content: center; padding: 0 8px; }
+    .v { min-height: 0; }
+    .k { padding: 16px; }
+    .k .pt { grid-template-columns: 1fr 1fr; }
+    .mv { padding: 18px 12px 118px; margin-inline: -6px; }
+    .av { right: 12px; bottom: 14px; width: calc(100% - 24px); }
+    .sema { padding: 4px 14px 14px; }
+    .sema li { grid-template-columns: 20px 1fr 66px; gap: 10px; font-size: 16px; }
+    .sema li b { white-space: nowrap; }
+    .sema .dn span { position: absolute; clip-path: inset(50%); }
+    .ola { margin-top: 36px; }
+    .ola svg { display: none; }
+    .ola ol { grid-template-columns: 1fr; gap: 0; }
+    .ola li { border-top: 1px solid #0a1c2833; padding: 16px 0; }
+    .quien { margin-top: 36px; }
+    .sigue { grid-template-columns: 1fr; gap: 12px; margin-top: 40px; }
+    .quien>div { padding: 26px; }
+  }
+  @media (max-width: 360px) {
+    .mapa { grid-template-columns: 1fr 8px 1.1fr 8px 1fr; }
+    .mapa a { padding: 12px 8px; }
+    .mapa a b { font-size: 14px; }
+    .mapa .f { font-size: 13px; padding: 0 5px; }
+  }
+</style>

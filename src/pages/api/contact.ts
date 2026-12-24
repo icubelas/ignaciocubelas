@@ -40,7 +40,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   }
 
   // Honeypot: bots rellenan el campo oculto; respondemos como éxito sin enviar nada.
-  if (form.get('empresa')) {
+  if (form.get('referencia')) {
     return redirect('/contacto?estado=enviado', 303);
   }
 
@@ -52,29 +52,40 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     return redirect('/contacto?estado=error', 303);
   }
 
-  const apiKey = (env as Record<string, string | undefined>).RESEND_API_KEY;
+  const { RESEND_API_KEY: apiKey, CONTACT_TO: destinatario } = env as Record<string, string | undefined>;
   if (!apiKey) {
     console.error('RESEND_API_KEY no configurada');
     return redirect('/contacto?estado=error', 303);
   }
+  if (!destinatario) {
+    console.error('CONTACT_TO no configurada');
+    return redirect('/contacto?estado=error', 303);
+  }
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from: 'Web <contacto@ignaciocubelas.com>',
-      to: ['icubelas@gmail.com'],
-      reply_to: email,
-      subject: `Contacto web — ${nombre}`,
-      text: `Nombre: ${nombre}\nEmail: ${email}\n\n${mensaje}`,
-    }),
-  });
+  let res: Response;
+  try {
+    res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: 'Web <contacto@ignaciocubelas.com>',
+        to: [destinatario],
+        reply_to: email,
+        subject: `Contacto web — ${nombre}`,
+        text: `Nombre: ${nombre}\nEmail: ${email}\n\n${mensaje}`,
+      }),
+    });
+  } catch {
+    console.error('Resend no responde');
+    return redirect('/contacto?estado=error', 303);
+  }
 
   if (!res.ok) {
-    console.error('Resend error', res.status, await res.text().catch(() => ''));
+    // Sin el cuerpo de la respuesta: puede repetir la dirección de quien escribe.
+    console.error('Resend error', res.status);
     return redirect('/contacto?estado=error', 303);
   }
 

@@ -1,5 +1,9 @@
 # SEO Strategy — ignaciocubelas.com
 
+> Desde el rediseño del 2026-12-24 el objetivo es solo la búsqueda por nombre. Las
+> palabras clave de nicho y las menciones a empleo y consultoría quedan como
+> histórico. Lo vigente está en `docs/seo-geo/`.
+
 ## Objetivo
 
 Aparecer en primera página de Google para búsquedas de marca propia y términos de nicho relacionados con IA, automatización y desarrollo en España.

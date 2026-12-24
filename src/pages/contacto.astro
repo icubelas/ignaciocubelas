@@ -1,269 +1,170 @@
 ---
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icono from '../components/Icono.astro';
+import Sello from '../components/Sello.astro';
 import { safeJsonLd } from '../utils/json-ld';
+import { PERSON, WEBSITE } from '../utils/schema';
 
-const contactSchema = {
-  "@context": "https://schema.org",
-  "@type": "ContactPage",
-  "name": "Contacto — Ignacio Cubelas",
-  "url": "https://ignaciocubelas.com/contacto",
-  "mainEntity": {
-    "@type": "Person",
-    "@id": "https://ignaciocubelas.com/#person",
-    "name": "Ignacio Cubelas",
-    "givenName": "Ignacio",
-    "familyName": "Cubelas Fortes",
-    "sameAs": [
-      "https://linkedin.com/in/icubelas",
-      "https://github.com/iCBCreate"
-    ]
-  }
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  url: 'https://ignaciocubelas.com/contacto/',
+  name: 'Contacto | Ignacio Cubelas',
+  isPartOf: WEBSITE,
+  about: PERSON,
 };
 ---
 <BaseLayout
+  paisaje="dia"
   title="Contacto"
-  description="Contacta con Ignacio Cubelas para conversaciones sobre IA aplicada, automatización, sistemas editoriales y tecnología. Vigo, Galicia.">
-  <Fragment slot="head">
-    <script type="application/ld+json" set:html={safeJsonLd(contactSchema)} />
-  </Fragment>
-
-  <section class="page-shell">
-    <header class="page-header reveal">
-      <span class="page-number">05</span>
-      <div>
-        <p class="page-label">Contacto</p>
-        <h1 class="page-title">Cuando algo necesita orden antes que ruido.</h1>
-        <p class="page-intro">
-          ¿Un proceso que se atasca, una idea a medio cocer, un sistema que pide estructura?
-          Escríbeme. Las conversaciones que me gustan son las que terminan con algo funcionando,
-          no con otra reunión en el calendario.
-        </p>
-      </div>
-    </header>
-
-    <div class="contacto-body editorial-panel reveal">
-      <p class="contact-note">
-        Ayuda si vienes con algo concreto: qué pasa hoy, qué lo frena y qué te gustaría
-        ver funcionando dentro de un mes. Con eso ya tenemos por dónde empezar.
-      </p>
-
-      <div class="form-status form-status-ok" role="status" hidden>
-        Mensaje enviado. Te respondo pronto.
-      </div>
-      <div class="form-status form-status-error" role="alert" hidden>
-        No se pudo enviar. Revisa los campos e inténtalo de nuevo.
-      </div>
-
-      <form class="contact-form" method="POST" action="/api/contact">
-        <div class="form-row">
-          <div class="form-field">
-            <label for="nombre">Nombre</label>
-            <input type="text" id="nombre" name="nombre" required maxlength="200" autocomplete="name" />
-          </div>
-          <div class="form-field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required maxlength="200" autocomplete="email" />
-          </div>
-        </div>
-        <div class="form-field">
-          <label for="mensaje">Mensaje</label>
-          <textarea id="mensaje" name="mensaje" required rows="6" maxlength="5000"></textarea>
-        </div>
-        <div class="form-honeypot" aria-hidden="true">
-          <label for="empresa">Empresa</label>
-          <input type="text" id="empresa" name="empresa" tabindex="-1" autocomplete="off" />
-        </div>
-        <button type="submit" class="btn-primary">Enviar mensaje</button>
-      </form>
-
-      <script is:inline>
-        {
-          const estado = new URLSearchParams(location.search).get('estado');
-          if (estado === 'enviado' || estado === 'error') {
-            const el = document.querySelector(
-              estado === 'enviado' ? '.form-status-ok' : '.form-status-error'
-            );
-            if (el) el.hidden = false;
-            history.replaceState(null, '', '/contacto');
-          }
-        }
-      </script>
-
-      <p class="contact-note contact-alt">También puedes encontrarme aquí:</p>
-      <ul class="contact-list">
-        <li class="contact-item">
-          <span class="contact-type">LinkedIn</span>
-          <a href="https://linkedin.com/in/icubelas" target="_blank" rel="noopener noreferrer" class="contact-link">
-            linkedin.com/in/icubelas →
-          </a>
-        </li>
-        <li class="contact-item">
-          <span class="contact-type">GitHub</span>
-          <a href="https://github.com/iCBCreate" target="_blank" rel="noopener noreferrer" class="contact-link">
-            github.com/iCBCreate →
-          </a>
-        </li>
-      </ul>
-    </div>
-
-  </section>
+  description="Escribe a Ignacio Cubelas desde el formulario de su web. Vigo, Galicia.">
+<script slot="head" type="application/ld+json" set:html={safeJsonLd(schema)} />
+<div class="orilla"><div class="env escribe">
+  <div class="saludo"><h1>Escríbeme</h1><p class="lead">Si algo de lo que has visto aquí te interesa, te suena o te parece mejorable, cuéntamelo.</p></div>
+  <div class="carta">
+    <form id="formulario" method="post" action="/api/contact">
+      <div class="alerta" id="fallo" role="alert" tabindex="-1" hidden><span class="sello du" aria-hidden="true">!</span><p><b>El mensaje no se ha enviado.</b> Vuelve a intentarlo en unos minutos. Si sigue fallando, escríbeme por <a href="https://linkedin.com/in/icubelas" rel="me noopener">LinkedIn</a>.</p></div>
+      <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" required maxlength="200" autocomplete="name" /><p class="err" id="e-nombre" hidden></p></div>
+      <div class="campo"><label for="email">Correo electrónico</label><input type="email" id="email" name="email" required maxlength="200" autocomplete="email" /><p class="err" id="e-email" hidden></p></div>
+      <div class="campo"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" required rows="6" maxlength="5000"></textarea><p class="err" id="e-mensaje" hidden></p><p class="nota-c">Los tres campos son obligatorios.</p></div>
+      <div class="trampa" aria-hidden="true"><label for="referencia">No rellenes este campo</label><input id="referencia" name="referencia" tabindex="-1" autocomplete="off" /></div>
+      <button class="bt" type="submit"><span>Enviar mensaje</span> <Icono nombre="flecha" /></button>
+      <p class="priv">Usaré tus datos solo para responderte. Más detalles en la <a href="/privacidad/">política de privacidad</a>.</p>
+    </form>
+    <div class="hecho" id="enviado" role="status" hidden><Sello /><h2 tabindex="-1">Mensaje enviado.</h2><p>Gracias por escribir. Te responderé al correo que has indicado.</p><a class="bt" href="/">Volver a la portada</a></div>
+  </div>
+  <div class="ayuda"><p>El mensaje me llega por correo. Con un par de frases sobre quién eres y qué te trae por aquí me basta.</p><h2>También estoy aquí</h2><ul><li><a href="https://linkedin.com/in/icubelas" rel="me noopener">LinkedIn <Icono nombre="flecha" /></a></li><li><a href="https://github.com/icubelas" rel="me noopener">GitHub <Icono nombre="flecha" /></a></li></ul></div>
+</div></div>
 </BaseLayout>
 
-<style>
-  .contacto-body {
-    max-width: 780px;
-  }
+<script>
+  // Sin JavaScript valen los avisos del navegador y las comprobaciones de /api/contact.
+  const form = document.querySelector<HTMLFormElement>('#formulario')!;
+  const boton = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+  const texto = boton.querySelector('span')!;
+  const campos = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
+  const vacio: Record<string, string> = {
+    nombre: 'Escribe tu nombre.',
+    email: 'Escribe tu correo para que pueda responderte.',
+    mensaje: 'Escribe tu mensaje.',
+  };
+  // La misma regla que aplica /api/contact.
+  const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-  .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.35rem;
-    margin: 2rem 0 2.5rem;
-    align-items: flex-start;
-  }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.35rem;
-    width: 100%;
-  }
-
-  .form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    width: 100%;
-  }
-
-  .form-field label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-  }
-
-  .form-field input,
-  .form-field textarea {
-    font-family: var(--font-body);
-    font-size: 1rem;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    padding: 0.7rem 0.9rem;
-    border-radius: 0;
-    transition: border-color 150ms;
-  }
-
-  .form-field input:focus-visible,
-  .form-field textarea:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-    border-color: var(--color-accent);
-  }
-
-  .form-field textarea {
-    resize: vertical;
-    min-height: 8rem;
-  }
-
-  .contact-form .btn-primary {
-    border: 0;
-    cursor: pointer;
-  }
-
-  .form-honeypot {
-    position: absolute;
-    left: -9999px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-
-  .form-status {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    padding: 0.85rem 1rem;
-    margin-top: 1.5rem;
-    border: 1px solid var(--color-border);
-  }
-
-  .form-status-ok { border-left: 3px solid var(--color-green); }
-  .form-status-error { border-left: 3px solid var(--color-accent); }
-
-  .contact-alt {
-    margin-top: 0.5rem;
-  }
-
-  @media (max-width: 600px) {
-    .form-row { grid-template-columns: 1fr; }
-  }
-
-  .contact-list {
-    list-style: none;
-    padding: 0;
-    margin: 1.35rem 0 0;
-  }
-
-  .contact-note {
-    color: var(--color-muted);
-    font-size: clamp(1rem, 1.25vw, 1.08rem);
-    line-height: 1.64;
-    margin: 0;
-    max-width: 640px;
-    text-wrap: pretty;
-  }
-
-  .contact-item {
-    display: grid;
-    grid-template-columns: 100px 1fr;
-    align-items: baseline;
-    gap: 2rem;
-    padding: 1.5rem 0;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .contact-item:first-child {
-    border-top: 0;
-    padding-top: 0;
-  }
-
-  .contact-item:last-child {
-    padding-bottom: 0;
-  }
-
-  .contact-type {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-  }
-  .contact-link {
-    font-family: var(--font-body);
-    font-size: 1rem;
-    color: var(--color-text);
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
-    text-decoration: none;
-    transition: color 150ms;
-  }
-  .contact-link:hover { color: var(--color-accent); }
-
-  @media (max-width: 768px) {
-    .contact-item { grid-template-columns: 80px 1fr; gap: 1rem; }
-  }
-
-  @media (max-width: 430px) {
-    .contact-item {
-      grid-template-columns: 1fr;
-      gap: 0.35rem;
-      padding: 1.2rem 0;
+  const fallo = (campo: HTMLInputElement | HTMLTextAreaElement) => {
+    const valor = campo.value.trim();
+    if (!valor) return vacio[campo.name];
+    if (campo.name === 'email' && !(CORREO.test(valor) && campo.validity.valid)) {
+      return 'Revisa el correo. Debe parecerse a nombre@ejemplo.com.';
     }
+    return '';
+  };
+  const revisar = (campo: HTMLInputElement | HTMLTextAreaElement) => {
+    const aviso = fallo(campo);
+    const p = document.getElementById(`e-${campo.name}`)!;
+    p.textContent = aviso;
+    p.hidden = !aviso;
+    campo.setAttribute('aria-invalid', String(Boolean(aviso)));
+    if (aviso) campo.setAttribute('aria-describedby', p.id);
+    else campo.removeAttribute('aria-describedby');
+    return !aviso;
+  };
+
+  const BORRADOR = 'contacto-borrador';
+
+  form.noValidate = true;
+  campos.forEach((campo) => {
+    campo.setAttribute('aria-invalid', 'false');
+    campo.addEventListener('input', () => {
+      if (campo.getAttribute('aria-invalid') === 'true') revisar(campo);
+    });
+  });
+  form.addEventListener('submit', (e) => {
+    const mal = campos.filter((campo) => !revisar(campo));
+    if (mal.length) {
+      e.preventDefault();
+      mal[0].focus();
+      return;
+    }
+    // Si el envío falla, la página se recarga: se guarda lo escrito para devolverlo.
+    try {
+      sessionStorage.setItem(BORRADOR, JSON.stringify(campos.map((campo) => campo.value)));
+    } catch {}
+    boton.disabled = true;
+    texto.textContent = 'Enviando…';
+  });
+  // Al volver atrás, el navegador puede restaurar la página con el botón bloqueado.
+  addEventListener('pageshow', () => {
+    boton.disabled = false;
+    texto.textContent = 'Enviar mensaje';
+  });
+
+  // /api/contact devuelve a ?estado=enviado o ?estado=error.
+  const estado = new URLSearchParams(location.search).get('estado');
+  if (estado === 'enviado') {
+    form.hidden = true;
+    const hecho = document.getElementById('enviado')!;
+    hecho.hidden = false;
+    hecho.querySelector('h2')!.focus();
+  } else if (estado === 'error') {
+    const alerta = document.getElementById('fallo')!;
+    alerta.hidden = false;
+    alerta.focus();
+    try {
+      const guardado: string[] = JSON.parse(sessionStorage.getItem(BORRADOR) ?? '[]');
+      campos.forEach((campo, i) => { campo.value = guardado[i] ?? ''; });
+    } catch {}
+  }
+  if (estado) {
+    try { sessionStorage.removeItem(BORRADOR); } catch {}
+  }
+  if (estado) history.replaceState(null, '', location.pathname);
+</script>
+
+<style is:global>
+  .orilla { background: #a9c3cf var(--dia) 60% calc(362px - .375 * max(100vw, 1300px)) / max(100%, 1300px) auto no-repeat; position: relative; isolation: isolate; }
+  .orilla::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#dceaf180, #dceaf14d 300px, #f1f5f700 420px, var(--papel) 421px); }
+  .escribe { display: grid; grid-template-columns: 5fr 7fr; grid-template-rows: auto 1fr; gap: 0 80px; padding: 148px 0 112px; }
+  .saludo { min-height: 300px; }
+  .escribe h1 { font-size: clamp(40px, 4.6vw, 66px); }
+  .escribe .lead { font-size: 20px; line-height: 1.45; font-weight: 500; margin-top: 18px; max-width: 22em; }
+  .ayuda { font-size: 18px; max-width: 27em; }
+  .ayuda h2 { font-size: 24px; letter-spacing: -.02em; margin: 40px 0 14px; }
+  .ayuda ul { border-top: 1px solid #0a1c2833; }
+  .ayuda li { border-bottom: 1px solid #0a1c2833; }
+  .ayuda li a { display: flex; justify-content: space-between; align-items: center; min-height: 60px; text-decoration: none; font-weight: 600; }
+  .ayuda li svg { width: 18px; height: 18px; transition: transform .25s; }
+  .ayuda li a:hover svg { transform: translateX(4px); }
+  .carta { grid-area: 1 / 2 / 3 / 3; border-radius: 24px; padding: 40px; background: #fff; box-shadow: 0 0 0 1px #0a1c2814, 0 30px 70px -26px #06202f99; align-self: start; }
+  .campo { display: grid; gap: 8px; margin-bottom: 24px; }
+  .campo label { font-weight: 620; font-size: 17px; }
+  .campo :is(input, textarea) { font: inherit; font-size: 18px; color: var(--tinta); width: 100%; min-height: 54px; padding: 12px 16px; border-radius: 12px; border: 1.5px solid #6d818e; background: #fff; transition: border-color .2s, background .2s; }
+  .campo textarea { min-height: 190px; resize: vertical; display: block; }
+  .campo :is(input, textarea):hover { border-color: var(--tinta); }
+  .campo :is(input, textarea):focus-visible { outline-offset: 2px; border-color: var(--tinta); border-radius: 12px; }
+  .campo [aria-invalid="true"] { border-color: var(--boyat); background: #fff6f2; }
+  .err { color: var(--boyat); font-size: 16px; font-weight: 560; line-height: 1.35; }
+  .nota-c { font-size: 16px; color: var(--tinta2); }
+  .alerta { background: #fff1ec; border-radius: 14px; padding: 16px 18px; margin-bottom: 28px; display: flex; gap: 14px; }
+  .priv { font-size: 16px; color: var(--tinta2); margin-top: 20px; }
+  .escribe [type="submit"]:disabled { opacity: .7; cursor: progress; }
+  .trampa { position: absolute; left: -9999px; }
+  .hecho { min-height: 520px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .hecho h2 { font-size: 40px; margin-top: 28px; }
+  .hecho h2:focus, .alerta:focus { outline: 0; }
+  .hecho p { font-size: 19px; margin: 16px 0 28px; }
+  .hecho .sello { width: 64px; height: 64px; }
+  .hecho .sello svg { width: 30px; height: 30px; }
+  .escribe [hidden] { display: none; }
+  @media (max-width: 1100px) {
+    .escribe { column-gap: 48px; }
+  }
+  @media (max-width: 860px) {
+    .escribe { grid-template-columns: 1fr; grid-template-rows: none; padding: 108px 0 80px; gap: 32px; }
+    .saludo { min-height: 0; }
+    .orilla { background-size: auto 620px; background-position: 58% 0; }
+    .carta { grid-area: auto; padding: 24px 18px; margin-inline: -4px; }
+    .hecho { min-height: 400px; }
   }
 </style>

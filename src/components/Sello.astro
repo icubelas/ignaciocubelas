@@ -1,0 +1,12 @@
+---
+import Icono from './Icono.astro';
+
+interface Props {
+  /** Interrogante sobre naranja en vez de la marca de correcto. */
+  duda?: boolean;
+  /** Texto para lectores de pantalla. */
+  texto?: string;
+}
+const { duda = false, texto } = Astro.props;
+---
+<span class:list={['sello', { du: duda }]}>{duda ? <span aria-hidden="true">?</span> : <Icono nombre="visto" />}{texto && <span class="oculto">{texto}</span>}</span>

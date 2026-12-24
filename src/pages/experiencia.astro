@@ -1,145 +1,72 @@
 ---
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { safeJsonLd } from '../utils/json-ld';
-
-const aboutSchema = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "name": "Experiencia — Ignacio Cubelas",
-  "url": "https://ignaciocubelas.com/experiencia",
-  "mainEntity": {
-    "@type": "Person",
-    "@id": "https://ignaciocubelas.com/#person",
-    "name": "Ignacio Cubelas",
-    "givenName": "Ignacio",
-    "familyName": "Cubelas Fortes",
-    "alternateName": "Ignacio Cubelas Fortes",
-    "url": "https://ignaciocubelas.com",
-    "jobTitle": "Consultor en IA y automatización",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Vigo",
-      "addressRegion": "Galicia",
-      "addressCountry": "ES"
-    },
-    "sameAs": [
-      "https://linkedin.com/in/icubelas",
-      "https://github.com/iCBCreate"
-    ]
-  }
-};
+import Franja from '../components/Franja.astro';
+import Icono from '../components/Icono.astro';
+import Trayectoria from '../components/Trayectoria.astro';
+import Ventana from '../components/Ventana.astro';
 ---
 <BaseLayout
-  title="Experiencia"
-  description="De arreglar ordenadores de crío a construir sistemas de IA para empresas. La trayectoria de Ignacio Cubelas, contada como historia y no como CV.">
-  <Fragment slot="head">
-    <script type="application/ld+json" set:html={safeJsonLd(aboutSchema)} />
-  </Fragment>
+  paisaje="noche"
+  title="Trayectoria"
+  description="La trayectoria de Ignacio Cubelas: de la primera web a los 12 años a la gestión de programas en Galicia Business School.">
+<Franja luz="noche" x="20%" y="22%"><h1>La tecnología siempre estuvo ahí</h1><p class="lead">He trabajado en comunicación, en ventas y en formación. En casi todos los sitios acabé también cerca de los ordenadores. Esta es la historia, con sus fechas.</p></Franja>
 
-  <article class="page-shell">
-    <header class="page-header reveal">
-      <span class="page-number">03</span>
-      <div>
-        <p class="page-label">Experiencia</p>
-        <h1 class="page-title">No empecé en la tecnología. Pero siempre estuvo ahí.</h1>
-        <p class="page-intro">
-          Esta no es la lista de empresas por las que he pasado —para eso está LinkedIn—.
-          Es lo que me llevo de cada sitio, y de dónde viene todo.
-        </p>
-      </div>
-    </header>
+<section class="tray"><div class="env"><h2>Dónde he estado</h2><Trayectoria detalle /></div></section>
 
-    <div class="editorial-grid reveal">
-      <div class="editorial-text">
-        <p>
-          De pequeño tenía ordenadores en casa, y como muchos de mi generación me dedicaba a
-          destrozarlos y volver a montarlos. Ahí, sin saberlo, aprendí lo que era una BIOS, una
-          UEFI y por qué a veces una máquina no arranca. A los 12 monté mi primera web en HTML
-          un día de Semana Santa, porque me aburría. No sabía que aquello tenía nombre ni que
-          serviría para nada: solo quería que algo de mi cabeza apareciera en una pantalla.
-        </p>
-        <p>
-          Lo demás vino del trabajo. Empecé en comunicación y marketing para una marca con
-          presencia en toda España, traduciendo lo que la empresa quería decir en algo que la
-          gente entendiera. Y como la tecnología nunca dejó de estar ahí, acabé también con un
-          pie en el departamento de sistemas: alguien tenía que hablar los dos idiomas.
-        </p>
-        <p>
-          Años después cambié de lado de la mesa: asesoramiento estratégico en marketing y
-          comunicación para una marca de ámbito gallego, un asiento en su junta directiva y un
-          negocio propio en marcha —que no era el primero—. Desde esa junta vi, desde dentro,
-          cómo respira el tejido empresarial gallego.
-        </p>
-        <p>
-          De todo eso no me llevo un cargo. Me llevo una intuición: sé dónde se atasca una
-          organización antes de que nadie lo diga en voz alta, y sé lo que cuesta una hora de
-          trabajo manual repetida cada semana, porque la he pagado.
-        </p>
-        <p class="muted">
-          Y al final el crío que arreglaba ordenadores y montaba webs en Semana Santa seguía ahí.
-          En algún momento la tecnología dejó de ser un hobby de fondo y pasó a primer plano:
-          hoy me dedico a digitalizar empresas, construyendo los sistemas que antes solo
-          intuía que hacían falta.
-        </p>
-      </div>
+<section class="sec"><div class="env crio"><div><h2>Ordenadores desmontados y una web a los 12 años</h2><div class="txt"><p>De pequeño tenía ordenadores en casa y me dedicaba a destrozarlos y volver a montarlos. Así aprendí lo que era una BIOS y por qué a veces una máquina no arranca.</p><p>A los 12 monté mi primera web en HTML, un día de Semana Santa, porque me aburría. No sabía si serviría para algo. Quería que una cosa que tenía en la cabeza apareciera en una pantalla.</p></div></div>
+<div class="web12"><Ventana titulo="mi-web.html" aviso="Recreación"><pre set:html={'<code><span>&lt;h1&gt;</span>Hola<span>&lt;/h1&gt;</span>\n<span>&lt;p&gt;</span>Esta es mi web.<span>&lt;/p&gt;</span></code>'} /><div class="ve"><b>Hola</b><span>Esta es mi web.</span></div></Ventana></div></div></section>
 
-      <aside class="editorial-panel">
-        <div class="meta-list">
-          <div class="meta-item">
-            <span class="meta-label">Comunicación</span>
-            <span class="meta-value">Marketing · ámbito nacional</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">Estrategia</span>
-            <span class="meta-value">Junta directiva · Galicia</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">Negocio</span>
-            <span class="meta-value">Empresas propias</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">Hoy</span>
-            <span class="meta-value">Digitalización de empresas</span>
-          </div>
-        </div>
-        <div class="aside-links">
-          <a href="https://linkedin.com/in/icubelas" target="_blank" rel="noopener noreferrer" class="meta-link">
-            Las fechas, en LinkedIn →
-          </a>
-          <a href="/proyectos" class="meta-link">
-            Ver proyectos →
-          </a>
-          <a href="/contacto" class="meta-link">
-            Contactar →
-          </a>
-        </div>
-      </aside>
-    </div>
+<section class="sec bruma"><div class="env"><p class="eti">Grupo ABC · 2011 a 2018</p><h2>Comunicación por un lado, cables por el otro</h2>
+<div class="par"><p>Entré en comunicación y marketing. Hubo una época en que el departamento se quedó sin equipo y asumí todas sus tareas: la web, las redes y los contactos que pasábamos a ventas. Después volví a coordinar a tres personas.</p><svg class="nudo" viewBox="0 0 120 200" aria-hidden="true"><path d="M0 40C70 40 50 160 120 160" fill="none" stroke="#2f6580" stroke-width="4" /><path d="M0 160C70 160 50 40 120 40" fill="none" stroke="#ff6038" stroke-width="4" /></svg><p>A la vez llevaba el soporte informático interno. Arreglaba equipos y redes, hacía copias de seguridad y resolvía a distancia problemas de locales en España y Portugal. También hice fotografía, vídeo e identidad visual. Con mi equipo monté una web con sistema de reservas y su posicionamiento en buscadores.</p></div></div></section>
 
-  </article>
+<section class="sec"><div class="env tramo"><div><p class="eti">Sociment · 2017 a 2018<br />AJE Pontevedra · 2018 a 2024</p><h2>Abrir delegación en Galicia</h2></div><div class="txt"><p>En Sociment puse en marcha la delegación gallega. Vendía servicios de marketing y comunicación, asesoraba a clientes y buscaba alianzas con asociaciones y empresas.</p><p>En esos años empecé a colaborar con AJE Pontevedra, la asociación de jóvenes empresarios. En abril de 2018 entré en su junta directiva y estuve seis años.</p></div></div></section>
+
+<section class="socio"><div class="env tramo"><div><p class="eti">Aura CRP · 2018 a 2024</p><h2>De empleado a socio</h2></div><div class="txt"><p>Empecé captando alumnos y gestionando matrículas. Pasé por asalariado, autónomo y socio. Hacía campañas, llamaba por teléfono, entrevistaba a la gente y seguía ahí cuando ya estaba matriculada.</p><p>Al entrar como socio rehíce desde cero la web de captación, con SEO, anuncios en buscadores y campañas en Facebook Ads. Después puse en marcha HubSpot para el seguimiento comercial. Cuando el negocio también es tuyo, miras de otra manera cada tarea que alguien repite a mano.</p></div></div></section>
+
+<section class="sec"><div class="env"><div class="hoyia"><div class="carton"><p class="eti">Identidad Artificial y Galicia Business School · Desde 2024</p><h2>La IA pasa a primer plano</h2><div class="txt"><p>En enero de 2024 empecé a publicar sobre inteligencia artificial. En julio entré en Galicia Business School, donde soy gestor de programas y diseño asistentes de IA para el equipo.</p><p>En noviembre de 2026 empecé a construir mis paneles. Sigo haciendo algo parecido a lo de aquella Semana Santa, con más ayuda.</p></div>
+<div class="acc"><a class="bt" href="/proyectos/paneles/">Ver los paneles <Icono nombre="flecha" /></a></div><ul class="mas"><li><a class="en" href="/sobre/">A qué me dedico hoy <Icono nombre="flecha" /></a></li><li><a class="en" href="https://linkedin.com/in/icubelas" rel="me noopener">Mi perfil en LinkedIn <Icono nombre="flecha" /></a></li></ul></div></div></div></section>
 </BaseLayout>
 
-<style>
-  .aside-links {
-    border-top: 1px solid var(--color-border);
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin-top: 1.5rem;
-    padding-top: 1rem;
+<style is:global>
+  .eti { font-size: 16px; font-weight: 560; margin-bottom: 14px; }
+  .franja.noche::before { background: linear-gradient(#081823a6, #08182399 70%, #08182340); }
+  .tray { background: radial-gradient(80% 60% at 80% 0, #173e56, #081823 72%); color: var(--espuma); padding: 112px 0; }
+  .tray h2 { color: #fff; }
+  .crio { display: grid; grid-template-columns: 7fr 5fr; gap: 80px; align-items: center; }
+  .crio .txt { margin-top: 32px; }
+  .web12 { border-radius: 24px; padding: 56px 36px; background: #dbe0d6 var(--niebla) 30% 44% / 230%; }
+  .web12 .vent { border-radius: 14px; }
+  .web12 pre { margin: 0; padding: 20px; font-size: 17px; line-height: 1.7; white-space: pre-wrap; border-bottom: 1px solid var(--linea); }
+  .web12 pre span { color: var(--boyat); }
+  .web12 .ve { padding: 22px 20px 26px; font-family: Georgia, "DejaVu Serif", serif; }
+  .web12 .ve b { font-size: 30px; line-height: 1.2; display: block; }
+  .bruma { background: linear-gradient(#dde7ec, #e8eff2); }
+  .bruma h2 { max-width: 13em; }
+  .par { display: grid; grid-template-columns: 1fr 120px 1fr; align-items: center; margin-top: 56px; }
+  .par p { background: #fff; border-radius: 22px; padding: 32px; font-size: 18px; line-height: 1.6; align-self: stretch; }
+  .nudo { width: 120px; height: 200px; }
+  .tramo { display: grid; grid-template-columns: 5fr 7fr; gap: 32px 80px; align-items: start; }
+  .socio { background: var(--tinta); color: var(--espuma); padding: 112px 0; }
+  .socio h2 { color: #fff; }
+  .socio .eti { color: #ffb39e; }
+  .hoyia { background: #7da2b6 var(--dia) 60% 58% / cover; border-radius: 28px; padding: 64px; }
+  .carton { background: #fff; border-radius: 26px; padding: 52px; width: min(720px, 100%); box-shadow: 0 30px 70px -26px #06202f99; }
+  .carton h2 { font-size: clamp(32px, 3.5vw, 50px); }
+  .carton .txt { font-size: 18px; margin-top: 24px; }
+  .mas { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 18px; }
+  @media (max-width: 1100px) {
+    .crio, .tramo { grid-template-columns: 1fr; gap: 32px; }
+    .par { grid-template-columns: 1fr; }
+    .nudo { display: none; }
+    .par p + svg + p { margin-top: 14px; }
   }
-
-  .meta-link {
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-decoration: none;
-    text-transform: uppercase;
-    transition: color 150ms;
+  @media (max-width: 860px) {
+    .tray, .socio { padding: 80px 0; }
+    .web12 { padding: 28px 16px; margin-inline: -6px; }
+    .par { margin-top: 32px; }
+    .par p { padding: 24px 22px; margin-inline: -4px; }
+    .hoyia { background-position: 74% 0; background-size: auto 130%; border-radius: 22px; padding: 170px 10px 10px; margin-inline: -8px; }
+    .carton { padding: 28px 20px; border-radius: 16px; }
   }
-
-  .meta-link:hover { color: var(--color-accent); }
 </style>

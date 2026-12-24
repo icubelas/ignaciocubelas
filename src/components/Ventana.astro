@@ -1,0 +1,10 @@
+---
+// Ventana de panel. `aviso` es obligatorio: todo ejemplo dice que es inventado.
+interface Props {
+  titulo: string;
+  aviso: string;
+  class?: string;
+}
+const { titulo, aviso, class: clase } = Astro.props;
+---
+<div class:list={['vent', clase]}><div class="vent-c"><b>{titulo}</b><span class="inv">{aviso}</span></div><slot /></div>

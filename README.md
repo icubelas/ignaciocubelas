@@ -1,6 +1,6 @@
 # ignaciocubelas.com
 
-Web de marca personal. Astro 7 + Tailwind CSS v4. Deploy en Cloudflare Workers con Workers Builds.
+Web personal de Ignacio Cubelas. Astro 7 y CSS propio. Deploy en Cloudflare Workers con Workers Builds.
 
 ## Setup
 
@@ -21,13 +21,13 @@ npm run dev
 ## Stack
 
 - [Astro 7](https://astro.build)
-- [Tailwind CSS v4](https://tailwindcss.com)
-- [Fraunces](https://fonts.google.com/specimen/Fraunces) + [DM Sans](https://fonts.google.com/specimen/DM+Sans)
+- CSS propio con variables (Tailwind CSS v4 está instalado, pero no se usa)
+- [Mona Sans](https://github.com/github/mona-sans), con licencia SIL OFL 1.1 (`public/fonts/mona-sans-OFL.txt`)
 - Cloudflare Workers
 
 ## Documentación
 
-- [Design Spec](docs/superpowers/specs/2026-05-29-ignaciocubelas-web-design.md)
+- [Diseño «La ría»](docs/decisions/004-la-ria.md)
 - [Design System](docs/design-system.md)
 - [SEO Strategy](docs/seo-strategy.md)
 - [Deployment](docs/deployment.md)
