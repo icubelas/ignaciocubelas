@@ -29,7 +29,13 @@ si cambia una imagen, cambia también su nombre.
 
 Mona Sans variable (peso 200–900, anchura 75–125 %) en `public/fonts/mona-sans.woff2`.
 Títulos a peso 640 y anchura 108 %. Cuerpo a 17–20 px. Texto auxiliar de 13 px como mínimo.
-Las portadas de los artículos usan sus propias fuentes en `scripts/covers/fonts/`.
+Las portadas de los artículos usan la misma letra, fijada en `scripts/covers/fonts/PortadaRia.ttf`.
+
+## Icono y portadas
+
+`public/favicon.svg` es el sello de la cabecera (`i-isla` en `Simbolos.astro`). `favicon.ico` y
+`apple-touch-icon.png` salen de él. Si cambian, sube el número `?v=` en `BaseLayout` y en
+`site.webmanifest`. `npm run covers` genera las portadas sobre el paisaje de día.
 
 ## Medidas
 

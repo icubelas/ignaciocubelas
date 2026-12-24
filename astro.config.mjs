@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-import tailwindcss from '@tailwindcss/vite';
 import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import { existsSync, readdirSync, statSync } from 'node:fs';
@@ -19,7 +18,6 @@ export default defineConfig({
   // Astro 7 usa 'jsx' por defecto y elimina los espacios entre elementos en línea.
   compressHTML: true,
   vite: {
-    plugins: [tailwindcss()],
     build: {
       // Sin estos destinos, Vite 8 reescribe el CSS para navegadores más
       // nuevos y se pierden prefijos como -webkit-mask.

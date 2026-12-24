@@ -3,7 +3,7 @@
 **Fecha:** 2026-12-24
 
 **Estado:** Aceptado
-**Sustituye a:** ADR 003 (Diseño Editorial Typographic)
+**Sustituye a:** ADR 003 (Diseño Editorial Typographic), eliminada; está en el historial de Git
 
 ## Decisión
 
@@ -28,7 +28,7 @@ siempre con datos inventados y avisados. Letra única: Mona Sans.
   franja y fondo claro.
 - `/proyectos/paneles` es una página nueva.
 - El CSS es propio, con variables. Se deja de importar Tailwind; la dependencia
-  sigue instalada hasta que se decida retirarla.
+  se retiró el mismo día.
 
 ## Restricciones
 

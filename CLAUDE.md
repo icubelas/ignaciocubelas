@@ -11,7 +11,7 @@ No es una web de búsqueda de empleo ni de venta de servicios.
 ## Stack
 
 - **Framework:** Astro 7
-- **Estilos:** CSS propio con variables en `src/styles/global.css`; lo de cada página, en su `.astro`. Tailwind v4 sigue instalado, pero no se usa
+- **Estilos:** CSS propio con variables en `src/styles/global.css`; lo de cada página, en su `.astro`
 - **Runtime:** Node 22 + npm (`npm ci` con `package-lock.json`, versiones exactas)
 - **Deploy:** Cloudflare Workers (`ignaciocubelas`) con Workers Builds (integración Git de Cloudflare) al hacer push a `main`
 - **Tipografía:** Mona Sans variable en todo, servida desde `public/fonts/` con su licencia OFL
@@ -36,7 +36,6 @@ src/
   content/           # trayectoria y artículos
 public/              # assets estáticos (paisajes en ria/)
 docs/
-  superpowers/specs/ # design specs aprobados
   decisions/         # ADRs (architecture decision records)
 ```
 

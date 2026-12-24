@@ -21,7 +21,7 @@ npm run dev
 ## Stack
 
 - [Astro 7](https://astro.build)
-- CSS propio con variables (Tailwind CSS v4 está instalado, pero no se usa)
+- CSS propio con variables
 - [Mona Sans](https://github.com/github/mona-sans), con licencia SIL OFL 1.1 (`public/fonts/mona-sans-OFL.txt`)
 - Cloudflare Workers
 
