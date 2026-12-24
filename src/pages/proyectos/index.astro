@@ -1,0 +1,135 @@
+---
+export const prerender = true;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Franja from '../../components/Franja.astro';
+import Icono from '../../components/Icono.astro';
+import Sello from '../../components/Sello.astro';
+import Ventana from '../../components/Ventana.astro';
+import { safeJsonLd } from '../../utils/json-ld';
+import { PERSON, WEBSITE } from '../../utils/schema';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  url: 'https://ignaciocubelas.com/proyectos/',
+  name: 'Proyectos | Ignacio Cubelas',
+  isPartOf: WEBSITE,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        item: {
+          '@type': 'CreativeWork',
+          '@id': 'https://ignaciocubelas.com/proyectos/paneles/#paneles',
+          name: 'Cuatro paneles propios',
+          url: 'https://ignaciocubelas.com/proyectos/paneles/',
+          creator: PERSON,
+        },
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        item: {
+          '@type': 'Blog',
+          '@id': 'https://identidadartificial.com/#blog',
+          name: 'Identidad Artificial',
+          url: 'https://identidadartificial.com/',
+          author: PERSON,
+        },
+      },
+    ],
+  },
+};
+// Dibujo de la publicación: hojas y, entre ellas, las cuatro herramientas del laboratorio.
+const boyas = [7, 19, 33, 48];
+---
+<BaseLayout
+  paisaje="niebla"
+  title="Proyectos"
+  description="Dos proyectos de Ignacio Cubelas: cuatro paneles propios en una Raspberry Pi e Identidad Artificial, su publicación sobre IA.">
+<script slot="head" type="application/ld+json" set:html={safeJsonLd(schema)} />
+<Franja luz="niebla" y="12%"><h1>Dos proyectos que siguen en marcha</h1><p class="lead">Uno es público y se puede leer. El otro es privado, así que aquí lo enseño con datos inventados. En los dos la IA construye y yo decido qué se queda.</p></Franja>
+
+<section class="muelle"><div class="env">
+  <div class="muelle-t"><div><p class="eti">Privado · Desde noviembre de 2026</p><h2>Cuatro paneles en una Raspberry Pi</h2></div><div class="t"><p>Finanzas, currículum, estado de mis equipos y jornada laboral. Cada panel responde a una pregunta que antes me costaba contestar.</p><p>Los cuatro siguen la misma idea: la máquina comprueba y yo decido.</p></div></div>
+  <div class="flota">
+    <Ventana titulo="Finanzas" aviso="Datos inventados"><div class="c"><dl class="cta num"><div><dt>Saldo</dt><dd>500,00 €</dd></div><div><dt>Importe</dt><dd>−42,10 €</dd></div><div class="tot"><dt>Siguiente</dt><dd>457,90 €</dd></div></dl></div></Ventana>
+    <Ventana titulo="Perfil y CV" aviso="Datos inventados"><ul class="c req"><li><Sello />Gestión</li><li><Sello />Formación</li><li><Sello duda />Alemán</li></ul></Ventana>
+    <Ventana titulo="Estado" aviso="Datos inventados"><div class="c"><div class="pts" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="r"></i><i></i></div><p class="fin">Un servicio pide atención.</p></div></Ventana>
+    <Ventana titulo="Jornada" aviso="Datos inventados"><ol class="c dias" aria-label="Horas de lunes a viernes; el miércoles son más"><li><i style="height:60%"></i>L</li><li><i style="height:66%"></i>M</li><li><i class="x" style="height:82%"></i>X</li><li><i style="height:54%"></i>J</li><li><i style="height:38%"></i>V</li></ol></Ventana>
+  </div>
+  <div class="muelle-p"><dl class="partes"><div><dt>Mi parte</dt><dd>Especificar, probar y decidir</dd></div><div><dt>La parte de la IA</dt><dd>Construir el código, con Claude Code y Codex</dd></div></dl><a class="bt bo" href="/proyectos/paneles/">Ver cómo funcionan <Icono nombre="flecha" /></a></div>
+</div></section>
+
+<section class="publi"><div class="env">
+  <div class="hojas" aria-hidden="true">{Array.from({ length: 54 }, (_, i) => <i class:list={[{ h: boyas.includes(i) }]} />)}</div>
+  <div class="publi-t"><div><p class="eti">Público · Desde enero de 2024</p><h2>Identidad Artificial</h2>
+    <dl class="partes"><div><dt>Mi parte</dt><dd>Proceso editorial, supervisión y revisión de los contenidos</dd></div><div><dt>La parte de la IA</dt><dd>Preparar los borradores y construir la web y el laboratorio</dd></div></dl></div>
+  <div><div class="txt"><p>Una publicación sobre inteligencia artificial, con unos 50 artículos. Tiene un laboratorio con cuatro herramientas para tocar y ver cómo funciona por dentro un modelo de lenguaje, el tipo de IA que hay detrás de los chats.</p><p>Empezó en WordPress. La pasé a Astro y Cloudflare para que cargara más rápido y fuera más fácil automatizarla con IA. El laboratorio enseña cómo se trocea un texto en tokens, qué son los embeddings, cómo elige el modelo cada palabra y cuánto le cabe en la memoria.</p></div><div class="acc"><a class="bt" href="https://identidadartificial.com" rel="me noopener">Visitar Identidad Artificial <Icono nombre="flecha" /></a></div></div></div>
+</div></section>
+</BaseLayout>
+
+<style is:global>
+  .eti { font-size: 16px; font-weight: 560; margin-bottom: 14px; }
+  .muelle { position: relative; isolation: isolate; overflow: clip; width: min(1376px, 100% - 32px); margin: 72px auto 0; border-radius: 28px; color: #fff; background: var(--noche) var(--nocheimg) 30% 0 / max(100%, 1440px) auto no-repeat; padding: 80px 0; }
+  .muelle .env { width: min(1240px, 100% - 2 * (var(--mg) - 8px)); }
+  .muelle::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#081823a6, #08182340 420px, #08182366 600px, #081823 850px); }
+  .muelle-t { display: grid; grid-template-columns: 7fr 5fr; gap: 28px 80px; align-items: end; }
+  .muelle-t .t { display: grid; gap: 14px; font-size: 18px; }
+  .flota { display: grid; grid-template-columns: 5fr 4fr 3.4fr 3.6fr; gap: 18px; align-items: end; margin-top: 72px; }
+  .flota .vent { border-radius: 16px; font-size: 15px; }
+  .flota .vent-c { padding: 13px 16px; flex-wrap: wrap; gap: 0 10px; }
+  .flota .c { padding: 14px 16px 18px; }
+  .cta { display: grid; gap: 10px; font-size: 16px; }
+  .cta div { display: flex; justify-content: space-between; }
+  .cta dt { color: var(--tinta2); }
+  .cta dd { font-weight: 620; }
+  .cta .tot { border-top: 1.5px solid var(--tinta); padding-top: 10px; }
+  .cta .tot dt { color: inherit; }
+  .flota .fin { margin-top: 16px; font-weight: 600; line-height: 1.35; }
+  .req { display: grid; gap: 11px; }
+  .req li { display: flex; gap: 10px; align-items: center; }
+  .pts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .pts i { height: 26px; border-radius: 7px; background: #2f8f7a; }
+  .pts .r { background: var(--boya); }
+  .dias { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; height: 152px; align-items: end; text-align: center; font-size: 14px; }
+  .dias li { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; gap: 4px; }
+  .dias i { border-radius: 5px; background: var(--agua); }
+  .dias .x { background: var(--boya); }
+  .muelle-p { display: flex; justify-content: space-between; align-items: end; gap: 28px 80px; margin-top: 56px; }
+  .muelle-p .partes { display: grid; grid-template-columns: auto auto; gap: 24px 64px; }
+  .muelle-p .bt { flex: none; }
+  .partes dt { font-size: 16px; opacity: .82; }
+  .partes dd { font-size: 19px; font-weight: 620; letter-spacing: -.015em; line-height: 1.35; margin-top: 4px; }
+
+  .publi { padding: 120px 0 128px; overflow: clip; }
+  .hojas { display: grid; grid-template-columns: repeat(27, 1fr); gap: 9px; align-items: center; }
+  .hojas i { aspect-ratio: 3 / 4; border-radius: 4px; box-shadow: 0 0 0 1px #0a1c281f, 0 6px 10px -6px #0a1c2859; background: linear-gradient(#0a1c28 0 0) 24% 22% / 46% 2px no-repeat, linear-gradient(#0a1c2866 0 0) 40% 44% / 60% 1.5px no-repeat, linear-gradient(#0a1c2866 0 0) 40% 60% / 60% 1.5px no-repeat, linear-gradient(#0a1c2866 0 0) 30% 76% / 40% 1.5px no-repeat, #fff; }
+  .hojas .h { background: var(--boya); border-radius: 50%; aspect-ratio: 1; box-shadow: none; }
+  .publi-t { display: grid; grid-template-columns: 6fr 6fr; gap: 32px 80px; margin-top: 64px; align-items: start; }
+  .publi-t .txt { font-size: 19px; }
+  .publi-t .partes { margin-top: 36px; }
+  .publi-t .partes div { padding: 18px 0; border-top: 1px solid #0a1c2829; }
+
+  @media (max-width: 1100px) {
+    .muelle-t, .publi-t { grid-template-columns: 1fr; gap: 36px; }
+    .flota { grid-template-columns: 1fr 1fr; align-items: stretch; }
+    .muelle-p { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 860px) {
+    .muelle::before { background: linear-gradient(#081823b3, #081823a6 420px, #081823b3 600px, #081823 850px); }
+    .muelle { padding: 52px 0 40px; margin-top: 40px; width: calc(100% - 16px); border-radius: 22px; background-size: auto 900px; }
+    .muelle-p .partes { grid-template-columns: 1fr; }
+    .flota { margin-top: 44px; gap: 12px; }
+    .flota .vent-c { padding: 11px 12px; }
+    .flota .c { padding: 12px 12px 16px; }
+    .flota .vent:nth-child(-n + 2) { grid-column: 1 / -1; }
+    .publi { padding: 80px 0; }
+    .hojas { grid-template-columns: repeat(9, 1fr); }
+  }
+  @media (max-width: 350px) {
+    .flota .vent { grid-column: 1 / -1; }
+  }
+</style>

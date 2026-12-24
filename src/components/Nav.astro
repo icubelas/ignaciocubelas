@@ -1,25 +1,43 @@
 ---
+import Icono from './Icono.astro';
+
+interface Props {
+  /** Letra blanca, para el paisaje de noche. */
+  clara?: boolean;
+}
+const { clara = false } = Astro.props;
+
 const links: { href: string; label: string }[] = [
-  { href: '/sobre',       label: 'Sobre' },
-  { href: '/proyectos',   label: 'Proyectos' },
-  { href: '/experiencia', label: 'Experiencia' },
-  { href: '/articulos',   label: 'Artículos' },
-  { href: '/contacto',    label: 'Contacto' },
+  { href: '/sobre/',       label: 'Sobre' },
+  { href: '/proyectos/',   label: 'Proyectos' },
+  { href: '/experiencia/', label: 'Experiencia' },
+  { href: '/articulos/',   label: 'Artículos' },
+  { href: '/contacto/',    label: 'Contacto' },
 ];
-const current = Astro.url.pathname;
-const isActive = (href: string) =>
-  current === href || current.startsWith(href + '/');
+const actual = Astro.url.pathname.replace(/\/?$/, '/');
+// "page" en la propia página; "true" en las que cuelgan de ella.
+const estado = (href: string) =>
+  actual === href ? 'page' : actual.startsWith(href) ? 'true' : undefined;
 ---
-<nav aria-label="Navegación principal">
-  <ul class="nav-list">
-    {links.map(({ href, label }) => (
-      <li>
-        <a href={href}
-           aria-current={isActive(href) ? 'page' : undefined}
-           class="nav-label nav-link">
-          {label}
-        </a>
-      </li>
-    ))}
-  </ul>
-</nav>
+<header class:list={['cab', { clara }]}><div class="env">
+  <a class="marca" href="/"><Icono nombre="isla" />Ignacio Cubelas</a>
+  <nav class="nav" aria-label="Principal"><ul>{links.map(({ href, label }) => <li><a href={href} aria-current={estado(href)}>{label}</a></li>)}</ul></nav>
+  <nav class="menu" aria-label="Principal"><details><summary>Menú</summary><ul>{links.map(({ href, label }) => <li><a href={href} aria-current={estado(href)}>{label}</a></li>)}</ul></details></nav>
+</div></header>
+
+<script>
+  // El menú móvil funciona sin esto; aquí solo se cierra con Escape, al tocar fuera o al salir con el tabulador.
+  const menu = document.querySelector<HTMLDetailsElement>('.menu details');
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+  menu?.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !menu.contains(e.relatedTarget as Node)) menu.open = false;
+  });
+  document.addEventListener('click', (e) => {
+    if (menu?.open && !menu.contains(e.target as Node)) menu.open = false;
+  });
+</script>

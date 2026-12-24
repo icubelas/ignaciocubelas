@@ -1,5 +1,7 @@
 # ignaciocubelas.com — Design Spec
 
+> Documento histórico: el objetivo, los textos y el diseño ya no son vigentes. Ver `docs/decisions/004-la-ria.md`.
+
 **Fecha:** 2026-05-29  
 **Dominio:** ignaciocubelas.com  
 **Carpeta:** `~/Documents/Proyectos/IgnacioCubelas`
@@ -143,7 +145,7 @@ CTA: Contactar · Ver proyectos
 
 ### Proyectos (a detallar)
 
-- **CuentasKlaras** — Flask app, análisis de extractos bancarios Sabadell, informes HTML
+- **CuentasKlaras** — Flask app, análisis de extractos bancarios, informes HTML
 - **IdentidadArtificial** — Blog Astro sobre IA editorial, MDX, transparencia algorítmica
 - **SCITP** — Motor de categorización de transacciones, Python
 

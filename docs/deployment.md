@@ -17,15 +17,18 @@ En Cloudflare → Workers & Pages → `ignaciocubelas` → Settings → Build:
 
 El token de API lo gestiona Cloudflare; el repositorio no necesita secrets. IndexNow no se lanza solo: ejecutar `npm run indexnow` después de un build, o añadirlo al deploy command.
 
-El build no funciona en la Raspberry Pi: `workerd` falla allí por el espacio de direcciones virtual del kernel.
+El build no funciona en la Raspberry Pi: `workerd` falla allí por el espacio de direcciones virtual del kernel. Allí se usa `npx astro build --config astro.local.config.mjs`, que genera las páginas sin el Worker: el formulario no funciona en esa versión.
 
 ### 2. Variables de entorno
 
 | Variable | Entorno | Descripción |
 |----------|---------|-------------|
 | `RESEND_API_KEY` | Production (secret) | API key de Resend para el formulario de contacto |
+| `CONTACT_TO` | Production (secret) | Correo que recibe los mensajes del formulario |
 
-`RESEND_API_KEY` es un secret del Worker (`wrangler secret put RESEND_API_KEY`); `wrangler deploy` lo conserva.
+Ambas son secrets del Worker (`wrangler secret put RESEND_API_KEY`, `wrangler secret put CONTACT_TO`); `wrangler deploy` los conserva.
+
+**Antes de publicar una versión que use `CONTACT_TO`, hay que crear ese secret.** Si falta, el formulario no envía nada: registra «CONTACT_TO no configurada» y lleva a `/contacto?estado=error`. `CONTACT_TO` no se escribe en el código; el correo público solo figura en `/privacidad/` y `/aviso-legal/`.
 
 ### 2b. Formulario de contacto (Resend)
 
@@ -33,7 +36,7 @@ El endpoint `src/pages/api/contact.ts` envía email vía Resend. Setup una vez:
 
 1. Crear cuenta en [resend.com](https://resend.com) y verificar el dominio `ignaciocubelas.com` (registros DNS SPF/DKIM en Cloudflare).
 2. Crear API key y guardarla como secret `RESEND_API_KEY` en el proyecto Cloudflare (dashboard, o `wrangler secret put RESEND_API_KEY`).
-3. Remitente configurado: `contacto@ignaciocubelas.com` → entrega a `icubelas@gmail.com` con `reply_to` del visitante.
+3. Remitente configurado: `contacto@ignaciocubelas.com` → entrega a la dirección guardada en `CONTACT_TO`, con `reply_to` del visitante.
 4. Probar: enviar desde `/contacto` en producción y confirmar recepción.
 
 ### 2c. Cloudflare Web Analytics

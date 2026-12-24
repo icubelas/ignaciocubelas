@@ -1,49 +1,48 @@
-# Design System
+# Design System: «La ría»
 
-## Paleta
+Decisión: `docs/decisions/004-la-ria.md`. Las variables viven en
+`src/styles/global.css`; esta página las resume.
 
-| Token | Valor | Uso |
-|-------|-------|-----|
-| `--color-bg` | `#F5F0E8` | Fondo general |
-| `--color-text` | `#1A1714` | Texto principal |
-| `--color-accent` | `#C8B89A` | Líneas, separadores, detalles |
-| `--color-muted` | `#6B6560` | Texto secundario, metadatos |
+## Color
 
-## Tipografía
+| Variable | Valor | Uso |
+|---|---|---|
+| `--tinta` | `#0a1c28` | Texto, botón principal y bandas oscuras |
+| `--tinta2` | `#3d5260` | Texto secundario |
+| `--papel` | `#f1f5f7` | Fondo general |
+| `--bruma` | `#dde7ec` | Fondo de sección suave |
+| `--noche` | `#081823` | Fondo del paisaje de noche |
+| `--espuma` | `#e6eef2` | Texto sobre oscuro |
+| `--agua` | `#2f6580` | Barras y gráficos |
+| `--boya` | `#ff6038` | Acento y dudas. El foco usa `--aro` (tinta sobre claro, blanco sobre oscuro). Encima, texto `--sobre-boya` |
+| `--boyat` | `#b93510` | Naranja para texto pequeño (errores) |
+| `--ok` | `#0b6b57` | Correcto |
 
-| Rol | Familia | Peso | Uso |
-|-----|---------|------|-----|
-| Display | Newsreader | 700–900 | Titulares H1, H2 |
-| Cuerpo | DM Sans | 400, 500 | Párrafos, navegación |
-| Mono | JetBrains Mono | 400 | Labels técnicos, fechas, números |
+## Paisaje
 
-## Escala tipográfica
+`public/ria/{dia,niebla,noche}.webp`, con versión `-movil` hasta 860 px. Se usan con
+`--dia`, `--niebla` y `--nocheimg`, que cambian solas de archivo. `BaseLayout`
+precarga el que se indica en `paisaje`. Los archivos se sirven con caché de un año:
+si cambia una imagen, cambia también su nombre.
 
-```
---text-xs:   0.75rem   / 12px
---text-sm:   0.875rem  / 14px
---text-base: 1rem      / 16px
---text-lg:   1.25rem   / 20px
---text-xl:   1.5rem    / 24px
---text-2xl:  2rem      / 32px
---text-3xl:  3rem      / 48px
---text-4xl:  4.5rem    / 72px   ← Hero display
---text-5xl:  6rem      / 96px   ← Hero grande
-```
+## Letra
 
-## Espaciado
+Mona Sans variable (peso 200–900, anchura 75–125 %) en `public/fonts/mona-sans.woff2`.
+Títulos a peso 640 y anchura 108 %. Cuerpo a 17–20 px. Texto auxiliar de 13 px como mínimo.
+Las portadas de los artículos usan sus propias fuentes en `scripts/covers/fonts/`.
 
-Basado en múltiplos de 8px. Espaciado generoso entre secciones (80–160px).
+## Medidas
 
-## Grid
+- Contenido: 1240 px como máximo (`.env`), margen de 40 px (20 en móvil).
+- Cortes: 1100 px (dos columnas a una) y 860 px (móvil).
+- Zonas pulsables de 44 px de alto como mínimo.
 
-- Desktop: 12 columnas, contenido en cols 3–12, labels en cols 1–2
-- Tablet: 8 columnas, contenido en cols 2–8
-- Mobile: 4 columnas, full width
+## Movimiento
 
-## Animaciones
+Respuestas a lo que hace la persona, de 0,12 a 0,35 s, y una entrada breve de las
+ventanas de la portada. Todo se anula con `prefers-reduced-motion: reduce`.
 
-- `--ease-out-expo`: `cubic-bezier(0.19, 1, 0.22, 1)`
-- Duración base: 600ms
-- Stagger entre elementos: 80ms
-- Trigger: `@starting-style` + scroll-driven animations
+## Ejemplos de panel
+
+Cada ventana lleva un aviso visible, «Datos inventados» o «Ejemplo inventado», también
+en móvil. El componente `Ventana` lo exige.

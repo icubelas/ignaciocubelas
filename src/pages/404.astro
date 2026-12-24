@@ -1,0 +1,50 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Franja from '../components/Franja.astro';
+import Icono from '../components/Icono.astro';
+
+const rutas = [
+  { href: '/proyectos/paneles/', nombre: 'Paneles', texto: 'Cuatro paneles hechos a mi medida' },
+  { href: '/experiencia/', nombre: 'Experiencia', texto: 'De 2011 a hoy' },
+  { href: '/articulos/', nombre: 'Artículos', texto: 'Notas sobre IA y automatización' },
+  { href: '/contacto/', nombre: 'Contacto', texto: 'Avísame si has llegado por un enlace roto' },
+];
+---
+<BaseLayout noindex paisaje="niebla" title="Página no encontrada" description="Esta dirección no existe en ignaciocubelas.com.">
+<Franja luz="niebla" x="36%" y="0%" class="perd"><h1>Aquí no hay ninguna página</h1><p class="lead">Puede que la dirección haya cambiado o que falte una letra.</p><div class="acc"><a class="bt" href="/">Volver a la portada <Icono nombre="flecha" /></a></div>
+<svg slot="fuera" class="boya" viewBox="0 0 150 190" aria-hidden="true"><ellipse cx="75" cy="156" rx="74" ry="9" fill="#0a1c28" opacity=".22" /><g class="m"><path d="M75 12V46" stroke="#0a1c28" stroke-width="5" stroke-linecap="round" /><circle cx="75" cy="12" r="9" fill="#fff" stroke="#0a1c28" stroke-width="4" /><path d="M56 46h38l13 72H43z" fill="#ff6038" /><path d="M51.5 72h47l4 22h-55z" fill="#fff" /><path d="M22 118h106c0 24-20 40-53 40s-53-16-53-40z" fill="#c9421d" /><path d="M75 46h19l13 72h21c0 24-20 40-53 40z" fill="#0a1c28" opacity=".13" /></g><path d="M0 154c14-7 24 5 38 0s24-6 38 0 24 5 37 0 24-6 37 0v18c-40 14-110 14-150 0z" fill="#a9c0bd" /><path d="M8 172c18 5 32-3 50 0M84 176c16 3 28-3 46-1" stroke="#eef1eb" stroke-width="2.5" fill="none" stroke-linecap="round" /></svg></Franja>
+<section class="env rumbo"><h2>Quizá buscabas esto</h2><ul>{rutas.map(({ href, nombre, texto }) => <li><a href={href}><b>{nombre}</b><span>{texto}</span><Icono nombre="flecha" /></a></li>)}</ul></section>
+</BaseLayout>
+
+<style is:global>
+  .franja.perd { padding: 0; min-height: 600px; }
+  .perd .env { padding: 148px 0 0; }
+  .boya { position: absolute; right: 15%; bottom: 44px; width: 150px; height: auto; overflow: visible; }
+  .boya .m { transform-origin: 75px 150px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .boya .m { animation: mece 3.6s ease-in-out 3; }
+    @keyframes mece {
+      0%, 100% { transform: none; }
+      30% { transform: rotate(5deg); }
+      70% { transform: rotate(-4deg); }
+    }
+  }
+  .rumbo { padding: 72px 0 96px; display: grid; grid-template-columns: 5fr 7fr; gap: 24px 80px; }
+  .rumbo h2 { font-size: clamp(28px, 3vw, 42px); }
+  .rumbo li { border-bottom: 1px solid #0a1c2829; }
+  .rumbo li:first-child { border-top: 1px solid #0a1c2829; }
+  .rumbo a { display: grid; grid-template-columns: 11em 1fr 20px; gap: 20px; align-items: center; min-height: 72px; text-decoration: none; font-size: 18px; }
+  .rumbo b { font-size: 22px; font-weight: 640; letter-spacing: -.02em; }
+  .rumbo svg { width: 20px; height: 20px; transition: transform .25s; }
+  .rumbo a:hover svg { transform: translateX(5px); }
+  @media (max-width: 860px) {
+    .perd .env { padding-top: 112px; }
+    .perd .bt { width: auto; }
+    .boya { width: 104px; right: 12%; bottom: 30px; }
+    .rumbo { grid-template-columns: 1fr; padding: 56px 0 72px; }
+    .rumbo a { grid-template-columns: 1fr 20px; gap: 0 16px; padding: 14px 0; }
+    .rumbo a span { grid-row: 2; font-size: 17px; }
+    .rumbo a svg { grid-area: 1 / 2 / 3 / 3; }
+  }
+</style>

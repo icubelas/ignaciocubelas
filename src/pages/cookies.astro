@@ -1,31 +1,18 @@
 ---
 export const prerender = true;
-import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalLayout from '../layouts/LegalLayout.astro';
 ---
-<BaseLayout
-  noindex
+<LegalLayout
   title="Política de cookies"
-  description="Política de cookies de ignaciocubelas.com: este sitio no utiliza cookies de seguimiento ni de terceros.">
-
-  <article class="page-shell">
-    <header class="page-header reveal">
-      <div style="grid-column: 1 / -1">
-        <p class="page-label">Legal</p>
-        <h1 class="page-title">Política de cookies</h1>
-        <p class="page-intro">
-          La versión corta: este sitio no usa cookies. La versión larga, debajo.
-        </p>
-      </div>
-    </header>
-
-    <div class="editorial-text reveal">
-      <h2>Qué son las cookies</h2>
+  description="Política de cookies de ignaciocubelas.com: este sitio no utiliza cookies de seguimiento ni de terceros."
+  entradilla="La versión corta: este sitio no usa cookies. La versión larga, debajo.">
+  <section><h2>Qué son las cookies</h2><div>
       <p>
         Las cookies son pequeños archivos que un sitio web almacena en tu navegador para
         recordar información sobre tu visita: preferencias, sesión, estadísticas o publicidad.
       </p>
-
-      <h2>Cookies que utiliza este sitio</h2>
+  </div></section>
+  <section><h2>Cookies que utiliza este sitio</h2><div>
       <p>
         <strong>Ninguna.</strong> ignaciocubelas.com no instala cookies propias ni de terceros:
         no hay cookies de analítica, de publicidad ni de personalización. Por eso tampoco verás
@@ -36,29 +23,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         cookies estrictamente técnicas necesarias para la seguridad y el funcionamiento del
         servicio. Estas cookies están exentas de consentimiento conforme a la normativa vigente.
       </p>
-
-      <h2>Si esto cambia</h2>
+  </div></section>
+  <section><h2>Si esto cambia</h2><div>
       <p>
         Si en el futuro el sitio incorpora cookies que requieran consentimiento (por ejemplo,
         analítica), esta política se actualizará y se mostrará el aviso correspondiente antes
         de instalarlas.
       </p>
-
-      <h2>Cómo gestionar las cookies en tu navegador</h2>
+  </div></section>
+  <section><h2>Cómo gestionar las cookies en tu navegador</h2><div>
       <p>
         Puedes configurar tu navegador para bloquear o eliminar cookies en cualquier momento
         desde sus ajustes de privacidad. Consulta la ayuda de tu navegador (Chrome, Firefox,
         Safari, Edge) para hacerlo.
       </p>
-    </div>
-  </article>
-</BaseLayout>
-
-<style>
-  h2 {
-    font-family: var(--font-display, inherit);
-    font-size: 1.35rem;
-    margin: 2.5rem 0 0.75rem;
-  }
-  a { color: var(--color-accent); }
-</style>
+  </div></section>
+</LegalLayout>

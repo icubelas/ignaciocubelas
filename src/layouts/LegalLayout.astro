@@ -1,0 +1,45 @@
+---
+// Aviso legal, privacidad y cookies. Cada apartado es una <section> con su h2 y un div.
+import BaseLayout from './BaseLayout.astro';
+import Franja from '../components/Franja.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  entradilla: string;
+}
+const { title, description, entradilla } = Astro.props;
+const paginas = [
+  { href: '/aviso-legal/', texto: 'Aviso legal' },
+  { href: '/privacidad/', texto: 'Privacidad' },
+  { href: '/cookies/', texto: 'Cookies' },
+];
+const actual = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<BaseLayout noindex paisaje="niebla" {title} {description}>
+<Franja luz="niebla" x="10%" y="27%" fina />
+<div class="env papeles">
+  <nav aria-label="Páginas legales"><ul class="pest">{paginas.map(({ href, texto }) => <li><a href={href} aria-current={href === actual ? 'page' : undefined}>{texto}</a></li>)}</ul></nav>
+  <h1>{title}</h1><p class="ent">{entradilla}</p>
+  <slot />
+</div>
+</BaseLayout>
+
+<style is:global>
+  .papeles { padding: 44px 0 112px; }
+  .pest { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-left: -16px; }
+  .pest a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; text-decoration: none; font-weight: 580; }
+  .pest a:hover { background: var(--bruma); }
+  .pest a[aria-current] { background: var(--tinta); color: #fff; }
+  .papeles h1 { font-size: clamp(38px, 4.3vw, 60px); margin-top: 44px; }
+  .papeles .ent { font-size: 19px; max-width: 38em; margin: 18px 0 52px; }
+  .papeles section { display: grid; grid-template-columns: 4fr 8fr; gap: 8px 56px; padding: 30px 0; border-top: 1px solid #0a1c2829; }
+  .papeles h2 { font-size: 23px; letter-spacing: -.02em; line-height: 1.25; }
+  .papeles section p { font-size: 18px; line-height: 1.62; max-width: 38em; }
+  .papeles section p + p { margin-top: 1em; }
+  @media (max-width: 860px) {
+    .papeles section { grid-template-columns: 1fr; padding: 26px 0; }
+    .pest { margin-left: -14px; gap: 4px; }
+    .pest a { padding: 0 14px; }
+  }
+</style>

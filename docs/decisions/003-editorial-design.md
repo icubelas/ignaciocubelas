@@ -1,7 +1,7 @@
 # ADR 003 — Diseño Editorial Typographic
 
 **Fecha:** 2026-05-29  
-**Estado:** Aceptado
+**Estado:** Sustituido por la ADR 004 (2026-12-24)
 
 ## Decisión
 

@@ -2,10 +2,13 @@
 export const prerender = true;
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import RelatedPosts from '../../components/RelatedPosts.astro';
+import Franja from '../../components/Franja.astro';
+import Icono from '../../components/Icono.astro';
+import Ruta from '../../components/Ruta.astro';
 import { formatDateLong } from '../../utils/dates';
 import { readingTime } from '../../utils/reading-time';
 import { safeJsonLd } from '../../utils/json-ld';
+import { PERSON, WEBSITE } from '../../utils/schema';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('articulos', ({ data }) => !data.draft))
@@ -18,320 +21,110 @@ export async function getStaticPaths() {
 }
 
 const { post, prev, next } = Astro.props;
-const { Content } = await render(post);
-const minutes = readingTime(post.body);
+const { Content, headings } = await render(post);
+const apartados = headings.filter((h) => h.depth === 2);
+const otros = [
+  { texto: 'Artículo anterior', post: prev },
+  { texto: 'Artículo siguiente', post: next },
+].filter((o) => o.post);
 
 // PNG estable en public/covers/ (el asset de src/assets se emite solo como transforms hasheados)
-const ogImageUrl = post.data.cover
-  ? new URL(`/covers/${post.id}.png`, Astro.site).href
-  : undefined;
+const ogImage = post.data.cover ? `/covers/${post.id}.png` : undefined;
+const url = new URL(`/articulos/${post.id}/`, Astro.site).href;
 
-const articleSchema: Record<string, unknown> = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": post.data.title,
-  "description": post.data.description,
-  "datePublished": post.data.pubDate.toISOString(),
-  "author": {
-    "@type": "Person",
-    "@id": "https://ignaciocubelas.com/#person",
-    "name": "Ignacio Cubelas",
-    "givenName": "Ignacio",
-    "familyName": "Cubelas Fortes",
-    "url": "https://ignaciocubelas.com"
-  },
-  "publisher": {
-    "@type": "Person",
-    "@id": "https://ignaciocubelas.com/#person",
-    "name": "Ignacio Cubelas",
-    "givenName": "Ignacio",
-    "familyName": "Cubelas Fortes",
-    "url": "https://ignaciocubelas.com"
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": Astro.url.href
-  }
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${url}#articulo`,
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  inLanguage: 'es-ES',
+  mainEntityOfPage: url,
+  isPartOf: WEBSITE,
+  author: { '@type': 'Person', ...PERSON, name: 'Ignacio Cubelas', url: 'https://ignaciocubelas.com/sobre/' },
+  publisher: PERSON,
+  ...(ogImage ? { image: [new URL(ogImage, Astro.site).href] } : {}),
 };
-
-if (ogImageUrl) {
-  articleSchema["image"] = {
-    "@type": "ImageObject",
-    "url": ogImageUrl,
-    "width": 1200,
-    "height": 630
-  };
-}
-
 const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://ignaciocubelas.com" },
-    { "@type": "ListItem", "position": 2, "name": "Artículos", "item": "https://ignaciocubelas.com/articulos" },
-    { "@type": "ListItem", "position": 3, "name": post.data.title, "item": Astro.url.href }
-  ]
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://ignaciocubelas.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Artículos', item: 'https://ignaciocubelas.com/articulos/' },
+    { '@type': 'ListItem', position: 3, name: post.data.title, item: url },
+  ],
 };
 ---
-<BaseLayout title={post.data.title} description={post.data.description} ogType="article" ogImage={ogImageUrl}>
-  <Fragment slot="head">
-    <meta property="article:published_time" content={post.data.pubDate.toISOString()} />
-    <meta property="article:author" content="Ignacio Cubelas" />
-    <script type="application/ld+json" set:html={safeJsonLd(articleSchema)} />
-    <script type="application/ld+json" set:html={safeJsonLd(breadcrumbSchema)} />
-  </Fragment>
-
-  <article class="article-page page-shell">
-    <header class="article-header">
-      <nav class="breadcrumb" aria-label="Ruta de navegación">
-        <a href="/">Inicio</a>
-        <span aria-hidden="true">·</span>
-        <a href="/articulos">Artículos</a>
-      </nav>
-
-      <h1 class="article-title" style={`view-transition-name: t-${post.id}`}>{post.data.title}</h1>
-
-      <div class="article-meta">
-        <time datetime={post.data.pubDate.toISOString()}>
-          {formatDateLong(post.data.pubDate)}
-        </time>
-        <span class="article-minutes">{minutes} min de lectura</span>
-        {post.data.tags && post.data.tags.length > 0 && (
-          <div class="article-tags">
-            {post.data.tags.map(tag => <span class="tag">{tag}</span>)}
-          </div>
-        )}
-      </div>
-
-      <p class="article-description">{post.data.description}</p>
-    </header>
-
-    <div class="article-body prose">
-      <Content />
-    </div>
-
-    <footer class="article-footer">
-      {(prev || next) && (
-        <nav class="article-pagination" aria-label="Más artículos">
-          {prev ? (
-            <a href={`/articulos/${prev.id}`} class="pagination-link pagination-prev">
-              <span class="pagination-label">← Anterior</span>
-              <span class="pagination-title">{prev.data.title}</span>
-            </a>
-          ) : <span />}
-          {next ? (
-            <a href={`/articulos/${next.id}`} class="pagination-link pagination-next">
-              <span class="pagination-label">Siguiente →</span>
-              <span class="pagination-title">{next.data.title}</span>
-            </a>
-          ) : <span />}
-        </nav>
-      )}
-      <RelatedPosts current={post} />
-      <a href="/articulos" class="link-hover">← Volver a artículos</a>
-    </footer>
-  </article>
+<BaseLayout paisaje="dia" title={post.data.title} description={post.data.description} ogType="article" {ogImage} ogImageAlt={ogImage && post.data.title}>
+<Fragment slot="head">
+  <meta property="article:published_time" content={post.data.pubDate.toISOString()} />
+  <meta property="article:author" content="Ignacio Cubelas" />
+  <script type="application/ld+json" set:html={safeJsonLd(articleSchema)} />
+  <script type="application/ld+json" set:html={safeJsonLd(breadcrumbSchema)} />
+</Fragment>
+<Franja luz="dia" x="0%" y="50%" fina />
+<article class="env lectura">
+  <header><Ruta tramos={[{ texto: 'Inicio', href: '/' }, { texto: 'Artículos', href: '/articulos/' }]} /><h1>{post.data.title}</h1><p class="ent">{post.data.description}</p>
+    <p class="cu num"><a href="/sobre/" rel="author">Ignacio Cubelas</a> · <time datetime={post.data.pubDate.toISOString()}>{formatDateLong(post.data.pubDate)}</time> · {readingTime(post.body)} min de lectura</p>
+  </header>
+  {apartados.length > 1 && <nav class="ind" aria-label="En este artículo"><b>En este artículo</b><ol>{apartados.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>}
+  <div class="prosa"><Content /></div>
+</article>
+{otros.length > 0 && (
+  <aside class="sigue" aria-label="Más artículos"><div class="env">{otros.map((o) => <a href={`/articulos/${o.post.id}/`}><div><span>{o.texto}</span><b>{o.post.data.title}</b></div><Icono nombre="flecha" /></a>)}</div></aside>
+)}
 </BaseLayout>
 
-<style>
-  .article-page {
-    max-width: 880px;
+<style is:global>
+  .lectura { display: grid; grid-template-columns: 250px minmax(0, 700px); gap: 0 88px; padding: 48px 0 112px; }
+  .lectura header { grid-column: 2; }
+  .lectura h1 { font-size: clamp(38px, 4.3vw, 60px); margin-top: 14px; }
+  .lectura .ent { font-size: 21px; line-height: 1.5; margin-top: 22px; color: var(--tinta2); }
+  .lectura .cu { font-size: 16px; margin-top: 22px; padding-bottom: 28px; border-bottom: 1px solid #0a1c2833; }
+  .ind { grid-column: 1; grid-row: 2; position: sticky; top: 32px; align-self: start; margin-top: 38px; font-size: 16px; }
+  .ind b { font-weight: 640; }
+  .ind ol { margin-top: 8px; border-left: 2px solid #0a1c2826; }
+  .ind a { display: flex; align-items: center; min-height: 44px; padding: 6px 0 6px 16px; margin-left: -2px; border-left: 2px solid #0000; text-decoration: none; line-height: 1.3; color: var(--tinta2); }
+  .ind a:hover { color: var(--tinta); border-color: var(--boya); }
+  .prosa { grid-column: 2; grid-row: 2; font-size: 19px; line-height: 1.68; padding-top: 36px; min-width: 0; }
+  .prosa > * + * { margin-top: 1.25em; }
+  .prosa h2 { font-size: 32px; line-height: 1.14; margin-top: 1.9em; letter-spacing: -.028em; }
+  .prosa h2 + * { margin-top: .7em; }
+  .prosa h3 { font-size: 23px; margin-top: 1.7em; }
+  .prosa h3 + * { margin-top: .5em; }
+  .prosa :is(ul, ol) { display: grid; gap: .65em; }
+  .prosa ul li { padding-left: 28px; position: relative; }
+  .prosa ul li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--boya); }
+  .prosa ol { counter-reset: p; }
+  .prosa ol li { padding-left: 46px; position: relative; counter-increment: p; min-height: 32px; }
+  .prosa ol li::before { content: counter(p); position: absolute; left: 0; top: .06em; width: 30px; height: 30px; border-radius: 50%; background: var(--tinta); color: #fff; font-size: 15px; font-weight: 650; display: grid; place-items: center; line-height: 1; }
+  .prosa :not(pre) > code { background: var(--bruma); border-radius: 6px; padding: .14em .4em; }
+  .prosa pre { overflow-x: auto; margin-inline: -24px; padding: 22px 24px; border-radius: 18px; font-size: 17px; }
+  .prosa table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 17px; line-height: 1.4; }
+  .prosa :is(th, td) { text-align: left; padding: 12px 16px; vertical-align: top; border-top: 1px solid #0a1c2829; }
+  .prosa img { max-width: 100%; height: auto; border-radius: 14px; }
+  .prosa blockquote { margin: 1.9em 0; font-size: clamp(25px, 2.4vw, 33px); line-height: 1.24; font-weight: 600; letter-spacing: -.025em; font-stretch: 104%; }
+  .prosa hr { height: 14px; width: 112px; margin: 2.6em 0 0; border: 0; background: var(--boya); --onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 14'%3E%3Cpath d='M0 7Q14-5 28 7T56 7' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E"); -webkit-mask: var(--onda) 0 0 / 56px 14px; mask: var(--onda) 0 0 / 56px 14px; }
+  .sigue { background: var(--bruma); padding: 48px 0; }
+  .sigue a { display: flex; justify-content: space-between; align-items: center; gap: 40px; padding: 16px 0; text-decoration: none; }
+  .sigue a + a { border-top: 1px solid #0a1c2829; }
+  .sigue span { font-size: 17px; color: var(--tinta2); display: block; margin-bottom: 8px; }
+  .sigue b { font-size: clamp(25px, 2.6vw, 36px); font-weight: 630; letter-spacing: -.03em; line-height: 1.12; display: block; max-width: 22em; }
+  .sigue svg { width: 28px; height: 28px; flex: none; transition: transform .25s; }
+  .sigue a:hover svg { transform: translateX(6px); }
+  @media (max-width: 1100px) {
+    .lectura { grid-template-columns: minmax(0, 700px); justify-content: center; gap: 0; }
+    .lectura header, .prosa, .ind { grid-column: 1; grid-row: auto; }
+    .ind { position: static; margin-top: 28px; }
+    .ind ol { columns: 2; border: 0; }
+    .ind a { padding-left: 0; border: 0; }
   }
-
-  .article-header {
-    border-top: 1px solid var(--color-border);
-    padding-top: clamp(1.8rem, 3vw, 2.5rem);
-  }
-
-  .breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    margin-bottom: 2.5rem;
-  }
-  .breadcrumb a {
-    color: var(--color-muted);
-    text-decoration: none;
-    transition: color 150ms;
-  }
-  .breadcrumb a:hover { color: var(--color-text); }
-
-  .article-title {
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, 6vw, 5.25rem);
-    font-weight: 800;
-    line-height: 0.98;
-    color: var(--color-text);
-    margin: 0 0 1.5rem;
-    overflow-wrap: break-word;
-    text-wrap: balance;
-  }
-
-  .article-meta {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-  }
-  .article-meta time {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--color-muted);
-    letter-spacing: 0.04em;
-  }
-  .article-minutes {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--color-muted);
-    letter-spacing: 0.04em;
-  }
-  .article-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .article-description {
-    font-family: var(--font-body);
-    font-size: clamp(1.05rem, 1.5vw, 1.18rem);
-    color: var(--color-muted);
-    line-height: 1.7;
-    margin: 0 0 3rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  /* Prose — estilos para el markdown renderizado */
-  .prose {
-    font-family: var(--font-body);
-    font-size: 1rem;
-    line-height: 1.8;
-    color: var(--color-text);
-  }
-  .prose :global(h2) {
-    font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 800;
-    line-height: 1.2;
-    margin: 3rem 0 1rem;
-    letter-spacing: -0.01em;
-  }
-  .prose :global(h3) {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin: 2rem 0 0.75rem;
-  }
-  .prose :global(p) {
-    margin: 0 0 1.4rem;
-  }
-  .prose :global(ul),
-  .prose :global(ol) {
-    padding-left: 1.5rem;
-    margin: 0 0 1.4rem;
-  }
-  .prose :global(li) {
-    margin-bottom: 0.4rem;
-  }
-  .prose :global(strong) {
-    font-weight: 600;
-    color: var(--color-text);
-  }
-  .prose :global(em) {
-    font-style: italic;
-  }
-  .prose :global(code) {
-    font-family: var(--font-mono);
-    font-size: 0.875em;
-    background: var(--color-surface-2);
-    padding: 0.15em 0.4em;
-  }
-  .prose :global(pre) {
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    background: var(--color-text);
-    color: var(--color-bg);
-    padding: 1.5rem;
-    overflow-x: auto;
-    margin: 0 0 1.4rem;
-  }
-  .prose :global(pre code) {
-    background: none;
-    padding: 0;
-    font-size: inherit;
-    color: inherit;
-  }
-  .prose :global(blockquote) {
-    border-left: 3px solid var(--color-accent);
-    padding-left: 1.25rem;
-    margin: 0 0 1.4rem;
-    color: var(--color-muted);
-    font-style: italic;
-  }
-  .prose :global(hr) {
-    border: none;
-    border-top: 1px solid var(--color-border);
-    margin: 3rem 0;
-  }
-  .prose :global(a) {
-    color: var(--color-text);
-    text-decoration: underline;
-    text-decoration-color: var(--color-accent);
-    text-underline-offset: 3px;
-  }
-  .prose :global(a:hover) {
-    color: var(--color-accent);
-  }
-
-  .article-pagination {
-    display: grid;
-    gap: 2rem;
-    grid-template-columns: 1fr 1fr;
-    margin-bottom: 1rem;
-  }
-  .pagination-link {
-    color: inherit;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    text-decoration: none;
-  }
-  .pagination-next { text-align: right; }
-  .pagination-label {
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .pagination-title {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 700;
-    line-height: 1.15;
-    transition: color 150ms;
-  }
-  .pagination-link:hover .pagination-title { color: var(--color-accent); }
-
-  @media (max-width: 600px) {
-    .article-pagination { grid-template-columns: 1fr; }
-    .pagination-next { text-align: left; }
-  }
-
-  .article-footer .link-hover {
-    display: inline-block;
-    margin-top: 2rem;
-  }
-
-  .article-footer {
-    margin-top: 4rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--color-border);
+  @media (max-width: 860px) {
+    .lectura { padding: 24px 0 80px; }
+    .ind ol { columns: 1; }
+    .prosa { font-size: 18px; }
+    .prosa h2 { font-size: 28px; }
+    .prosa pre { margin-inline: -20px; padding-inline: 20px; border-radius: 0; }
   }
 </style>

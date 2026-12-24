@@ -1,0 +1,13 @@
+---
+// Franja de paisaje que abre las páginas interiores. `x` e `y` encuadran la imagen.
+interface Props {
+  luz: 'dia' | 'niebla' | 'noche';
+  x?: string;
+  y?: string;
+  /** Franja corta y sin texto. */
+  fina?: boolean;
+  class?: string;
+}
+const { luz, x = '60%', y = '46%', fina = false, class: clase } = Astro.props;
+---
+<div class:list={['franja', luz, { fina }, clase]} style={`--x:${x};--y:${y}`}>{!fina && <div class="env"><slot /></div>}<slot name="fuera" /></div>

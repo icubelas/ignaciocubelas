@@ -1,5 +1,8 @@
 # Guía de contenido
 
+> Desde el rediseño del 2026-12-24 las secciones y títulos de abajo son históricos.
+> Lo vigente: `docs/site-structure/pages.md` y `docs/seo-geo/page-map.md`. El tono sigue valiendo.
+
 > Nota: el inventario vivo de páginas, componentes y fuentes de contenido vive
 > en `docs/site-structure/`. Cuando cambie la web, actualizar esa carpeta junto
 > con esta guía si cambia el tono o el criterio editorial.
@@ -46,7 +49,7 @@ Cada entrada: título + descripción 1 línea + link externo.
 ### Contacto (`/contacto`)
 - Email (formulario o mailto)
 - LinkedIn: linkedin.com/in/icubelas
-- GitHub: github.com/iCBCreate
+- GitHub: github.com/icubelas
 - Mensaje corto: qué tipo de conversaciones acepta
 
 ## SEO por página

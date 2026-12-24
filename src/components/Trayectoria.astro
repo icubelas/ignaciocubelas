@@ -1,0 +1,78 @@
+---
+// Gráfico de trayectoria. Resumido en la portada; con `detalle`, por meses.
+import { ANOS, INICIO, etapas, ordenPortada, type Etapa } from '../content/trayectoria';
+
+interface Props {
+  detalle?: boolean;
+}
+const { detalle = false } = Astro.props;
+
+const lista = detalle
+  ? etapas
+  : ordenPortada.map((nombre) => etapas.find((e) => e.nombre === nombre)!);
+
+// Sin meses, la barra va de año a año.
+const barra = (e: Etapa) => {
+  if (detalle) return { a: e.desde, n: e.dura };
+  const a = Math.floor(e.desde);
+  return { a, n: e.sigue ? ANOS - 0.1 - a : Math.floor(e.desde + e.dura) - a };
+};
+// El periodo se escribe dentro de la barra si cabe; si no, a su derecha o a su izquierda.
+const sitio = (e: Etapa) => {
+  const { a, n } = barra(e);
+  const pct = (v: number) => `${(v * 100) / ANOS}%`;
+  if (n > 5 && e.tipo !== 'asociacion') return `left:calc(${pct(a)} + 14px)${e.tipo === 'propio' ? ';color:var(--sobre-boya)' : ''}`;
+  if (a + n < 10) return `left:calc(${pct(a + n)} + 12px)`;
+  return `right:calc(${pct(ANOS - a)} + 12px)`;
+};
+const marcas = detalle
+  ? [2011, 2014, 2017, 2020, 2023, 2026].map((v) => ({ v: String(v), p: v - INICIO }))
+  : [{ v: '2011', p: 0 }, { v: '2016', p: 5 }, { v: '2021', p: 10 }, { v: 'Hoy', p: ANOS }];
+---
+<div class="cal">
+  <div class="eje num" aria-hidden="true"><div>{marcas.map(({ v, p }) => <span style={p === ANOS ? 'right:0' : `left:${(p * 100) / ANOS}%`}>{v}</span>)}</div></div>
+  <ol>
+    {lista.map((e) => {
+      const { a, n } = barra(e);
+      const t = detalle ? e.detalle : e.resumen;
+      return (
+        <li class="fila">
+          <div><h3>{e.nombre}</h3><p class:list={['per num', { fijo: detalle }]}>{t.periodo}</p><p>{t.papel}</p>{!detalle && e.resumen.aprendi && <p class="ap">{e.resumen.aprendi}</p>}</div>
+          <div class="via" aria-hidden="true"><i class:list={[e.tipo, { sigue: e.sigue }]} style={`--a:${a};--n:${n.toFixed(2)}`} />{!detalle && <span class="num" style={sitio(e)}>{t.periodo}</span>}</div>
+        </li>
+      );
+    })}
+  </ol>
+</div>
+<div class="leg"><span><i class="empresa"></i>En una empresa</span><span><i class="propio"></i>Por mi cuenta, en todo o en parte</span><span><i class="asociacion"></i>Asociación</span></div>
+
+<style is:global>
+  .cal { margin-top: 60px; position: relative; --c: minmax(0, 5fr) minmax(0, 8fr); }
+  .eje { display: grid; grid-template-columns: var(--c); gap: 40px; color: #a9bfcc; font-size: 15px; margin-bottom: 10px; }
+  .eje div { grid-column: 2; position: relative; height: 1.55em; }
+  .eje span { position: absolute; }
+  .fila { display: grid; grid-template-columns: var(--c); gap: 40px; align-items: center; padding: 22px 0; border-top: 1px solid #ffffff1f; }
+  .fila h3 { color: #fff; font-size: 21px; }
+  .fila p { font-size: 16.5px; line-height: 1.45; color: #c3d3dc; margin-top: 4px; }
+  .fila p.ap { color: #ffb39e; }
+  /* En la portada el periodo ya está en la barra; el texto queda para lectores de pantalla y móvil. */
+  .fila .per { color: #a9bfcc; }
+  .fila .per:not(.fijo) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .via { position: relative; height: 44px; background: repeating-linear-gradient(90deg, #ffffff17 0 1px, #0000 1px calc(100% / 16)); }
+  .via i { position: absolute; inset: 4px auto 4px calc(var(--a) * 100% / 16); width: calc(var(--n) * 100% / 16); border-radius: 10px; background: linear-gradient(180deg, #437a95, #2f617a); box-shadow: inset 0 1px 0 #ffffff55; }
+  .via i.propio { background: linear-gradient(180deg, #ff8463, #f4532b); }
+  .via i.asociacion { background: repeating-linear-gradient(115deg, #5b93af 0 3px, #24485c 3px 9px); }
+  .via i.sigue::after { content: ""; position: absolute; right: -6px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px #ffffff33; }
+  .via span { position: absolute; top: 10px; font-size: 15px; white-space: nowrap; color: #fff; font-weight: 540; }
+  .leg { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 28px; font-size: 15px; color: #c3d3dc; }
+  .leg i { display: inline-block; width: 22px; height: 12px; border-radius: 4px; margin-right: 9px; background: #4a829e; }
+  .leg i.propio { background: var(--boya); }
+  .leg i.asociacion { background: repeating-linear-gradient(115deg, #5b93af 0 3px, #24485c 3px 7px); }
+  @media (max-width: 860px) {
+    .cal { --c: 1fr; margin-top: 40px; }
+    .eje, .via span { display: none; }
+    .fila { gap: 16px; padding: 24px 0; }
+    .fila .per:not(.fijo) { position: static; clip-path: none; width: auto; height: auto; }
+    .via { height: 30px; }
+  }
+</style>

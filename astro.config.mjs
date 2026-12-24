@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import { existsSync, readdirSync, statSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const PAGES_DIR = 'src/pages';
@@ -21,8 +21,8 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     build: {
-      // Sin estos destinos, Vite 8 mete view() dentro de `animation` y el
-      // navegador descarta la animación de .reveal (y se pierde -webkit-).
+      // Sin estos destinos, Vite 8 reescribe el CSS para navegadores más
+      // nuevos y se pierden prefijos como -webkit-mask.
       cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
     },
   },
@@ -59,18 +59,13 @@ function buildSitemapLastmodByPath() {
   const map = new Map();
 
   if (existsSync(PAGES_DIR)) {
-    for (const entry of readdirSync(PAGES_DIR, { withFileTypes: true })) {
-      if (entry.isDirectory()) {
-        // p.ej. /articulos/index.astro
-        const indexFile = join(PAGES_DIR, entry.name, 'index.astro');
-        if (existsSync(indexFile)) {
-          map.set(`/${entry.name}/`, lastmodFor(indexFile));
-        }
-      } else if (entry.name.endsWith('.astro')) {
-        const filename = basename(entry.name, '.astro');
-        const pathname = filename === 'index' ? '/' : `/${filename}/`;
-        map.set(pathname, lastmodFor(join(PAGES_DIR, entry.name)));
-      }
+    // Recursivo: también las páginas de subcarpetas (/proyectos/paneles/).
+    // Las rutas dinámicas ([slug]) toman la fecha de su contenido, más abajo.
+    for (const file of readdirSync(PAGES_DIR, { recursive: true })) {
+      const rel = String(file).replace(/\\/g, '/');
+      if (!rel.endsWith('.astro') || rel.includes('[')) continue;
+      const ruta = rel.replace(/\.astro$/, '').replace(/(^|\/)index$/, '');
+      map.set(ruta ? `/${ruta}/` : '/', lastmodFor(join(PAGES_DIR, rel)));
     }
   }
 

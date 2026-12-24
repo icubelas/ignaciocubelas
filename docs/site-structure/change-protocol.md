@@ -30,6 +30,6 @@ Checklist para que la documentación acompañe cada cambio de la web.
 
 ## Validación mínima
 
-- [ ] `bunx astro build --config astro.local.config.mjs`
+- [ ] `npx astro build --config astro.local.config.mjs`
 - [ ] Revisar rutas afectadas en local.
 - [ ] `git diff --check`

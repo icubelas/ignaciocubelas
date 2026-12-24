@@ -1,0 +1,7 @@
+---
+// Ruta de navegación visible. El último tramo es la página actual y no enlaza.
+interface Props {
+  tramos: { texto: string; href?: string }[];
+}
+---
+<nav class="ruta" aria-label="Ruta de navegación"><ol>{Astro.props.tramos.map(({ texto, href }) => <li>{href ? <a href={href}>{texto}</a> : <span aria-current="page">{texto}</span>}</li>)}</ol></nav>

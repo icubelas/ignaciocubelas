@@ -1,5 +1,7 @@
 # ignaciocubelas.com — Implementation Plan
 
+> Documento histórico: el objetivo, los textos y el diseño ya no son vigentes. Ver `docs/decisions/004-la-ria.md`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build ignaciocubelas.com — personal brand site with 6 pages (Hero, Sobre, Proyectos, Experiencia, Artículos, Contacto), editorial typographic design, SEO-first, CWV-optimized.
@@ -382,7 +384,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: 'CuentasKlaras',
-    description: 'Flask app que ingiere extractos bancarios de Sabadell en formato XLS y genera informes HTML de categorización de gastos. Pipeline de 4 pasos: importación, categorización, merchant matching y reporte.',
+    description: 'Flask app que ingiere extractos bancarios en formato XLS y genera informes HTML de categorización de gastos. Pipeline de 4 pasos: importación, categorización, merchant matching y reporte.',
     stack: ['Python', 'Flask', 'openpyxl', 'HTML'],
     period: '2024–presente',
   },
@@ -841,9 +843,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
         <ul class="reveal-list" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1.5rem;">
           <li>
-            <a href="mailto:icubelas@gmail.com"
+            <a href="mailto:[correo retirado]"
                style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--color-text); text-decoration: none; border-bottom: 2px solid var(--color-accent); padding-bottom: 0.25rem;">
-              icubelas@gmail.com
+              [correo retirado]
             </a>
           </li>
           <li>

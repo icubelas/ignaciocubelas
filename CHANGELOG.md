@@ -8,11 +8,28 @@ Versionado: [SemVer](https://semver.org/lang/es/).
 ## [Unreleased]
 
 ### Added
+- Rediseño «La ría» en todas las páginas (ADR 004) y página nueva `/proyectos/paneles`.
+- Página 404 propia e imagen social `og-ria.jpg`.
+- Mona Sans servida desde la web, con su licencia OFL.
+- Secret `CONTACT_TO` para el destinatario del formulario. Hay que crearlo antes de publicar.
 - Inventario vivo de estructura en `docs/site-structure/` (páginas, componentes, modelo de contenido, protocolo de cambios).
 - `LICENSE`: licencia dual MIT (código) + © reservado (contenido).
 
 ### Changed
+- La web explica quién es Ignacio y qué ha construido; deja de orientarse a empleo y consultoría.
+- Ficha `Person` única en `src/utils/schema.ts`, canónicas y enlaces internos con barra final.
+- El mapa del sitio toma la fecha real de las páginas en subcarpetas.
+- La configuración local de Astro vuelve a construir sin el adaptador de Cloudflare.
 - Pulido de páginas clave y unificación del diseño editorial del sitio.
+
+### Removed
+- Newsreader, DM Sans y JetBrains Mono de la web (las portadas de artículos conservan las suyas).
+- `ProjectCard`, `RelatedPosts`, `projects.ts` y `og-default.jpg`.
+
+### Fixed
+- Enlace a GitHub actualizado.
+- El formulario conserva lo escrito si el envío falla.
+- Foco de teclado visible sobre cualquier fondo.
 
 ## [0.1.0] - 2026-06-01
 
