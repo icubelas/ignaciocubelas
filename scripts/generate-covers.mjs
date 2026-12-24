@@ -131,6 +131,7 @@ async function renderCover({ title }) {
     props: { style: { fontFamily: 'Portada Ria', fontWeight: 600, color: TINTA, ...style }, children: contenido },
   })
 
+  // Posiciones absolutas: el alto con relleno cambia entre versiones de Satori
   const svg = await satori(
     {
       type: 'div',
@@ -139,15 +140,13 @@ async function renderCover({ title }) {
           width: '1200px',
           height: '630px',
           display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          padding: '60px 72px 56px',
+          position: 'relative',
         },
         children: [
           {
             type: 'div',
             props: {
-              style: { display: 'flex', flexDirection: 'column' },
+              style: { position: 'absolute', top: '60px', left: '72px', display: 'flex', flexDirection: 'column' },
               children: titleLines.map((linea) =>
                 texto(linea, { fontSize: `${fontSize}px`, lineHeight: '1.06', letterSpacing: '-0.035em' })
               ),
@@ -157,9 +156,11 @@ async function renderCover({ title }) {
             type: 'div',
             props: {
               style: {
+                position: 'absolute',
+                bottom: '56px',
+                left: '72px',
                 display: 'flex',
                 alignItems: 'center',
-                alignSelf: 'flex-start',
                 gap: '16px',
                 padding: '14px 28px 14px 14px',
                 borderRadius: '20px',
