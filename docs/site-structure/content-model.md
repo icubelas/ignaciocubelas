@@ -20,6 +20,7 @@ si se publica otro y debe salir ahí, hay que editar `index.astro`.
 | `public/ria/*.webp` | Paisajes, con versión `-movil` |
 | `public/fonts/mona-sans.woff2` | Letra de la web, con su licencia en `mona-sans-OFL.txt` |
 | `public/og-ria.jpg` | Imagen social por defecto (1200 × 630) |
+| `src/assets/panel-moto/*.png` | Capturas del panel de la moto, siempre con datos inventados |
 | `public/covers/*.png` | Portadas de los artículos, generadas por `scripts/generate-covers.mjs` |
 | `public/favicon.svg` / `favicon.ico` | Favicon |
 | `public/site.webmanifest` | Manifest básico |

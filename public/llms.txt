@@ -19,6 +19,7 @@ Tiene cuatro paneles propios y privados en una Raspberry Pi: Finanzas, Perfil y 
 
 ## Artículos
 
+- [Un panel para mi moto, hecho a medida](https://ignaciocubelas.com/articulos/panel-moto-a-medida/): por qué lo hizo, cómo lo construyó con IA y qué falta por probar
 - [Claude vs DeepSeek: orquestar con uno, ejecutar con otro](https://ignaciocubelas.com/articulos/claude-vs-deepseek-orquestar-ejecutar/)
 - [Automatización con n8n: primeros pasos](https://ignaciocubelas.com/articulos/automatizacion-n8n-primeros-pasos/)
 

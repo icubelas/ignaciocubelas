@@ -8,6 +8,8 @@ Versionado: [SemVer](https://semver.org/lang/es/).
 ## [Unreleased]
 
 ### Added
+- Artículo «Un panel para mi moto, hecho a medida», con capturas de datos inventados.
+- Parejas de capturas de móvil con pie en los artículos.
 - Rediseño «La ría» en todas las páginas (ADR 004) y página nueva `/proyectos/paneles`.
 - Página 404 propia e imagen social `og-ria.jpg`.
 - Mona Sans servida desde la web, con su licencia OFL.
