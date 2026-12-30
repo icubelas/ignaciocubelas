@@ -27,13 +27,13 @@ El permiso de circulación o la póliza llevan datos personales, como mi nombre 
 
 Si una foto se resiste, el panel está preparado para pedir ayuda a una IA externa, pero antes veo la imagen exacta que va a salir y la apruebo. De los documentos solo puede salir un recorte con lo imprescindible.
 
-## Medir el desgaste con el cuentakilómetros parado
+## Cómo mide el desgaste y el consumo
 
-El cuentakilómetros de mi moto está averiado. Marca siempre lo mismo, y buena parte del mantenimiento se mide en kilómetros.
+Todo sale de los kilómetros. Cuando registro el cambio de una pieza, el panel apunta los que llevaba la moto y desde ahí cuenta. La correa, por ejemplo, tiene un plazo en el manual, y una barra enseña qué parte lleva gastada. Con mi ritmo habitual calcula también hacia qué fecha tocará la próxima revisión.
 
-La solución fue estimarlos. Le digo al panel cuántos kilómetros hago a la semana y él los suma a la última lectura. En pantalla pone «Unos», con una línea discontinua debajo, y la cifra del cuadro aparece aparte. Una estimación nunca se guarda como si fuera una lectura.
+El consumo se mide entre depósitos llenos: los litros que entran y los kilómetros hechos desde el anterior. Con eso saca los litros cada 100 kilómetros, lo que me cuestan y si el último depósito se aparta de lo normal.
 
-![Pantalla Hoy del panel, con los kilómetros estimados en grande y, debajo, la lectura del cuadro parado](../../assets/panel-moto/hoy.png)
+![Pantalla Hoy del panel, con lo próximo que vence y los kilómetros de la moto](../../assets/panel-moto/hoy.png)
 ![Pantalla Moto, con el dibujo de la moto y un botón en cada zona: frenos, motor, transmisión, parte eléctrica y ruedas](../../assets/panel-moto/moto.png)
 *Datos inventados. Primero, la pantalla Hoy; después, la moto por zonas.*
 
@@ -45,7 +45,7 @@ También prepara una hoja para llevar al taller, con los ruidos que he ido anota
 
 ![Lista de piezas de la moto, con una barra que enseña los kilómetros de la correa desde el último cambio](../../assets/panel-moto/desgaste.png)
 ![Apartado de gasolina, con el consumo de cada depósito en un gráfico y el gasto cada 100 kilómetros](../../assets/panel-moto/consumo.png)
-*Datos inventados. El desgaste de las piezas y el consumo, tal como se verá cuando el cuentakilómetros funcione.*
+*Datos inventados. El desgaste de las piezas y el consumo de cada depósito, en el mismo panel.*
 
 Si no tiene un dato, dice «No consta». Tampoco me dirá nunca que la moto está bien: conoce fechas, kilómetros y papeles, y eso no sustituye a un mecánico.
 
@@ -57,6 +57,8 @@ Por dentro es Python con una base de datos SQLite, repartido en contenedores de 
 
 ## Lo que falta por probar
 
-Ya tiene dentro la póliza, la ITV y las facturas del taller de este año. El consumo, que era la mitad de lo que buscaba, tendrá que esperar: el apartado está hecho, pero no lo calcula hasta que repare el cuentakilómetros. El desgaste admite una estimación; los litros cada 100 kilómetros, no. También me queda probar con datos míos los tiques, las fotos de los neumáticos, la lectura con IA externa y los avisos en el móvil.
+Ya tiene dentro la póliza, la ITV y las facturas del taller de este año. Me queda probar con datos míos los tiques, las fotos de los neumáticos, la lectura con IA externa y los avisos en el móvil.
+
+Una aclaración: al poner en marcha el panel me he dado cuenta de que el cuentakilómetros de mi moto está averiado. Hasta que lo repare, mis cifras de desgaste y consumo no serán fiables, así que aquí cuento cómo funciona el panel con la lectura en marcha.
 
 Si has montado algo parecido, o te lo estás pensando, [cuéntamelo](/contacto/). Por qué me hago mis propias herramientas lo explico en [quién soy](/sobre/).
