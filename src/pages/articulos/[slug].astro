@@ -104,6 +104,13 @@ const breadcrumbSchema = {
   .prosa table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 17px; line-height: 1.4; }
   .prosa :is(th, td) { text-align: left; padding: 12px 16px; vertical-align: top; border-top: 1px solid #0a1c2829; }
   .prosa img { max-width: 100%; height: auto; border-radius: 14px; }
+  /* Capturas de móvil: dos imágenes seguidas en el mismo párrafo, con su pie en cursiva. */
+  .prosa p:has(> img + img) { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin-block: 2.2em; }
+  .prosa p:has(> img + img) img { width: 100%; box-shadow: 0 0 0 1px #0a1c2824; }
+  .prosa p:has(> img + img) em { grid-column: 1 / -1; font-style: normal; font-size: 16px; line-height: 1.4; color: var(--tinta2); }
+  @media (max-width: 560px) {
+    .prosa p:has(> img + img) { grid-template-columns: minmax(0, 340px); justify-content: center; }
+  }
   .prosa blockquote { margin: 1.9em 0; font-size: clamp(25px, 2.4vw, 33px); line-height: 1.24; font-weight: 600; letter-spacing: -.025em; font-stretch: 104%; }
   .prosa hr { height: 14px; width: 112px; margin: 2.6em 0 0; border: 0; background: var(--boya); --onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 14'%3E%3Cpath d='M0 7Q14-5 28 7T56 7' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E"); -webkit-mask: var(--onda) 0 0 / 56px 14px; mask: var(--onda) 0 0 / 56px 14px; }
   .sigue { background: var(--bruma); padding: 48px 0; }
