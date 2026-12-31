@@ -18,6 +18,7 @@ Versionado: [SemVer](https://semver.org/lang/es/).
 - `LICENSE`: licencia dual MIT (código) + © reservado (contenido).
 
 ### Changed
+- La portada muestra sola los dos artículos más recientes; el campo opcional `pasos` pone los rótulos de cada tarjeta.
 - La web explica quién es Ignacio y qué ha construido; deja de orientarse a empleo y consultoría.
 - Ficha `Person` única en `src/utils/schema.ts`, canónicas y enlaces internos con barra final.
 - El mapa del sitio toma la fecha real de las páginas en subcarpetas.
