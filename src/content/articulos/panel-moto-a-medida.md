@@ -4,6 +4,7 @@ title: "Un panel para mi moto, hecho a medida"
 description: "Por qué me hice un panel para seguir el desgaste, el consumo y los papeles de mi moto, cómo lo construí con IA y qué me falta por probar."
 pubDate: 2026-12-30
 tags: ["IA", "Raspberry Pi", "moto", "herramientas propias"]
+pasos: ["Idea", "IA", "Panel"]
 draft: false
 ---
 

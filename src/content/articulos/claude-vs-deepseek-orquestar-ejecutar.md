@@ -4,6 +4,7 @@ title: "Claude vs DeepSeek: orquestar con uno, ejecutar con otro"
 description: "Por qué uso dos modelos distintos en dos herramientas distintas y qué falta para unificarlos en un solo flujo de trabajo."
 pubDate: 2026-06-23
 tags: ["IA", "LLMs", "Claude", "DeepSeek", "herramientas", "productividad"]
+pasos: ["Orquesta", "Ejecuta"]
 ---
 
 Llevo semanas alternando entre dos modelos de lenguaje que no podrían ser más distintos en su forma de trabajar. Claude 4.8 en Claude Code y DeepSeek V4 en Opencode. Cada uno resuelve una parte del problema, pero entre los dos dejan un hueco evidente.

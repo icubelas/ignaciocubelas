@@ -8,6 +8,8 @@ const articulos = defineCollection({
     description: z.string(),
     pubDate: z.date(),
     tags: z.array(z.string()).optional(),
+    // Rótulos unidos por flechas en la tarjeta de la portada.
+    pasos: z.array(z.string()).min(2).max(3).optional(),
     draft: z.boolean().optional().default(false),
     cover: image().optional(),
   }),

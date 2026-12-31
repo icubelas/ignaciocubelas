@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Extracto from '../components/Extracto.astro';
 import Footer from '../components/Footer.astro';
@@ -10,6 +11,17 @@ import Ventana from '../components/Ventana.astro';
 
 // Mosaico de Identidad Artificial: posiciones de las cuatro herramientas del laboratorio.
 const boyas = [12, 23, 34, 47];
+
+// Los dos artículos publicados más recientes. Sin `pasos`, la tarjeta muestra sus dos primeras etiquetas.
+const ultimos = (await getCollection('articulos', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 2)
+  .map(({ id, data }) => ({
+    id,
+    title: data.title,
+    conFlechas: Boolean(data.pasos),
+    rotulos: data.pasos ?? data.tags?.slice(0, 2) ?? [],
+  }));
 ---
 <BaseLayout
   paisaje="dia"
@@ -42,7 +54,7 @@ const boyas = [12, 23, 34, 47];
 
 <section class="sec" id="articulos"><div class="env"><h2>También publico sobre IA</h2><div class="esc2">
 <a class="ia" href="https://identidadartificial.com" rel="me noopener"><div><h3>Identidad Artificial</h3><p>Mi publicación sobre IA. Unos 50 artículos y un laboratorio con 4 herramientas interactivas.</p><span class="en">Ir a la publicación <Icono nombre="flecha" /></span></div><div class="mos" aria-hidden="true">{Array.from({ length: 54 }, (_, i) => <i class:list={[{ h: boyas.includes(i) }]} />)}</div></a>
-<div class="arts"><a class="art" href="/articulos/claude-vs-deepseek-orquestar-ejecutar/"><span class="duo"><b>Orquesta</b><Icono nombre="flecha" /><b>Ejecuta</b></span><h3>Claude vs DeepSeek: orquestar con uno, ejecutar con otro</h3></a><a class="art" href="/articulos/automatizacion-n8n-primeros-pasos/"><span class="duo"><b>Entra</b><Icono nombre="flecha" /><b>n8n</b><Icono nombre="flecha" /><b>Sale</b></span><h3>Automatización con n8n: primeros pasos</h3></a></div></div></div></section>
+<div class="arts">{ultimos.map(({ id, title, rotulos, conFlechas }) => <a class="art" href={`/articulos/${id}/`}>{rotulos.length > 0 && <span class="duo">{rotulos.map((rotulo, i) => <>{conFlechas && i > 0 && <Icono nombre="flecha" />}<b>{rotulo}</b></>)}</span>}<h3>{title}</h3></a>)}</div></div></div></section>
 <Footer slot="pie" titulo="Si algo de esto te interesa, escríbeme"><a class="bt bo" href="/contacto/">Escribir a Ignacio <Icono nombre="flecha" /></a></Footer>
 </BaseLayout>
 

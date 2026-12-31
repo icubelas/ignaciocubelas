@@ -4,6 +4,7 @@ title: "Automatización con n8n: primeros pasos"
 description: "Cómo empezar a automatizar tareas repetitivas con n8n sin escribir código. Flujos de trabajo, integraciones y casos de uso reales."
 pubDate: 2026-05-29
 tags: ["automatización", "n8n", "herramientas", "no-code"]
+pasos: ["Entra", "n8n", "Sale"]
 ---
 
 Hay tres formas de automatizar procesos repetitivos: escribir un script, usar Zapier o Make, o usar n8n. Las tres tienen su sitio, pero n8n ocupa un espacio particular que vale la pena entender antes de elegir.
